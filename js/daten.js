@@ -83,6 +83,21 @@ const LANDSCHAFTEN = [
   { de: "Mondgarten", en: "Moon Garden", himmel: ["#2b2f6b", "#6b5fbf"], huegel: ["#4a4f9a", "#343878"], deko: "stern",
     monster: [["Traumtrampel", "Dream Stomper"], ["Sternschnuppi", "Shooting Scamp"], ["Mondmotte", "Moon Moth"], ["Schlummerschreck", "Slumber Scare"], ["Kometenkauz", "Comet Owlet"], ["Nachtnudel", "Night Noodle"]],
     wache: ["Sternenwacht Stella", "Stella the Star Sentry"], boss: ["Der Mitternachtsmampfer", "The Midnight Muncher"], farben: ["#fff3a0", "#b3a8ff", "#8fe8ff", "#ffb3e6"] },
+  { de: "Honigwabenhain", en: "Honeycomb Grove", himmel: ["#ffe9a8", "#fff8e0"], huegel: ["#f2c94c", "#e0a82e"], deko: "wabe",
+    monster: [["Summsel", "Buzzle"], ["Honigtropf", "Honeydrip"], ["Wachsklecks", "Waxblot"], ["Nektarnascher", "Nectar Nibbler"], ["Pollenpummel", "Pollen Puff"], ["Stachelstups", "Stinger Bump"]],
+    wache: ["Drohnenkommandant Dröhn", "Commander Drone"], boss: ["Bienenkönigin Bombina", "Queen Bombina"], farben: ["#ffd23d", "#ffb347", "#fff3a0", "#c9e86b"] },
+  { de: "Spielzeugland", en: "Toyland", himmel: ["#c9e7ff", "#fff4fa"], huegel: ["#8fd0ff", "#5fb4f0"], deko: "klotz",
+    monster: [["Kreiselkobold", "Spinning Sprite"], ["Aufziehmaus", "Wind-up Mouse"], ["Klötzchenkrach", "Block Basher"], ["Murmelmops", "Marble Pug"], ["Bauklotzbert", "Brick Bert"], ["Teddytrotz", "Grumpy Teddy"]],
+    wache: ["Zinnsoldat Zacharias", "Tin Soldier Zack"], boss: ["König Kunterbunt", "King Topsy-Turvy"], farben: ["#ff6b6b", "#5aa9ff", "#ffd23d", "#6fd16a"] },
+  { de: "Korallenriff", en: "Coral Reef", himmel: ["#3fb6d8", "#9fe6f0"], huegel: ["#f5d58f", "#e0b86a"], deko: "koralle",
+    monster: [["Blubberblase", "Bubble Blub"], ["Seepferdsepp", "Seahorse Sid"], ["Kugelfischkurt", "Puffer Pete"], ["Korallenkasper", "Coral Clown"], ["Algenalbert", "Algae Al"], ["Tintentupf", "Inky Dot"]],
+    wache: ["Hummerhüter Henrik", "Lobster Guard Hank"], boss: ["Meereskönig Muschelmut", "King Shellbold"], farben: ["#ff8fa3", "#ffb36b", "#8fe8d8", "#c79bff"] },
+  { de: "Herbstwald", en: "Autumn Woods", himmel: ["#ffd9a8", "#fff1dc"], huegel: ["#d98a3d", "#b8682a"], deko: "laub",
+    monster: [["Eichelbold", "Acorn Bold"], ["Laubraschler", "Leaf Rustler"], ["Kastanienkauz", "Chestnut Owlet"], ["Igelgrummel", "Hedgehog Grump"], ["Kürbisknirps", "Pumpkin Pip"], ["Zapfenzwerg", "Cone Gnome"]],
+    wache: ["Förster Fuchsbart", "Ranger Foxbeard"], boss: ["Der Alte Eichenkönig", "The Old Oak King"], farben: ["#ff9a3d", "#e0603d", "#ffd23d", "#c99a5f"] },
+  { de: "Regenbogenland", en: "Rainbow Land", himmel: ["#d8c8ff", "#fff0fb"], huegel: ["#a8f0c8", "#7fdcae"], deko: "regenbogen",
+    monster: [["Farbklecks", "Color Splat"], ["Prismapuschel", "Prism Fluff"], ["Einhörnchen", "Unisquirrel"], ["Glitzerglucke", "Glitter Hen"], ["Wattewolf", "Cotton Wolf"], ["Schillerschnecke", "Shimmer Snail"]],
+    wache: ["Wolkenwächterin Weiß", "Warden Cloudwhite"], boss: ["Kaiserin Kunterfarb", "Empress Spectra"], farben: ["#ff9fcf", "#9fd6ff", "#fff3a0", "#b6f2a8"] },
 ];
 
 // Fähigkeiten: freigeschaltet durch eine Heldenstufe

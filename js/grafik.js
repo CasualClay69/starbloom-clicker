@@ -36,6 +36,7 @@ const stern5 = (x, y, r, innen = 0.45) => {
 // =====================================================
 //  MONSTER
 // =====================================================
+const sechseck = (x, y, g) => `M${x},${y - g} L${x + g * 0.87},${y - g / 2} L${x + g * 0.87},${y + g / 2} L${x},${y + g} L${x - g * 0.87},${y + g / 2} L${x - g * 0.87},${y - g / 2}Z`;
 const AUGENFARBEN = ["#5aa9ff", "#6fd16a", "#b07aff", "#ff8a3d", "#ff5d8f", "#2fc4b2"];
 function monsterSvg(seed, landschaft, art) {   // art: "normal" | "wache" | "boss" (Oberwächter) | "schatz"
   const r = zufall(seed * 7919 + 17), id = "m" + (++grafikNr);
@@ -112,6 +113,11 @@ function monsterSvg(seed, landschaft, art) {   // art: "normal" | "wache" | "bos
       <path d="M${cx - 24},${oben + 22} C${cx - 28},${oben} ${cx - 12},${oben - 6} ${cx - 4},${oben - 28} C${cx + 6},${oben - 6} ${cx + 22},${oben - 2} ${cx + 22},${oben + 22}Z" fill="#ffd23d"/></g>`;
   }
 
+  if (deko === "wabe") for (const sx of [-1, 1]) hinten += `<ellipse cx="${cx + sx * (rx * 0.55)}" cy="${oben + 6}" rx="22" ry="30" fill="#ffffff" fill-opacity=".75" ${strichD} transform="rotate(${sx * 35} ${cx + sx * (rx * 0.55)} ${oben + 6})" class="fluegel ${sx < 0 ? "l" : "r"}"/>`;
+  if (deko === "klotz") hinten += `<g transform="translate(${cx + rx * 0.62} ${cy - ry * 0.55}) rotate(-30)"><rect x="-4" y="-30" width="8" height="30" fill="#c9cdd8" ${strichD}/><path d="M0,-30 C-22,-50 -24,-24 0,-34 C24,-24 22,-50 0,-30Z" fill="#ffd23d" ${strichD}/></g>`;
+  if (deko === "koralle") for (const sx of [-1, 1]) hinten += `<path d="M${cx + sx * rx * 0.85},${cy - 10} C${cx + sx * (rx + 38)},${cy - 30} ${cx + sx * (rx + 44)},${cy + 14} ${cx + sx * (rx + 30)},${cy + 26} C${cx + sx * (rx + 20)},${cy + 16} ${cx + sx * rx},${cy + 18} ${cx + sx * rx * 0.85},${cy + 14}Z" fill="${heller(farbe, 0.3)}" ${strichD}/>`;
+  if (deko === "regenbogen") ["#ff8fa3", "#ffe27a", "#8fc4ff"].forEach((c, i) => { hinten += `<path d="M${cx - rx * (0.95 - i * 0.12)},${cy - ry * 0.2} A${rx * (0.95 - i * 0.12)},${ry * (1.25 - i * 0.12)} 0 0 1 ${cx + rx * (0.95 - i * 0.12)},${cy - ry * 0.2}" fill="none" stroke="${kontur}" stroke-width="15"/><path d="M${cx - rx * (0.95 - i * 0.12)},${cy - ry * 0.2} A${rx * (0.95 - i * 0.12)},${ry * (1.25 - i * 0.12)} 0 0 1 ${cx + rx * (0.95 - i * 0.12)},${cy - ry * 0.2}" fill="none" stroke="${c}" stroke-width="10"/>`; });
+
   // ---- Füße und Arme ----
   const fussFarbe = dunkler(farbe, 0.12);
   for (const sx of [-1, 1]) {
@@ -134,6 +140,7 @@ function monsterSvg(seed, landschaft, art) {   // art: "normal" | "wache" | "bos
   else if (muster === 3) { innen += `<ellipse cx="${cx}" cy="${cy + ry * 0.5}" rx="${rx * 0.5}" ry="${ry * 0.42}" fill="${heller(farbe, 0.55)}"/>`; for (let i = 0; i < 3; i++) innen += `<path d="M${cx - rx * 0.35},${cy + ry * (0.3 + i * 0.17)} Q${cx},${cy + ry * (0.38 + i * 0.17)} ${cx + rx * 0.35},${cy + ry * (0.3 + i * 0.17)}" fill="none" stroke="${heller(farbe, 0.2)}" stroke-width="3"/>`; }
   else if (muster === 4) { const bunt = ["#ff5d8f", "#5aa9ff", "#ffd23d", "#6fd16a", "#fff"]; for (let i = 0; i < 16; i++) { const x = cx + (r() - 0.5) * rx * 1.8, y = cy + (r() - 0.5) * ry * 1.7, w = r() * 180; innen += `<rect x="${(x - 5).toFixed(0)}" y="${(y - 1.6).toFixed(0)}" width="10" height="3.2" rx="1.6" fill="${bunt[i % bunt.length]}" transform="rotate(${w.toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`; } }
   if (deko === "lava") for (let i = 0; i < 3; i++) { const x = cx + (r() - 0.5) * rx * 1.2, y = cy + (r() - 0.2) * ry; innen += `<path d="M${x.toFixed(0)},${y.toFixed(0)} l6,-8 l2,7 l7,-5" fill="none" stroke="#ffb347" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="gluehen"/>`; }
+  if (deko === "wabe") for (let i = 0; i < 2; i++) innen += `<path d="M${cx - rx * 1.2},${cy + ry * (0.05 + i * 0.42)} Q${cx},${cy + ry * (0.18 + i * 0.42)} ${cx + rx * 1.2},${cy + ry * (0.05 + i * 0.42)}" fill="none" stroke="#6e4520" stroke-width="13" opacity=".75"/>`;
   if (deko === "tanne") innen += `<path d="M${cx - rx * 1.2},${oben + 26} Q${cx - rx * 0.6},${oben + 38} ${cx - rx * 0.3},${oben + 26} Q${cx},${oben + 40} ${cx + rx * 0.3},${oben + 26} Q${cx + rx * 0.6},${oben + 38} ${cx + rx * 1.2},${oben + 26} L${cx + rx * 1.2},${oben - 20} L${cx - rx * 1.2},${oben - 20}Z" fill="#fff" opacity=".95"/>`;
   if (deko === "schilf") innen += `<path d="M${cx - rx},${oben + 10} q10,22 18,4 q8,26 20,2 q10,24 20,0 q10,22 22,4 q8,20 20,-2 L${cx + rx},${oben - 30} L${cx - rx},${oben - 30}Z" fill="#6f9a5a" opacity=".9"/>`;
   // Unterseite dunkler, Glanz oben links
@@ -174,6 +181,7 @@ function monsterSvg(seed, landschaft, art) {   // art: "normal" | "wache" | "bos
   if (deko === "lolli" && r() < 0.6) vorne += `<g transform="translate(${cx + 30} ${oben + 2}) rotate(18)"><path d="M0,10 V-18" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M0,10 V-18" stroke="${kontur}" stroke-width="1.5" opacity=".4"/><circle cy="-28" r="13" fill="#ff7eb6" ${strichD}/><path d="M0,-28 m-7,0 a7,7 0 1,1 7,7 a4,4 0 1,1 -3,-5" fill="none" stroke="#fff" stroke-width="3"/></g>`;
   if (deko === "muschel") vorne += `<g transform="translate(${cx} ${oben + 6})"><path d="M-14,4 C-16,-22 16,-22 14,4 Q0,8 -14,4Z" fill="#ffb3c7" ${strichD}/><path d="M-6,3 L-3,-14 M0,4 V-17 M6,3 L3,-14" stroke="${kontur}" stroke-width="2" opacity=".6"/></g>`;
   if (deko === "tanne") vorne += `<g transform="translate(${cx} ${oben + 6})">${[-24, -8, 8, 24].map((x, i) => `<path d="M${x - 6},2 L${x},${-16 - (i % 2) * 8} L${x + 6},2Z" fill="#c8f0ff" ${strichD}/>`).join("")}</g>`;
+  if (deko === "laub") vorne += `<g transform="translate(${cx} ${oben + 12})"><path d="M-40,4 C-40,-30 40,-30 40,4Z" fill="#a8683a" ${strichD}/><path d="M-34,-6 L34,-6 M-28,-16 L28,-16" stroke="${dunkler("#a8683a", 0.25)}" stroke-width="3"/><path d="M0,-24 C-2,-36 6,-42 12,-44" stroke="${kontur}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`;
   if (deko === "stern") vorne += `<g transform="translate(${cx} ${oben - 2})"><path d="M0,6 Q-4,-10 -14,-22" stroke="${kontur}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="${stern5(-16, -28, 11)}" fill="#fff3a0" ${strichD} class="leucht"/></g>`;
 
   // ---- Wächter: Krone, Schatz: Sack und Funkeln ----
@@ -311,6 +319,11 @@ const SZENE = {   // je Landschaft: Ferne, Mitte, Boden, Licht
   lava:     { ferne: "#c9705a", mitte: "#9a4c40", boden: ["#7a3f38", "#5e2f2b"], licht: "glut", wolken: false },
   tanne:    { ferne: "#e2f3ff", mitte: "#f6fbff", boden: ["#f0f8ff", "#d4e9f6"], licht: "sonne", wolken: true },
   stern:    { ferne: "#4d4a99", mitte: "#3f418a", boden: ["#35387a", "#272a5e"], licht: "mond", wolken: false },
+  wabe:     { ferne: "#f5d98a", mitte: "#f2c94c", boden: ["#e8b93a", "#d49a26"], licht: "sonne", wolken: true },
+  klotz:    { ferne: "#bfe0ff", mitte: "#ffd6e8", boden: ["#8fd0ff", "#6fbcf2"], licht: "sonne", wolken: true },
+  koralle:  { ferne: "#2f9cc0", mitte: "#f0d08a", boden: ["#f5d58f", "#e3bb6f"], licht: "strahlen", wolken: false },
+  laub:     { ferne: "#f0b77a", mitte: "#e2954a", boden: ["#d9863d", "#bf6c2c"], licht: "sonne", wolken: true },
+  regenbogen: { ferne: "#e6d8ff", mitte: "#c6f5dc", boden: ["#a8f0c8", "#86e0b4"], licht: "sonne", wolken: true },
 };
 function landschaftSvg(index) {
   const L = LANDSCHAFTEN[index % LANDSCHAFTEN.length], Z = SZENE[L.deko], r = zufall(index * 131 + 7), id = "l" + (++grafikNr);
@@ -373,16 +386,35 @@ function fernSchicht(art, id, r) {
       `<path d="M0,340 C100,300 200,330 300,320 C450,300 600,330 760,310 C860,300 940,320 1000,310 V560 H0Z" ${f}/>`;
     case "lava": return `<path d="M0,330 L200,320 L360,170 L420,150 L480,170 L640,320 L1000,330 V560 H0Z" ${f}/><path d="M392,158 L420,150 L448,158 L430,190 L438,230 L420,210 L404,240 L410,196Z" fill="#ff8a3d"/>` +
       [...Array(4)].map((_, i) => `<circle cx="${420 + (i - 1.5) * 18}" cy="${120 - i * 26}" r="${16 + i * 7}" fill="#8f6f70" opacity="${0.5 - i * 0.08}" class="rauch" style="animation-delay:-${i * 1.5}s"/>`).join("");
+    case "wabe": return `<path d="M0,330 C140,270 260,280 380,310 C500,260 640,262 760,306 C860,270 940,276 1000,300 V560 H0Z" ${f}/>` +
+      [[150, 250], [520, 232], [860, 256]].map(([x, y]) => `<g opacity=".7"><path d="M${x - 44},${y + 60} C${x - 50},${y + 10} ${x - 30},${y - 34} ${x},${y - 36} C${x + 30},${y - 34} ${x + 50},${y + 10} ${x + 44},${y + 60}Z" fill="#f7c95a"/>${[0, 1, 2, 3].map(i => `<path d="M${x - 46 + i * 4},${y + 46 - i * 20} H${x + 46 - i * 4}" stroke="#d99a2a" stroke-width="5"/>`).join("")}<ellipse cx="${x}" cy="${y + 40}" rx="10" ry="8" fill="#8a5a2a"/></g>`).join("") +
+      [...Array(14)].map((_, i) => { const x = 40 + i * 72, y = 60 + (i % 3) * 52; return `<path d="${sechseck(x, y, 22)}" fill="none" stroke="#fff4c4" stroke-width="4" opacity=".55"/>`; }).join("");
+    case "klotz": return `<rect y="180" width="1000" height="160" fill="#ffe3ef"/>${[...Array(22)].map((_, i) => `<circle cx="${(i % 11) * 95 + 30 + (i > 10 ? 47 : 0)}" cy="${215 + (i > 10 ? 60 : 0)}" r="9" fill="#ffc4dc"/>`).join("")}<path d="M0,180 H1000" stroke="#ffb3d1" stroke-width="6"/>` +
+      [[150, 3], [480, 2], [800, 4]].map(([x, n]) => [...Array(n)].map((_, i) => { const c = ["#ff8f8f", "#8fc4ff", "#ffe27a", "#9be38a"][(i + x) % 4]; return `<g opacity=".85"><rect x="${x - 30 + (i % 2) * 8}" y="${300 - (i + 1) * 56}" width="60" height="56" rx="6" fill="${c}"/><rect x="${x - 18 + (i % 2) * 8}" y="${300 - (i + 1) * 56 + 12}" width="36" height="32" rx="4" fill="#fff" opacity=".55"/></g>`; }).join("")).join("") +
+      `<path d="M0,340 C200,320 400,330 600,318 C800,308 900,330 1000,320 V560 H0Z" ${f}/>`;
+    case "koralle": return `<path d="M0,0 H1000 V40 C800,60 600,30 400,52 C250,68 120,40 0,56Z" fill="#7fd6ee" opacity=".55"/>` +
+      [...Array(6)].map((_, i) => `<path d="M${i * 180 + 30},70 q20,-14 40,0 q20,14 40,0" stroke="#d8f6ff" stroke-width="3" fill="none" opacity=".6"/>`).join("") +
+      `<path d="M0,320 L80,240 L160,300 L260,200 L360,290 L470,240 L560,300 L680,220 L780,300 L880,230 L1000,300 V560 H0Z" ${f}/>` +
+      [[120, 3], [430, 4], [740, 3], [930, 2]].map(([x, n]) => [...Array(n)].map((_, i) => `<path d="M${x + i * 16},320 C${x + i * 16 - 14},${270 - i * 6} ${x + i * 16 + 14},${240 - i * 8} ${x + i * 16},${200 - i * 10}" stroke="#3f9a7a" stroke-width="7" fill="none" stroke-linecap="round" opacity=".55" class="seegras"/>`).join("")).join("");
+    case "laub": return `<path d="M0,330 C150,280 300,290 450,312 C600,276 760,280 1000,306 V560 H0Z" ${f}/>` +
+      [...Array(9)].map((_, i) => { const x = 50 + i * 115 + r() * 30, y = 270 + r() * 30, g = 34 + r() * 18, c = ["#e8743a", "#f2a23d", "#d9503d", "#f5c04a"][i % 4]; return `<g opacity=".7"><rect x="${x - 4}" y="${y}" width="8" height="${330 - y}" fill="#a0603a"/><circle cx="${x}" cy="${y - g * 0.4}" r="${g}" fill="${c}"/><circle cx="${x - g * 0.6}" cy="${y}" r="${g * 0.6}" fill="${c}"/><circle cx="${x + g * 0.6}" cy="${y + 2}" r="${g * 0.62}" fill="${c}"/></g>`; }).join("");
+    case "regenbogen": return [["#ff8fa3", 0], ["#ffb36b", 1], ["#ffe27a", 2], ["#9be38a", 3], ["#8fc4ff", 4], ["#c79bff", 5]].map(([c, i]) => `<path d="M${120 + i * 22},360 A${380 - i * 22},${300 - i * 22} 0 0 1 ${880 - i * 22},360" fill="none" stroke="${c}" stroke-width="22" opacity=".8"/>`).join("") +
+      [[120, 340], [880, 340]].map(([x, y]) => `<g fill="#fff"><circle cx="${x - 40}" cy="${y}" r="34"/><circle cx="${x}" cy="${y - 22}" r="42"/><circle cx="${x + 42}" cy="${y}" r="32"/></g>`).join("") +
+      `<path d="M0,350 C150,320 300,336 500,326 C700,316 850,336 1000,326 V560 H0Z" ${f}/>`;
     case "stern": return `<path d="M0,340 C150,320 300,330 500,320 C700,310 850,330 1000,320 V560 H0Z" ${f}/>` + [[170, 250, 56], [600, 236, 64]].map(([x, y, g]) => `<g class="schweben"><path d="M${x - g},${y} C${x - g},${y - 14} ${x + g},${y - 14} ${x + g},${y} C${x + g * 0.5},${y + g * 0.9} ${x - g * 0.5},${y + g * 0.9} ${x - g},${y}Z" fill="#5a5aa8"/><path d="M${x - g},${y} C${x - g},${y - 14} ${x + g},${y - 14} ${x + g},${y}" fill="#6fc28a"/><path d="${stern5(x, y - 24, 9)}" fill="#fff3a0"/></g>`).join("");
   }
   return "";
 }
 function bodenDetails(art, r) {
   let s = "";
-  const farbe = { blume: "#4fa64a", pilz: "#3f8a4a", lolli: "#ff7eb6", kristall: "#7a6fc8", muschel: "#e6b867", schilf: "#5d7a46", turm: "#cfe2f8", lava: "#ff8a3d", tanne: "#c6dff0", stern: "#7f86e0" }[art];
+  const farbe = { blume: "#4fa64a", pilz: "#3f8a4a", lolli: "#ff7eb6", kristall: "#7a6fc8", muschel: "#e6b867", schilf: "#5d7a46", turm: "#cfe2f8", lava: "#ff8a3d", tanne: "#c6dff0", stern: "#7f86e0", wabe: "#b9801f", klotz: "#ffffff", koralle: "#ffb3c7", laub: "#e8743a", regenbogen: "#ffffff" }[art];
   for (let i = 0; i < 26; i++) {
     const x = r() * 1000, y = 430 + r() * 120;
     if (art === "lava") s += `<path d="M${x.toFixed(0)},${y.toFixed(0)} q12,-4 24,2" stroke="${farbe}" stroke-width="3" fill="none" opacity=".7" class="gluehen"/>`;
+    else if (art === "laub") { const c = ["#e8743a", "#f5c04a", "#d9503d"][i % 3]; s += `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="7" ry="4" fill="${c}" opacity=".9" transform="rotate(${(r() * 180).toFixed(0)} ${x.toFixed(0)} ${y.toFixed(0)})"/>`; }
+    else if (art === "klotz") s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="3.5" fill="#fff" opacity=".6"/>`;
+    else if (art === "wabe") s += `<path d="${sechseck(0, 0, 7)}" transform="translate(${x.toFixed(0)} ${y.toFixed(0)})" fill="none" stroke="${farbe}" stroke-width="2" opacity=".55"/>`;
+    else if (art === "koralle" || art === "regenbogen") s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(1.5 + r() * 2.5).toFixed(1)}" fill="${art === "koralle" ? ["#ffb3c7", "#fff", "#ffd38f"][i % 3] : ["#ff9fcf", "#9fd6ff", "#fff3a0"][i % 3]}" opacity=".8"/>`;
     else if (art === "tanne" || art === "turm") s += `<ellipse cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" rx="${(8 + r() * 10).toFixed(0)}" ry="3" fill="${farbe}" opacity=".7"/>`;
     else if (art === "stern" || art === "kristall") s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(1.5 + r() * 2).toFixed(1)}" fill="#fff8d6" opacity=".7"/>`;
     else if (art === "muschel") s += `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(1.5 + r() * 2).toFixed(1)}" fill="${farbe}" opacity=".7"/>`;
@@ -403,10 +435,28 @@ function deko(art, x, y, g, r, dunst) {
     case "turm": return `<g ${t} ${op}><g fill="#fff" ${k}><circle cx="-20" cy="-8" r="16"/><circle cx="0" cy="-18" r="20"/><circle cx="22" cy="-8" r="15"/></g><path d="M-34,0 H36" stroke="#fff" stroke-width="8"/></g>`;
     case "lava": return `<g ${t} ${op}><path d="M-26,0 L-14,-34 L-2,-40 L12,-30 L24,0Z" fill="#6e3a35" ${k}/><path d="M-6,-38 q4,14 -2,24 q10,-8 8,-22" fill="#ff8a3d" class="gluehen"/></g>`;
     case "tanne": return `<g ${t} ${op}><rect x="-5" y="-14" width="10" height="14" fill="#8a5a3a" ${k}/><path d="M-30,-14 L0,-60 L30,-14Z" fill="#3f8a6a" ${k}/><path d="M-22,-40 L0,-82 L22,-40Z" fill="#4f9a7a" ${k}/><path d="M-12,-64 L0,-82 L12,-64 L4,-66 L0,-60 L-4,-66Z" fill="#fff"/><path d="M-26,-16 L-14,-24 L-6,-16 L4,-24 L14,-16 L26,-18" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
+    case "wabe": return `<g ${t} ${op}><path d="M-26,0 C-30,-30 -18,-52 0,-54 C18,-52 30,-30 26,0Z" fill="#f7c95a" ${k}/>${[0, 1, 2].map(i => `<path d="M${-26 + i * 2},${-14 - i * 13} H${26 - i * 2}" stroke="#c98a1f" stroke-width="3"/>`).join("")}<ellipse cx="0" cy="-8" rx="6" ry="5" fill="#6e4520"/><g transform="translate(20 -50)"><ellipse rx="7" ry="5.5" fill="#ffd23d" ${k} stroke-width="${dunst ? 0 : 1.5}"/><path d="M-2,-5 v10 M2,-5 v10" stroke="${TINTE}" stroke-width="2"/><ellipse cx="-2" cy="-7" rx="4" ry="3" fill="#fff" opacity=".85"/></g></g>`;
+    case "klotz": { const c = ["#ff8f8f", "#8fc4ff", "#ffe27a", "#9be38a"], a = Math.floor(r() * 4), bu = "ABCSTAR"[Math.floor(r() * 7)]; return `<g ${t} ${op}><rect x="-22" y="-40" width="40" height="40" rx="5" fill="${c[a]}" ${k}/><text x="-2" y="-12" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="24" fill="#fff" stroke="${TINTE}" stroke-width="${dunst ? 0 : 1.5}">${bu}</text><rect x="-10" y="-72" width="32" height="32" rx="4" fill="${c[(a + 1) % 4]}" ${k}/><path d="M6,-64 L12,-50 H0Z" fill="#fff" opacity=".8"/></g>`; }
+    case "koralle": {   // verzweigte Koralle mit runden Spitzen, daneben Seegras
+      const c = ["#ff8fa3", "#ffb36b", "#c79bff"][Math.floor(r() * 3)];
+      const aeste = "M0,0 C-2,-16 -4,-24 -12,-34 M-12,-34 C-20,-42 -26,-48 -28,-62 M-12,-34 C-8,-46 -10,-56 -6,-68 M0,-8 C8,-20 14,-26 16,-40 M16,-40 C24,-48 28,-56 28,-70 M16,-40 C12,-50 12,-60 14,-74";
+      const spitzen = [[-28, -62], [-6, -68], [28, -70], [14, -74]];
+      return `<g ${t} ${op}><path d="M30,0 C24,-20 40,-34 32,-56 M38,0 C36,-14 48,-24 44,-40" stroke="#3f9a7a" stroke-width="5" fill="none" stroke-linecap="round" class="seegras"/>
+        ${dunst ? "" : `<path d="${aeste}" stroke="${TINTE}" stroke-width="13" fill="none" stroke-linecap="round"/>${spitzen.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7.5" fill="${TINTE}"/>`).join("")}`}
+        <path d="${aeste}" stroke="${c}" stroke-width="8" fill="none" stroke-linecap="round"/>${spitzen.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="${heller(c, 0.35)}"/>`).join("")}
+        <path d="M-9,-30 C-15,-38 -20,-44 -22,-54" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".6"/></g>`;
+    }
+    case "laub": {   // Herbstbaum: Stamm mit drei Laubkugeln
+      const c = ["#e8743a", "#f2a23d", "#d9503d", "#f5c04a"][Math.floor(r() * 4)], c2 = dunkler(c, 0.12);
+      return `<g ${t} ${op}><path d="M-4,-36 L-16,-50 M4,-36 L16,-52" stroke="${dunst ? "#8a5a3a" : TINTE}" stroke-width="${dunst ? 5 : 8}" stroke-linecap="round"/><path d="M-4,-36 L-16,-50 M4,-36 L16,-52" stroke="#8a5a3a" stroke-width="4.5" stroke-linecap="round"/><path d="M-8,0 C-6,-14 -6,-28 -5,-40 L5,-40 C6,-28 6,-14 8,0Z" fill="#8a5a3a" ${k}/>
+        <circle cx="-22" cy="-50" r="20" fill="${c2}" ${k}/><circle cx="22" cy="-52" r="21" fill="${c2}" ${k}/><circle cx="0" cy="-70" r="26" fill="${c}" ${k}/>
+        <path d="M-14,-80 Q-6,-90 6,-88" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55"/><circle cx="-24" cy="-54" r="3" fill="#fff" opacity=".35"/></g>`;
+    }
+    case "regenbogen": return `<g ${t} ${op}>${["#ff8fa3", "#ffe27a", "#8fc4ff"].map((c, i) => `<path d="M${-26 + i * 7},-14 A${26 - i * 7},${26 - i * 7} 0 0 1 ${26 - i * 7},-14" fill="none" stroke="${c}" stroke-width="7"/>`).join("")}<g fill="#fff" ${k}><circle cx="-26" cy="-12" r="11"/><circle cx="26" cy="-12" r="11"/></g><path d="M-36,-4 H36" stroke="#fff" stroke-width="8" stroke-linecap="round"/></g>`;
     case "stern": return `<g ${t} ${op}><path d="M0,0 Q-2,-24 0,-44" stroke="#8f86d6" stroke-width="4" fill="none"/><path d="M0,-22 q-12,-4 -14,4 q8,2 14,-4Z" fill="#7f86e0"/><path d="${stern5(0, -56, 14)}" fill="#fff3a0" ${k} class="leucht"/></g>`;
   }
   return "";
 }
 
 // Teilchen-Art je Landschaft (für die schwebende Ebene über der Landschaft)
-const TEILCHEN = { blume: "pollen", pilz: "sporen", lolli: "glitzer", kristall: "glitzer", muschel: "blasen", schilf: "gluehwurm", turm: "federn", lava: "funken", tanne: "schnee", stern: "glitzer" };
+const TEILCHEN = { wabe: "pollen", klotz: "konfetti", koralle: "blasen", laub: "blaetter", regenbogen: "glitzer", blume: "pollen", pilz: "sporen", lolli: "glitzer", kristall: "glitzer", muschel: "blasen", schilf: "gluehwurm", turm: "federn", lava: "funken", tanne: "schnee", stern: "glitzer" };
