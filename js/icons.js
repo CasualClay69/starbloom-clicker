@@ -69,6 +69,10 @@ const ICONS = {
   flagge: id => `<path d="M8 29V4" stroke="${ICON_TINTE}" stroke-width="2.6" stroke-linecap="round"/>
     <path d="M9 5.5c4-2 7 1.5 11 0s5-1 6-.5v11c-1-.5-2-1-6 .5s-7-2-11 0z" fill="#74d66c" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
     <path d="M14 8.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="#fff3a0"/><circle cx="8" cy="4" r="2" fill="#ffd23d" stroke="${ICON_TINTE}" stroke-width="1.5"/>`,
+  buch: id => `<path d="M16 8c-3-2.4-7.5-3-12-2v19c4.5-1 9-.4 12 2z" fill="#9fe08a" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M16 8c3-2.4 7.5-3 12-2v19c-4.5-1-9-.4-12 2z" fill="#c3f0b3" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="22" cy="17" rx="2.6" ry="2.2" fill="${ICON_TINTE}"/><circle cx="19.4" cy="13.3" r="1.2" fill="${ICON_TINTE}"/><circle cx="21.8" cy="12.2" r="1.2" fill="${ICON_TINTE}"/><circle cx="24.4" cy="13" r="1.2" fill="${ICON_TINTE}"/>
+    <path d="M7 10.5c2-.3 4.4 0 6 .8M7 14.5c2-.3 4.4 0 6 .8M7 18.5c2-.3 4.4 0 6 .8" stroke="#4f9a55" stroke-width="1.5" stroke-linecap="round"/>`,
 };
 function ICON(name, klasse = "") {
   const f = ICONS[name]; if (!f) return "";

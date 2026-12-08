@@ -198,7 +198,8 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 #monsterFlaeche { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; cursor: pointer; min-height: 0; overflow: visible; position: relative; touch-action: manipulation; }
 .monster { width: min(44vh, 350px); max-height: 100%; aspect-ratio: 1; transform-origin: 50% 88%; animation: atmen 2.2s ease-in-out infinite; }
 .monster svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 10px 8px rgba(59, 35, 64, 0.22)); }
-.monster.boss { width: min(52vh, 420px); }
+.monster.boss { width: min(50vh, 400px); }
+.monster.boss.ober { width: min(56vh, 450px); }
 .monster.kommt { animation: kommen 0.45s cubic-bezier(.25, 1.7, .5, 1), atmen 2.2s 0.45s ease-in-out infinite; }
 .monster.treffer svg { animation: treffer 0.17s ease-out; }
 .monster.weg { animation: weg 0.24s ease-in forwards; }
@@ -411,3 +412,22 @@ code { background: #fff; border: 1px solid #e5cfe0; border-radius: 5px; padding:
 #listenHinweis.an { display: inline-flex; }
 #listenHinweis.an:hover { transform: translateX(-50%) translateY(-2px); }
 @media (prefers-reduced-motion: reduce) { .heldKarte.bester .tippMarke { animation: none; } }
+
+/* ---------- Monster-Sammelbuch ---------- */
+.buchFenster { width: min(100%, 900px); }
+.buchKopf { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.buchSeite { flex: 1; text-align: center; padding: 8px 14px; border: 2.5px solid var(--tinte); border-radius: 16px; background: linear-gradient(var(--h1), var(--h2)); }
+.buchSeite b { display: block; font-size: 1.3rem; font-weight: 700; color: #fff; -webkit-text-stroke: 4px var(--tinte); paint-order: stroke fill; letter-spacing: 0.03em; }
+.buchSeite small { display: inline-block; margin-top: 4px; padding: 1px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.85); font-size: 0.8rem; font-weight: 600; }
+.buchKopf .knopf:disabled { opacity: 0.4; cursor: default; }
+.buchRaster { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.buchKarte { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 6px 10px; background: #fff; border: 2px solid #ecdbe8; border-radius: 18px; }
+.buchKarte.ober { background: #fffbea; border-color: #f0d98a; }
+.buchBild { width: 128px; height: 128px; }
+.buchBild svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.buchKarte b { font-size: 0.95rem; font-weight: 700; }
+.buchKarte small { font-size: 0.78rem; color: var(--tinte-weich); font-variant-numeric: tabular-nums; }
+.buchTitel { position: absolute; top: 6px; left: 8px; padding: 0 8px; border-radius: 999px; background: var(--gelb); border: 1.5px solid var(--tinte); font-size: 0.68rem; font-weight: 700; }
+.buchKarte.unbekannt .buchBild svg { filter: brightness(0) opacity(0.18); }
+.buchKarte.unbekannt b { color: #b9a7b6; }
+.buchFuss { margin: 12px 0 0 !important; text-align: center; color: var(--tinte-weich); }

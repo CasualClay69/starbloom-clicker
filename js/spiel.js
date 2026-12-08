@@ -51,13 +51,19 @@ function goldFaktor() { return upSumme("gold") * (faehigAktiv("gold") ? 2 : 1); 
 
 // ---------- Monster ----------
 function landschaftVon(z) { return Math.floor((z - 1) / 10); }
+// Jede Monsterart sieht immer gleich aus (fester Bild-Startwert) – so kann man sie im Sammelbuch wiedererkennen.
+// art: Zahl = Monsterart der Landschaft, "wache" = Wächter (jedes 5. Gebiet), "boss" = Oberwächter (jedes 10. Gebiet)
+function istOberwaechter(z) { return istBoss(z) && z % (REGEL.bossAlle * 2) === 0; }
+function artBild(li, art) { return li * 37 + (typeof art === "number" ? art * 11 + 5 : art === "boss" ? 29 : 31); }
+function buchSchluessel(li, art) { return li + "-" + art; }
 function neuesMonster() {
-  const z = S.zone, boss = istBoss(z), L = LANDSCHAFTEN[landschaftVon(z) % LANDSCHAFTEN.length];
+  const z = S.zone, boss = istBoss(z), ober = boss && istOberwaechter(z), li = landschaftVon(z) % LANDSCHAFTEN.length, L = LANDSCHAFTEN[li];
   const schatz = !boss && Math.random() < REGEL.schatzChance;
-  const seed = Math.floor(Math.random() * 1e9);
-  const name = boss ? N({ de: L.boss[0], en: L.boss[1] }) : schatz ? T("Schatzwichtel", "Treasure Sprite") : (n => SPRACHE === "de" ? n[0] : n[1])(L.monster[seed % L.monster.length]);
+  const art = ober ? "boss" : boss ? "wache" : Math.floor(Math.random() * L.monster.length);
+  const name = schatz ? T("Schatzwichtel", "Treasure Sprite") : N(art === "boss" ? { de: L.boss[0], en: L.boss[1] } : art === "wache" ? { de: L.wache[0], en: L.wache[1] } : { de: L.monster[art][0], en: L.monster[art][1] });
+  const bild = schatz ? Math.floor(Math.random() * 1e9) : artBild(li, art);
   const leben = monsterLeben(z);
-  M = { z, boss, schatz, seed, name, leben, max: leben, bossEnde: boss ? Date.now() + REGEL.bossZeit * 1000 : 0, tot: false };
+  M = { z, boss, ober, schatz, li, art, bild, name, leben, max: leben, bossEnde: boss ? Date.now() + REGEL.bossZeit * 1000 : 0, tot: false };
   ui.monsterNeu();
 }
 function schaden(menge, quelle) {   // quelle: "klick" | "dps" | "stern"
@@ -71,6 +77,8 @@ function besiegt() {
   S.gold += g; S.stat.gold += g; S.stat.kills++;
   if (M.boss) S.stat.bosse++;
   if (M.schatz) S.stat.schaetze++;
+  const sb = M.schatz ? "schatz" : buchSchluessel(M.li, M.art);   // Sammelbuch
+  S.stat.buch = S.stat.buch || {}; S.stat.buch[sb] = (S.stat.buch[sb] || 0) + 1;
   ui.monsterBesiegt(g);
   if (S.zone === S.hoechste) {
     S.kills = M.boss ? REGEL.monsterProGebiet : S.kills + 1;

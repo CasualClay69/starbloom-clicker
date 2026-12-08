@@ -91,7 +91,7 @@ pruefe("Standard wiederhergestellt", await ev(`REGEL.goldTeiler === REGEL_STANDA
 await ev(`ui.fensterZu(); $("knopfOptionen").click(); true`);
 pruefe("Optionen offen", await ev(`!!$("overlay")`));
 await ev(`ui.fensterZu(); true`);
-pruefe("Alle Landschaften und Monster zeichnen", await ev(`(() => { for (let l = 0; l < 10; l++) { landschaftSvg(l); for (let s = 0; s < 20; s++) monsterSvg(s, l, ["normal","boss","schatz"][s % 3]); } return true; })()`));
+pruefe("Alle Landschaften und Monster zeichnen", await ev(`(() => { for (let l = 0; l < 10; l++) { landschaftSvg(l); for (let s = 0; s < 20; s++) monsterSvg(s, l, ["normal","wache","boss","schatz"][s % 3]); } return true; })()`));
 pruefe("Keine undefined/NaN im Text", await ev(`!/undefined|NaN/.test(document.body.innerText)`));
 
 pruefe("Keine JS-Fehler", fehler.length === 0, fehler.join(" | "));

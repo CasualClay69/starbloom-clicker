@@ -8,6 +8,7 @@ let geloescht = false;
   ui.aufbauen();
   einfuehrung.aufbauen();
   album.aufbauen();
+  buch.aufbauen();
   ui.alles();
   neuesMonster();
   if (hatStand) offlineFortschritt();

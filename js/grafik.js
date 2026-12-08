@@ -37,7 +37,7 @@ const stern5 = (x, y, r, innen = 0.45) => {
 //  MONSTER
 // =====================================================
 const AUGENFARBEN = ["#5aa9ff", "#6fd16a", "#b07aff", "#ff8a3d", "#ff5d8f", "#2fc4b2"];
-function monsterSvg(seed, landschaft, art) {   // art: "normal" | "boss" | "schatz"
+function monsterSvg(seed, landschaft, art) {   // art: "normal" | "wache" | "boss" (Oberwächter) | "schatz"
   const r = zufall(seed * 7919 + 17), id = "m" + (++grafikNr);
   const li = landschaft % LANDSCHAFTEN.length, L = LANDSCHAFTEN[li];
   let farbe = L.farben[Math.floor(r() * L.farben.length)];
@@ -71,9 +71,16 @@ function monsterSvg(seed, landschaft, art) {   // art: "normal" | "boss" | "scha
   let hinten = "", s = "", vorne = "";
 
   // Aura für Wächter und Schatz
+  if (art === "wache") { defs += `<radialGradient id="${id}a"><stop offset="0" stop-color="#dfe8ff" stop-opacity=".7"/><stop offset="1" stop-color="#dfe8ff" stop-opacity="0"/></radialGradient>`; hinten += `<circle cx="${cx}" cy="${cy - 6}" r="105" fill="url(#${id}a)" class="aura"/>`; }
   if (art === "boss") { defs += `<radialGradient id="${id}a"><stop offset="0" stop-color="#ffe680" stop-opacity=".75"/><stop offset=".6" stop-color="#ff9fcf" stop-opacity=".25"/><stop offset="1" stop-color="#ff9fcf" stop-opacity="0"/></radialGradient>`; hinten += `<circle cx="${cx}" cy="${cy - 6}" r="118" fill="url(#${id}a)" class="aura"/>`; }
   if (art === "schatz") { defs += `<radialGradient id="${id}a"><stop offset="0" stop-color="#fff6b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff6b0" stop-opacity="0"/></radialGradient>`; hinten += `<circle cx="${cx}" cy="${cy}" r="110" fill="url(#${id}a)" class="aura"/>`; }
 
+  // Oberwächter: Königsumhang hinter dem Körper (von den Schultern bis knapp über den Boden) mit Goldkante
+  if (art === "boss") {
+    const um = `M${cx - rx * 0.55},${cy - ry * 0.7} C${cx - rx * 1.1},${cy - ry * 0.2} ${cx - rx * 1.4},${cy + ry * 0.5} ${cx - rx * 1.32},${unten - 2} Q${cx},${unten + 12} ${cx + rx * 1.32},${unten - 2} C${cx + rx * 1.4},${cy + ry * 0.5} ${cx + rx * 1.1},${cy - ry * 0.2} ${cx + rx * 0.55},${cy - ry * 0.7}Z`;
+    hinten += `<path d="${um}" fill="#a8327a" stroke="#ffd23d" stroke-width="10" stroke-linejoin="round"/><path d="${um}" fill="none" ${strichD}/>
+      <path d="M${cx - rx * 1.12},${cy - ry * 0.05} C${cx - rx * 1.3},${cy + ry * 0.4} ${cx - rx * 1.28},${unten - 14} ${cx - rx * 1.18},${unten - 6}" fill="none" stroke="#d65aa0" stroke-width="5" stroke-linecap="round"/>`;
+  }
   // ---- Merkmale hinter dem Körper ----
   const merk = Math.floor(r() * 5);   // allgemeines Merkmal
   const horn = heller("#fff1cf", 0.1);
@@ -138,7 +145,7 @@ function monsterSvg(seed, landschaft, art) {   // art: "normal" | "boss" | "scha
   // ---- Gesicht ----
   const augen = r() < 0.14 ? 1 : r() < 0.88 ? 2 : 3, ay = cy - ry * 0.16, ar = 14 + r() * 5;
   const iris = AUGENFARBEN[Math.floor(r() * AUGENFARBEN.length)], blickX = (r() - 0.5) * 5;
-  const lid = art === "boss" ? "boese" : deko === "schilf" ? "muede" : r() < 0.2 ? "muede" : "offen";
+  const lid = art === "boss" || art === "wache" ? "boese" : deko === "schilf" ? "muede" : r() < 0.2 ? "muede" : "offen";
   const wimpern = r() < 0.35;
   const auge = (x, y, rr, links) => {
     let a = `<g class="auge"><ellipse cx="${x}" cy="${y}" rx="${rr}" ry="${rr * 1.08}" fill="url(#${id}w)" ${strichD}/>
@@ -171,6 +178,17 @@ function monsterSvg(seed, landschaft, art) {   // art: "normal" | "boss" | "scha
 
   // ---- Wächter: Krone, Schatz: Sack und Funkeln ----
   if (art === "boss") vorne += `<g transform="translate(${cx} ${oben - 2})"><path d="M-30,6 L-36,-26 L-16,-10 L0,-34 L16,-10 L36,-26 L30,6Z" fill="#ffd23d" ${strichD}/><path d="M-30,6 L30,6 L30,0 L-30,0Z" fill="#f0a818"/><path d="M-26,-8 L-30,-20" stroke="#fff6c0" stroke-width="3" stroke-linecap="round"/><circle cx="0" cy="-6" r="5.5" fill="#ff5d8f" stroke="${kontur}" stroke-width="2"/><circle cx="-18" cy="-2" r="3.5" fill="#5aa9ff" stroke="${kontur}" stroke-width="1.5"/><circle cx="18" cy="-2" r="3.5" fill="#6fd16a" stroke="${kontur}" stroke-width="1.5"/></g>`;
+  if (art === "boss") {   // Zepter
+    const zx = cx + rx + 6, zy = cy + 18;
+    vorne += `<g transform="rotate(14 ${zx} ${zy})"><rect x="${zx - 4}" y="${zy - 66}" width="8" height="84" rx="4" fill="#ffd23d" ${strichD}/><circle cx="${zx}" cy="${zy - 74}" r="12" fill="#ff5d8f" ${strichD}/><circle cx="${zx - 4}" cy="${zy - 78}" r="3.5" fill="#fff" opacity=".9"/><path d="M${zx - 12},${zy - 60} h24" stroke="${kontur}" stroke-width="3.5" stroke-linecap="round"/><path d="M${zx - 11},${zy - 60} h22" stroke="#f0a818" stroke-width="2"/></g>`;
+  }
+  if (art === "wache") {   // Ritterhelm mit Federbusch
+    const hb = Math.max(38, rx * 0.72);
+    vorne += `<g transform="translate(${cx} ${oben + 12})"><path d="M${-hb * 0.15},${-hb * 0.7} C${-hb * 0.25},${-hb * 1.25} ${hb * 0.35},${-hb * 1.5} ${hb * 0.75},${-hb * 1.3} C${hb * 0.45},${-hb * 1.15} ${hb * 0.3},${-hb * 0.95} ${hb * 0.2},${-hb * 0.7}Z" fill="#ff5d6c" ${strichD}/>
+      <path d="M${-hb},8 C${-hb},${-hb * 0.95} ${hb},${-hb * 0.95} ${hb},8Z" fill="#d5dfee" ${strichD}/><path d="M${-hb * 1.08},6 H${hb * 1.08} V16 H${-hb * 1.08}Z" fill="#a9b8cf" ${strichD}/>
+      <path d="M0,${-hb * 0.68} V8" stroke="#a9b8cf" stroke-width="6"/><path d="M${-hb * 0.62},${-hb * 0.2} Q${-hb * 0.5},${-hb * 0.55} ${-hb * 0.18},${-hb * 0.66}" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>
+      ${[-0.7, -0.35, 0.35, 0.7].map(x => `<circle cx="${hb * x}" cy="11" r="2.5" fill="#fff" opacity=".8"/>`).join("")}</g>`;
+  }
   if (art === "schatz") {
     vorne += `<g transform="translate(${cx + rx + 4} ${cy + 26}) rotate(12)"><path d="M-14,-6 C-26,4 -24,24 0,24 C24,24 26,4 14,-6Z" fill="#d79b52" ${strichD}/><path d="M-10,-14 Q0,-8 10,-14 L8,-6 L-8,-6Z" fill="#c4863f" ${strichD}/><circle cx="0" cy="10" r="7" fill="#ffd23d" stroke="${kontur}" stroke-width="2"/></g>`;
     for (let i = 0; i < 5; i++) vorne += `<path class="funkel" style="animation-delay:${(i * 0.23).toFixed(2)}s" d="M0,-10 C1,-3 3,-1 10,0 C3,1 1,3 0,10 C-1,3 -3,1 -10,0 C-3,-1 -1,-3 0,-10Z" fill="#fffbd0" transform="translate(${(20 + r() * 160).toFixed(0)} ${(20 + r() * 90).toFixed(0)}) scale(${(0.7 + r() * 0.6).toFixed(2)})"/>`;
@@ -331,7 +349,7 @@ function landschaftSvg(index) {
   s += `<path d="M0,420 C200,392 360,404 500,404 C660,404 820,390 1000,412" fill="none" stroke="${heller(Z.boden[0], 0.35)}" stroke-width="5" opacity=".8"/>`;
   s += `<ellipse cx="500" cy="470" rx="260" ry="46" fill="url(#${id}p)"/>`;
   s += bodenDetails(L.deko, r);
-  for (const x of [60 + r() * 120, 820 + r() * 120]) s += deko(L.deko, x, 470 + r() * 30, 1.1 + r() * 0.3, r, 0);
+  for (const x of [190 + r() * 60, 750 + r() * 60]) s += deko(L.deko, x, 470 + r() * 30, 1.1 + r() * 0.3, r, 0);
   return `<svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice">${s}</svg>`;
 }
 function fernSchicht(art, id, r) {

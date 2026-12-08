@@ -180,8 +180,8 @@ const ui = (() => {
   // ---------- Monster ----------
   function monsterNeu() {
     const m = $("monster");
-    m.className = "monster kommt" + (M.boss ? " boss" : "") + (M.schatz ? " schatz" : "");
-    m.innerHTML = monsterSvg(M.seed, landschaftVon(M.z), M.boss ? "boss" : M.schatz ? "schatz" : "normal");
+    m.className = "monster kommt" + (M.boss ? " boss" : "") + (M.ober ? " ober" : "") + (M.schatz ? " schatz" : "");
+    m.innerHTML = monsterSvg(M.bild, M.li, M.ober ? "boss" : M.boss ? "wache" : M.schatz ? "schatz" : "normal");
     $("monsterName").textContent = M.name;
     $("monsterName").className = M.boss ? "boss" : M.schatz ? "schatz" : "";
     $("bossUhr").classList.toggle("an", M.boss);
