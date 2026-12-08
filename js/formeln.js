@@ -48,7 +48,6 @@ const REGEL_LISTE = [
   ["staubAb",          60,    "Sternenreise", "Funkelstaub ab dem Gebiet danach", 1, "Starblooms from the zone after this"],
   ["staubExponent",    1.6,   "Sternenreise", "Funkelstaub = (Gebiet − Grenze) ^ Exponent …", 0.05, "Starblooms = (zone − limit) ^ exponent …"],
   ["staubTeiler",      20,     "Sternenreise", "… ÷ diesen Wert", 0.5, "… ÷ this value"],
-  ["staubBonus",       0.15,  "Sternenreise", "Schaden pro Funkelstaub (+ Anteil)", 0.01, "Damage per Starbloom (+ share)"],
   // Sonstiges
   ["stickerBonus",     0.01,  "Sonstiges", "Schaden pro Sticker im Album (+ Anteil)", 0.005, "Damage per album sticker (+ share)"],
   ["offlineMaxStd",    12,    "Sonstiges", "Offline-Fortschritt höchstens (Stunden)", 1, "Offline progress at most (hours)"],
@@ -78,17 +77,17 @@ function monsterGold(z, schatz) {
 //   danach:                      floor(klickKostenSpaet × klickKostenWachstum^(Stufe − 1))
 function klickHeldinKosten(stufe) {
   const basis = stufe <= REGEL.klickKostenGrenze ? REGEL.klickKostenAnfang + stufe : REGEL.klickKostenSpaet;
-  return Math.floor(basis * Math.pow(REGEL.klickKostenWachstum, stufe - 1) * REGEL.kostenFaktor);
+  return Math.floor(basis * Math.pow(REGEL.klickKostenWachstum, stufe - 1) * REGEL.kostenFaktor * kostenMal);
 }
 // Heldenkosten: Stufe L → L+1
 function heldKosten(held, L) {
   if (held.klick) return klickHeldinKosten(L + 1);
-  return Math.ceil(held.kosten * REGEL.kostenFaktor * Math.pow(REGEL.kostenWachstum, L));
+  return Math.ceil(held.kosten * REGEL.kostenFaktor * kostenMal * Math.pow(REGEL.kostenWachstum, L));
 }
 // Kosten für n Stufen ab Stufe L (geometrische Summe)
 function heldKostenN(held, L, n) {
   if (held.klick) { let s = 0; for (let i = 0; i < n; i++) s += klickHeldinKosten(L + 1 + i); return s; }
-  const r = REGEL.kostenWachstum, a = held.kosten * REGEL.kostenFaktor * Math.pow(r, L);
+  const r = REGEL.kostenWachstum, a = held.kosten * REGEL.kostenFaktor * kostenMal * Math.pow(r, L);
   if (r === 1) return Math.ceil(a * n);
   return Math.ceil(a * (Math.pow(r, n) - 1) / (r - 1));
 }
@@ -99,7 +98,7 @@ function heldMaxKaufbar(held, L, gold) {
     while (n < 1e5) { const k = klickHeldinKosten(L + 1 + n); if (summe + k > gold) break; summe += k; n++; }
     return n;
   }
-  const r = REGEL.kostenWachstum, a = held.kosten * REGEL.kostenFaktor * Math.pow(r, L);
+  const r = REGEL.kostenWachstum, a = held.kosten * REGEL.kostenFaktor * kostenMal * Math.pow(r, L);
   if (gold < a) return 0;
   let n = r === 1 ? Math.floor(gold / a) : Math.floor(Math.log(gold * (r - 1) / a + 1) / Math.log(r));
   while (n > 0 && heldKostenN(held, L, n) > gold) n--;
@@ -124,4 +123,21 @@ function sternenstaubFuer(hoechstesGebiet) {
   return Math.floor(Math.pow(hoechstesGebiet - REGEL.staubAb, REGEL.staubExponent) / REGEL.staubTeiler) + 1;
 }
 
-if (typeof module === "object") module.exports = { naechsterMeilenstein, goldNormal, REGEL, REGEL_LISTE, REGEL_STANDARD, lebenskraft, istBoss, monsterLeben, monsterGold, heldKosten, heldKostenN, heldMaxKaufbar, meilensteinFaktor, heldSchaden, upgradePreis, sternenstaubFuer };
+
+// Sternenbaum: aus den gekauften Stufen (baum: id → Stufe) alle Wirkungen ausrechnen
+const BAUM_MAL = ["alle", "held", "klick", "gold", "kosten", "abklingen", "ernte"];
+function baumWerte(baum, liste) {
+  const w = { alle: 1, held: 1, klick: 1, gold: 1, kosten: 1, abklingen: 1, ernte: 1, krit: 0, schatz: 0, bossZeit: 0, dauer: 0 };
+  for (const k of liste) {
+    const L = (baum && baum[k.id]) || 0; if (!L) continue;
+    if (BAUM_MAL.includes(k.art)) w[k.art] *= k.rechnung === "mal" ? Math.pow(k.wert, L) : 1 + k.wert * L;
+    else w[k.art] += k.wert * L;
+  }
+  return w;
+}
+function baumKosten(knoten, L) { return Math.ceil(knoten.basis * Math.pow(knoten.wachstum, L)); }
+// Rabatt aus dem Sternenbaum (im Browser gesetzt, in der Simulation über setzeKostenMal)
+let kostenMal = 1;
+function setzeKostenMal(x) { kostenMal = x; }
+
+if (typeof module === "object") module.exports = { baumWerte, baumKosten, setzeKostenMal, naechsterMeilenstein, goldNormal, REGEL, REGEL_LISTE, REGEL_STANDARD, lebenskraft, istBoss, monsterLeben, monsterGold, heldKosten, heldKostenN, heldMaxKaufbar, meilensteinFaktor, heldSchaden, upgradePreis, sternenstaubFuer };

@@ -44,7 +44,7 @@ body {
   display: flex; flex-direction: column;
 }
 ::selection { background: #ffd0e6; color: var(--tinte); }
-button { font-family: inherit; color: inherit; cursor: pointer; }
+button { font-family: inherit; color: inherit; cursor: var(--zeiger-knopf); }
 :focus-visible { outline: 3px solid var(--lila-tief); outline-offset: 3px; border-radius: 12px; }
 .versteckt { display: none !important; }
 .ic { width: 1.15em; height: 1.15em; vertical-align: -0.22em; flex-shrink: 0; overflow: visible; }
@@ -123,7 +123,7 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 .heldUps { display: flex; gap: 5px; }
 .upKnopf { --lippe: #e6d8ea; width: 30px; height: 30px; border-radius: 50%; border-width: 2px; font-size: 1rem; padding: 0 0 2px; display: grid; place-items: center; box-shadow: inset 0 -3px 0 var(--lippe); }
 .upKnopf .ic { width: 1.05em; height: 1.05em; vertical-align: 0; }
-.upKnopf.gesperrt { opacity: 0.32; filter: grayscale(1); cursor: default; box-shadow: none; }
+.upKnopf.gesperrt { opacity: 0.32; filter: grayscale(1); cursor: var(--zeiger); box-shadow: none; }
 .upKnopf.kaufbar { --farbe: var(--gelb); --lippe: var(--gelb-tief); background: linear-gradient(#ffeea0, var(--gelb)); animation: wippen 1.1s ease-in-out infinite; }
 .upKnopf.gekauft { --farbe: #c9f5c2; --lippe: var(--gruen-tief); background: linear-gradient(#e6ffe0, #b9eeb0); }
 @keyframes wippen { 50% { transform: translateY(-3px); } }
@@ -131,7 +131,7 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
   border-radius: 16px; min-width: 124px; padding: 6px 10px 9px; display: flex; flex-direction: column; align-items: center; font-weight: 700; color: #1f4a22; }
 .kaufKnopf .kaufText { font-size: 0.84rem; font-weight: 600; }
 .kaufKnopf .kaufPreis { font-size: 1.02rem; white-space: nowrap; color: var(--tinte); }
-.kaufKnopf.zuTeuer { --farbe: #ece4ee; --lippe: #cfc2d4; background: linear-gradient(#f7f2f8, #ece4ee); color: #8f7f95; cursor: default; }
+.kaufKnopf.zuTeuer { --farbe: #ece4ee; --lippe: #cfc2d4; background: linear-gradient(#f7f2f8, #ece4ee); color: #8f7f95; cursor: var(--zeiger); }
 .kaufKnopf.zuTeuer .kaufPreis { color: #8f7f95; }
 .kaufKnopf.zuTeuer .ic { filter: grayscale(0.8); opacity: 0.7; }
 
@@ -149,10 +149,10 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 .zoneKnopf .ic { width: 1.1em; height: 1.1em; vertical-align: 0; }
 .zoneKnopf.boss { --farbe: #ffe58a; --lippe: var(--gelb-tief); background: linear-gradient(#fff4c2, #ffe58a); }
 .zoneKnopf.aktiv { --farbe: var(--rosa); --lippe: var(--rosa-tief); background: linear-gradient(#ffb3d6, var(--rosa)); color: #fff; letter-spacing: 0.03em; -webkit-text-stroke: 3px var(--tinte); paint-order: stroke fill; transform: scale(1.18); z-index: 1; }
-.zoneKnopf.zu { opacity: 0.4; cursor: default; filter: grayscale(0.6); }
+.zoneKnopf.zu { opacity: 0.4; cursor: var(--zeiger); filter: grayscale(0.6); }
 .pfeil { --farbe: #fff4d1; --lippe: #e4c98a; font-size: 1.1rem; }
 .pfeil .ic { vertical-align: 0; }
-.pfeil:disabled { opacity: 0.35; cursor: default; }
+.pfeil:disabled { opacity: 0.35; cursor: var(--zeiger); }
 #vorwaerts { margin-left: 6px; }
 #vorwaerts.an { --farbe: var(--gruen); --lippe: var(--gruen-tief); background: linear-gradient(#c8f5bb, var(--gruen)); }
 #gebietName { margin-top: 10px; font-weight: 600; font-size: 1.12rem; color: #fff; -webkit-text-stroke: 4px var(--tinte); paint-order: stroke fill; filter: drop-shadow(0 2px 2px rgba(59, 35, 64, 0.35)); letter-spacing: 0.05em; }
@@ -195,7 +195,7 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 @keyframes leucht { to { filter: drop-shadow(0 0 6px #fff3a0) brightness(1.15); } }
 
 /* ---------- Monster ---------- */
-#monsterFlaeche { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; cursor: pointer; min-height: 0; overflow: visible; position: relative; touch-action: manipulation; }
+#monsterFlaeche { flex: 1; width: 100%; display: flex; align-items: center; justify-content: center; cursor: var(--zeiger-monster); min-height: 0; overflow: visible; position: relative; touch-action: manipulation; }
 .monster { width: min(44vh, 350px); max-height: 100%; aspect-ratio: 1; transform-origin: 50% 88%; animation: atmen 2.2s ease-in-out infinite; }
 .monster svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 10px 8px rgba(59, 35, 64, 0.22)); }
 .monster.boss { width: min(50vh, 400px); }
@@ -245,7 +245,7 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 .faehigKnopf .fTaste { position: absolute; top: -8px; left: -8px; width: 24px; height: 24px; border-radius: 50%; background: var(--tinte); color: #fff; font-size: 0.8rem; font-weight: 700; display: grid; place-items: center; z-index: 3; box-shadow: 0 2px 4px rgba(59, 35, 64, 0.3); }
 .faehigKnopf .fUhr { position: absolute; bottom: -13px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; font-weight: 700; background: #fff; border: 2px solid var(--tinte); border-radius: 999px; padding: 0 7px; white-space: nowrap; z-index: 3; }
 .faehigKnopf .fUhr:empty { display: none; }
-.faehigKnopf.gesperrt { filter: grayscale(1); opacity: 0.45; cursor: default; }
+.faehigKnopf.gesperrt { filter: grayscale(1); opacity: 0.45; cursor: var(--zeiger); }
 .faehigKnopf.aktiv { --farbe: var(--gelb); --lippe: var(--gelb-tief); background: linear-gradient(#fff1a8, var(--gelb)); animation: bereit 0.9s ease-in-out infinite; }
 
 /* ---------- Effekte ---------- */
@@ -341,7 +341,7 @@ code { background: #fff; border: 1px solid #e5cfe0; border-radius: 5px; padding:
 .blasePippa svg { width: 100%; height: 100%; display: block; }
 .blaseText { margin: 0; flex: 1; font-size: 1rem; font-weight: 600; line-height: 1.3; }
 .blaseZu {
-  flex: none; pointer-events: auto; cursor: pointer; width: 34px; height: 34px; padding: 0; display: grid; place-items: center;
+  flex: none; pointer-events: auto; cursor: var(--zeiger-knopf); width: 34px; height: 34px; padding: 0; display: grid; place-items: center;
   border: 2.5px solid var(--tinte); border-radius: 50%; background: linear-gradient(#e9ffe3, #bfeeb4);
   box-shadow: inset 0 -3px 0 rgba(62, 157, 69, 0.35), var(--schatten-klein); font-size: 1.2rem;
 }
@@ -419,7 +419,7 @@ code { background: #fff; border: 1px solid #e5cfe0; border-radius: 5px; padding:
 .buchSeite { flex: 1; text-align: center; padding: 8px 14px; border: 2.5px solid var(--tinte); border-radius: 16px; background: linear-gradient(var(--h1), var(--h2)); }
 .buchSeite b { display: block; font-size: 1.3rem; font-weight: 700; color: #fff; -webkit-text-stroke: 4px var(--tinte); paint-order: stroke fill; letter-spacing: 0.03em; }
 .buchSeite small { display: inline-block; margin-top: 4px; padding: 1px 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.85); font-size: 0.8rem; font-weight: 600; }
-.buchKopf .knopf:disabled { opacity: 0.4; cursor: default; }
+.buchKopf .knopf:disabled { opacity: 0.4; cursor: var(--zeiger); }
 .buchRaster { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 .buchKarte { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 6px 6px 10px; background: #fff; border: 2px solid #ecdbe8; border-radius: 18px; }
 .buchKarte.ober { background: #fffbea; border-color: #f0d98a; }
@@ -441,3 +441,57 @@ code { background: #fff; border: 1px solid #e5cfe0; border-radius: 5px; padding:
 .seegras { transform-box: fill-box; transform-origin: 50% 100%; animation: seegras 4s ease-in-out infinite alternate; }
 @keyframes seegras { from { transform: skewX(-6deg); } to { transform: skewX(6deg); } }
 @media (prefers-reduced-motion: reduce) { .seegras { animation: none; } }
+
+/* ---------- Sternenbaum ---------- */
+.baumFenster { width: min(100%, 940px); }
+.baumFenster .fensterInhalt { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 0 18px; align-items: start; }
+.baumFenster .baumKopf { grid-column: 1 / -1; }
+.baumFenster .baumInfo { margin-top: 6px; }
+@media (max-width: 760px) { .baumFenster .fensterInhalt { grid-template-columns: 1fr; } }
+.baumKopf { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 600; margin-bottom: 8px; }
+.baumKopf b { font-size: 1.25rem; }
+.baumFlaeche { position: relative; aspect-ratio: 1 / 0.8; max-height: 62vh; margin: 6px 28px 34px; border-radius: 22px;
+  background: radial-gradient(circle at 50% 100%, #fff3c9 0, rgba(255, 243, 201, 0) 45%), linear-gradient(#efe6ff, #fdf2fa); border: 2.5px dashed #d9c3e6; }
+.baumLinien { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.baumLinien line { stroke: #d8c8e0; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-width: 6px; }
+.baumLinien line.an { stroke: #c98a55; }
+.baumKnoten { --f: #ff9fcf; position: absolute; translate: -50% -50%; width: 62px; height: 62px; border-radius: 50%; border: var(--kontur); display: grid; place-items: center; padding: 0 0 3px;
+  background: radial-gradient(circle at 40% 30%, #fff, var(--f) 75%); box-shadow: inset 0 -4px 0 rgba(59, 35, 64, 0.18), var(--schatten-klein); transition: transform 0.12s; }
+.baumKnoten .ic { width: 30px; height: 30px; vertical-align: 0; }
+.baumKnoten:hover { transform: scale(1.07); }
+.baumKnoten .baumStufe { position: absolute; bottom: -14px; left: 50%; translate: -50% 0; background: #fff; border: 2px solid var(--tinte); border-radius: 999px; padding: 0 7px; font-size: 0.78rem; font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.baumKnoten.zu { background: #ece4ee; filter: grayscale(0.7); opacity: 0.65; }
+.baumKnoten.kaufbar { animation: bereit 1.4s ease-in-out infinite; box-shadow: 0 0 0 4px #fff3a0, 0 0 16px 4px rgba(255, 210, 61, 0.8), var(--schatten-klein); }
+.baumKnoten.voll { box-shadow: 0 0 0 4px #ffd23d, var(--schatten-klein); }
+.baumKnoten.voll .baumStufe { background: #ffe98a; }
+.baumKnoten.gewaehlt { outline: 4px solid var(--lila-tief); outline-offset: 4px; }
+.baumKnoten.gelernt { animation: gelernt 0.5s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes gelernt { 40% { transform: scale(1.3) rotate(-8deg); } }
+.baumInfo { border: 2.5px solid var(--tinte); border-radius: 20px; padding: 12px 16px; background: linear-gradient(#fff, color-mix(in srgb, var(--f) 22%, #fff)); }
+.baumInfo p { margin: 8px 0; }
+.baumInfoKopf { display: flex; align-items: center; gap: 8px; font-size: 1.15rem; }
+.baumInfoKopf .ic { width: 1.6em; height: 1.6em; }
+.baumInfoKopf span { margin-left: auto; font-size: 0.9rem; font-weight: 600; color: var(--tinte-weich); }
+.baumHinweis { color: var(--tinte-weich); font-weight: 600; }
+#baumKauf:disabled { filter: grayscale(0.7); opacity: 0.6; cursor: var(--zeiger); }
+#knopfBaum.bereit { animation: bereit 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .baumKnoten.kaufbar, #knopfBaum.bereit { animation: none; } }
+
+/* ---------- Dev-Menü (nur zum Testen) ---------- */
+.devFenster { width: min(100%, 760px); }
+.devFenster .statListe { font-size: 0.86rem; }
+.devFenster .statListe b { text-align: right; }
+.devReihe { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.devReihe input { width: 110px; font: inherit; font-weight: 700; padding: 6px 10px; border: 2.5px solid var(--tinte); border-radius: 12px; background: #fff; }
+
+/* ---------- Mauszeiger im Spielstil ---------- */
+:root {
+  --zeiger: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M5 3.5v20.5c0 1 1.1 1.5 1.8.8l4.6-4.4 3.4 7.6c.3.7 1.1 1 1.8.7l2.6-1.2c.7-.3 1-1.1.7-1.8l-3.4-7.5 6.3-.4c1-.1 1.4-1.2.7-1.9L6.8 2.7C6.1 2 5 2.5 5 3.5z%22 fill=%22%23fff9f1%22 stroke=%22%233b2340%22 stroke-width=%222.2%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M7.6 7.5v10.5l2.2-2.1%22 fill=%22none%22 stroke=%22%23ff9fcf%22 stroke-width=%222%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 5 3, auto;
+  --zeiger-knopf: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M12.5 12.5l16 16%22 stroke=%22%233b2340%22 stroke-width=%226%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M12.5 12.5l16 16%22 stroke=%22%23c98a55%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M22 22l6.5 6.5%22 stroke=%22%23fff3a0%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpolygon points=%2210.0,2.5 12.1,7.2 17.1,7.7 13.3,11.1 14.4,16.1 10.0,13.5 5.6,16.1 6.7,11.1 2.9,7.7 7.9,7.2%22 fill=%22%23ff9fcf%22 stroke=%22%233b2340%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%228.3%22 cy=%228.3%22 r=%221.6%22 fill=%22%23fff%22/%3E%3C/svg%3E") 10 10, pointer;
+  --zeiger-monster: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2232%22 height=%2232%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M12.5 12.5l16 16%22 stroke=%22%233b2340%22 stroke-width=%226%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M12.5 12.5l16 16%22 stroke=%22%23c98a55%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpath d=%22M22 22l6.5 6.5%22 stroke=%22%23fff3a0%22 stroke-width=%223%22 stroke-linecap=%22round%22/%3E%3Cpolygon points=%2210.0,1.0 12.5,6.6 18.6,7.2 14.0,11.3 15.3,17.3 10.0,14.2 4.7,17.3 6.0,11.3 1.4,7.2 7.5,6.6%22 fill=%22%23ffe27a%22 stroke=%22%233b2340%22 stroke-width=%222%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%228.3%22 cy=%228.3%22 r=%221.6%22 fill=%22%23fff%22/%3E%3Cpath d=%22M23 4l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z%22 fill=%22%23fff%22 stroke=%22%233b2340%22 stroke-width=%221.2%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E") 10 10, pointer;
+}
+html, body { cursor: var(--zeiger); }
+button:not(:disabled), [role="button"], a, label, .sticker, .buchKarte, select { cursor: var(--zeiger-knopf); }
+#monsterFlaeche { cursor: var(--zeiger-monster); }
+button:disabled, .kaufKnopf.zuTeuer, .upKnopf.gesperrt, .faehigKnopf.gesperrt, .zoneKnopf.zu, .pfeil:disabled { cursor: var(--zeiger); }
+input[type="number"], input[type="text"], textarea { cursor: text; }

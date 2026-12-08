@@ -5,7 +5,7 @@
 //  (gezählt ab dem Start bzw. ab „Einführung neu starten“).
 // =====================================================
 const EINFUEHRUNG = [
-  { id: "klick", seite: "links", ohneRing: true, ziel: () => $("monster"),
+  { id: "klick", seite: "links", ohneRing: true, ruhig: true, ziel: () => $("monster"),
     wann: () => true, z: () => S.stat.kills, n: 3,
     de: "Tippe auf das Monster! Jeder Treffer macht Schaden.", en: "Tap the monster! Every hit deals damage." },
   { id: "pippa", seite: "rechts", ziel: () => $("held0").querySelector(".kaufKnopf"),
@@ -26,6 +26,9 @@ const EINFUEHRUNG = [
   { id: "album", seite: "links", ziel: () => $("knopfAlbum"),
     wann: () => stickerAnzahl() > 0, z: () => S.stat.albumOffen || 0, n: 1,
     de: "Juhu, dein erster Sticker! Schau ihn dir im Album an. Jeder Sticker macht deine Helden stärker.", en: "Yay, your first sticker! Take a look in the album. Every sticker makes your heroes stronger." },
+  { id: "baum", seite: "links", ziel: () => $("knopfBaum"),
+    wann: () => S.blueten > 0 && sternenbaum.etwasKaufbar(), z: () => S.stat.baumGekauft || 0, n: 1,
+    de: "Sternblüten! Damit lernst du im Sternenbaum neue Kräfte – und die bleiben für immer.", en: "Starblooms! Use them in the Star Tree to learn new powers – and they stay forever." },
   { id: "next", seite: "unten", ziel: () => document.querySelector('#kaufMenge [data-n="next"]'),
     wann: () => S.stufen[1] >= 5, z: () => S.stat.nextGewaehlt || 0, n: 1,
     de: "Tipp: Mit „Next“ kaufst du gleich so viele Stufen, bis dein Held das nächste Ziel erreicht.", en: "Tip: “Next” buys just enough levels for your hero to reach the next goal." },
@@ -69,10 +72,16 @@ const einfuehrung = (() => {
       blase.className = "an " + schritt.seite;
     }
     ringSetzen(schritt.ohneRing ? null : z);
-    platzieren(z, schritt.seite);
+    platzieren(z, schritt.seite, schritt.ruhig);
   }
-  function platzieren(z, seite) {
-    const r = z.getBoundingClientRect(), b = blase.getBoundingClientRect(), abstand = 16;
+  // Rahmen ohne Animation (transform): für Ziele, die wackeln oder hüpfen – sonst wandert die Blase mit
+  function ruhigerRahmen(z) {
+    const p = z.offsetParent; if (!p) return z.getBoundingClientRect();
+    const pr = p.getBoundingClientRect(), left = pr.left + p.clientLeft + z.offsetLeft, top = pr.top + p.clientTop + z.offsetTop;
+    return { left, top, width: z.offsetWidth, height: z.offsetHeight, right: left + z.offsetWidth, bottom: top + z.offsetHeight };
+  }
+  function platzieren(z, seite, ruhig) {
+    const r = ruhig ? ruhigerRahmen(z) : z.getBoundingClientRect(), b = blase.getBoundingClientRect(), abstand = 16;
     let x, y;
     if (seite === "rechts") { x = r.right + abstand; y = r.top + r.height / 2 - b.height / 2; }
     else if (seite === "links") { x = r.left - b.width - abstand; y = r.top + r.height / 2 - b.height / 2; }

@@ -9,6 +9,8 @@ let geloescht = false;
   einfuehrung.aufbauen();
   album.aufbauen();
   buch.aufbauen();
+  sternenbaum.aufbauen();
+  dev.aufbauen();
   ui.alles();
   neuesMonster();
   if (hatStand) offlineFortschritt();

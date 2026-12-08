@@ -71,7 +71,7 @@ const ui = (() => {
       const b = el("button", "faehigKnopf", `<span class="fRing"></span><span class="fSymbol">${ICON(f.symbol)}</span><span class="fTaste">${n + 1}</span><span class="fUhr"></span>`);
       b.id = "f-" + f.id;
       b.onclick = () => faehigNutzen(f.id);
-      b.onmouseenter = () => tipp(b, `<b>${N(f)}</b><br>${T(f.textDe, f.textEn)}<br><small>${faehigFrei(f) ? T("Abklingzeit", "Cooldown") + ": " + dauer(f.abklingen) : T(`Freischalten: ${N(HELDEN[f.held])} Stufe ${f.stufe}`, `Unlock: ${N(HELDEN[f.held])} level ${f.stufe}`)}</small>`);
+      b.onmouseenter = () => tipp(b, `<b>${N(f)}</b><br>${T(f.textDe, f.textEn)}<br><small>${faehigFrei(f) ? T("Abklingzeit", "Cooldown") + ": " + dauer(faehigAbklingen(f)) : T(`Freischalten: ${N(HELDEN[f.held])} Stufe ${f.stufe}`, `Unlock: ${N(HELDEN[f.held])} level ${f.stufe}`)}</small>`);
       b.onmouseleave = () => tipp(null);
       fl.appendChild(b);
     });
@@ -272,7 +272,7 @@ const ui = (() => {
   function werte() {
     $("goldWert").textContent = zahl(S.gold);
     $("bluetenWert").textContent = zahl(S.blueten);
-    $("bluetenBox").title = T(`Jede Sternblüte: +${Math.round(REGEL.staubBonus * 100)} % Schaden`, `Each Starbloom: +${Math.round(REGEL.staubBonus * 100)}% damage`);
+    $("bluetenBox").title = T("Sternblüten: Lerne damit neue Kräfte im Sternenbaum", "Starblooms: learn new powers in the Star Tree");
     $("dpsWert").innerHTML = `${ICON("schwert")} ${zahl(gesamtDps())} ${T("pro Sek.", "DPS")} · ${ICON("faust")} ${zahl(klickSchaden())} ${T("pro Klick", "per click")}`;
     const neu = reiseBlueten();
     $("knopfReise").classList.toggle("bereit", neu > 0);
@@ -284,7 +284,7 @@ const ui = (() => {
       const b = $("f-" + f.id), st = S.faehig[f.id] || {}, frei = faehigFrei(f);
       const aktiv = st.aktivBis > jetzt, wartet = st.bereitAb > jetzt;
       b.classList.toggle("gesperrt", !frei); b.classList.toggle("aktiv", aktiv); b.classList.toggle("wartet", wartet && !aktiv);
-      b.style.setProperty("--anteil", aktiv ? (st.aktivBis - jetzt) / (f.dauer * 1000) : wartet ? (st.bereitAb - jetzt) / (f.abklingen * 1000) : 0);
+      b.style.setProperty("--anteil", aktiv ? (st.aktivBis - jetzt) / (faehigDauer(f) * 1000) : wartet ? (st.bereitAb - jetzt) / (faehigAbklingen(f) * 1000) : 0);
       b.querySelector(".fUhr").textContent = aktiv ? dauer((st.aktivBis - jetzt) / 1000) : wartet ? dauer((st.bereitAb - jetzt) / 1000) : "";
     });
   }
@@ -294,7 +294,7 @@ const ui = (() => {
       if (M.boss && !M.tot) {
         const rest = Math.max(0, (M.bossEnde - Date.now()) / 1000);
         $("bossUhrText").textContent = rest.toFixed(1) + " s";
-        $("bossUhrBalken").style.width = (rest / REGEL.bossZeit * 100) + "%";
+        $("bossUhrBalken").style.width = (rest / bossZeit() * 100) + "%";
       }
     }
     const jetzt = performance.now();
@@ -320,9 +320,9 @@ const ui = (() => {
     const neu = reiseBlueten();
     const text = neu > 0
       ? T(`<p>Deine Helden reisen zu den Sternen und beginnen ganz von vorn – mit <b>${zahl(neu)} neuen Sternblüten</b>.</p>
-          <p>Jede Sternblüte gibt dauerhaft <b>+${Math.round(REGEL.staubBonus * 100)} %</b> Schaden. Gold, Heldenstufen und Verbesserungen gehen verloren.</p>`,
+          <p>Mit Sternblüten lernst du im <b>Sternenbaum</b> neue Kräfte, die für immer bleiben. Gold, Heldenstufen und Verbesserungen gehen verloren.</p>`,
           `<p>Your heroes travel to the stars and start over – with <b>${zahl(neu)} new Starblooms</b>.</p>
-          <p>Each Starbloom permanently gives <b>+${Math.round(REGEL.staubBonus * 100)}%</b> damage. Gold, hero levels and upgrades are lost.</p>`)
+          <p>Use Starblooms in the <b>Star Tree</b> to learn new powers that last forever. Gold, hero levels and upgrades are lost.</p>`)
       : T(`<p>Erreiche Gebiet ${REGEL.staubAb + 1}, um Sternblüten zu sammeln.</p>`, `<p>Reach zone ${REGEL.staubAb + 1} to collect Starblooms.</p>`);
     fenster(`${ICON("reise")} ${T("Sternenreise", "Star Journey")}`, text, neu > 0
       ? [[T("Abbrechen", "Cancel"), fensterZu], [T("Zu den Sternen!", "To the stars!"), () => { fensterZu(); sternenreise(); }, "haupt"]]

@@ -51,7 +51,7 @@ await ev(`S.stufen[1] = 5; true`); await schlaf(700);
 pruefe("8 Next", (await schritt()) === await ev(`T(EINFUEHRUNG.find(s => s.id === "next").de, EINFUEHRUNG.find(s => s.id === "next").en)`), await schritt());
 await foto("next");
 await ev(`document.querySelector('#kaufMenge [data-n="next"]').click(); true`); await schlaf(700);
-pruefe("Einführung fertig", !(await schritt()) && await ev(`EINFUEHRUNG.every(s => S.einf[s.id])`));
+pruefe("Einführung fertig", !(await schritt()) && await ev(`EINFUEHRUNG.filter(s => s.id !== "baum").every(s => S.einf[s.id])`));
 await ev(`speichern(); location.reload(); true`); await schlaf(1500);
 pruefe("Bleibt nach Neuladen fertig", !(await schritt()));
 await ev(`einfuehrung.neuStarten(); true`); await schlaf(700);

@@ -74,6 +74,10 @@ const ICONS = {
     <ellipse cx="22" cy="17" rx="2.6" ry="2.2" fill="${ICON_TINTE}"/><circle cx="19.4" cy="13.3" r="1.2" fill="${ICON_TINTE}"/><circle cx="21.8" cy="12.2" r="1.2" fill="${ICON_TINTE}"/><circle cx="24.4" cy="13" r="1.2" fill="${ICON_TINTE}"/>
     <path d="M7 10.5c2-.3 4.4 0 6 .8M7 14.5c2-.3 4.4 0 6 .8M7 18.5c2-.3 4.4 0 6 .8" stroke="#4f9a55" stroke-width="1.5" stroke-linecap="round"/>`,
 };
+// Sternenbaum: kleiner Baum mit Blüten-Krone
+ICONS.baum = id => `<path d="M14 30v-9.5c0-1 .5-1.8 1.2-2.4L16 17l.8 1.1c.7.6 1.2 1.4 1.2 2.4V30z" fill="#c98a55" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M16 3.5c3.4 0 5.6 2.3 5.8 4.6 2.8.4 4.7 2.8 4.4 5.6-.3 2.7-2.7 4.5-5.3 4.3-1 1.6-3 2.5-4.9 2.5s-3.9-.9-4.9-2.5c-2.6.2-5-1.6-5.3-4.3-.3-2.8 1.6-5.2 4.4-5.6.2-2.3 2.4-4.6 5.8-4.6z" fill="#b6eaa3" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="11" cy="12" r="2.1" fill="#ff9fcf" stroke="${ICON_TINTE}" stroke-width="1.3"/><circle cx="20.5" cy="9.5" r="2.1" fill="#fff3a0" stroke="${ICON_TINTE}" stroke-width="1.3"/><circle cx="21" cy="15.5" r="2.1" fill="#ff9fcf" stroke="${ICON_TINTE}" stroke-width="1.3"/><circle cx="15" cy="15.5" r="1.6" fill="#fff" stroke="${ICON_TINTE}" stroke-width="1.2"/>`;
 function ICON(name, klasse = "") {
   const f = ICONS[name]; if (!f) return "";
   return `<svg class="ic ${klasse}" viewBox="0 0 32 32" aria-hidden="true">${f("ic" + (++iconNr))}</svg>`;

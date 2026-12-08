@@ -2,7 +2,7 @@
 // Spielt wie ein Kind: kauft gierig, reist, wenn es nicht mehr weitergeht, und zählt alle Sticker-Werte mit.
 const fs = require("fs");
 const F = require("../js/formeln.js");
-const { HELDEN } = require("../js/daten.js");
+const { HELDEN, STERNENBAUM } = require("../js/daten.js");
 const klicks = Number(process.argv[2] ?? 4), stundenMax = Number(process.argv[3] ?? 10);
 if (process.argv[4]) {
   const d = JSON.parse(fs.readFileSync(process.argv[4], "utf8"));
@@ -12,7 +12,17 @@ if (process.argv[4]) {
 const R = F.REGEL;
 const STILL = Number(process.env.STILL || 180);   // so viele Sekunden ohne neues Gebiet → Sternenreise
 
-let blueten = 0, rekord = 1, reisen = 0, t = 0;
+let blueten = 0, gesamt = 0, rekord = 1, reisen = 0, t = 0;
+const baum = {}; let B = F.baumWerte(baum, STERNENBAUM);
+// Kind-Strategie: immer den günstigsten freien Knoten kaufen
+function baumKaufen() {
+  for (;;) {
+    const frei = STERNENBAUM.filter(k => (baum[k.id] || 0) < k.max && (!k.vor || baum[k.vor] > 0)).map(k => ({ k, p: F.baumKosten(k, baum[k.id] || 0) })).sort((a, b) => a.p - b.p);
+    if (!frei.length || frei[0].p > blueten) break;
+    blueten -= frei[0].p; baum[frei[0].k.id] = (baum[frei[0].k.id] || 0) + 1;
+  }
+  B = F.baumWerte(baum, STERNENBAUM); F.setzeKostenMal(B.kosten);
+}
 const st = { kills: 0, bosse: 0, gold: 0, ups: 0, maxStufe: 0, maxHelden: 0, klicks: 0 };
 let stufen, ups, gold, zone, hoechste, kills, letzterFortschritt;
 function neu() { stufen = HELDEN.map(() => 0); ups = new Set(); gold = 0; zone = 1; hoechste = 1; kills = 0; letzterFortschritt = t; }
@@ -20,12 +30,12 @@ neu();
 function mult(i) { let m = 1; HELDEN[i].ups.forEach(([s, art, w], j) => { if (ups.has(i + "-" + j) && art === "held") m *= w; }); return m; }
 function wert(art) { let m = art === "klick" || art === "gold" || art === "alle" ? 1 : 0; HELDEN.forEach((h, i) => h.ups.forEach(([s, a, w], j) => { if (ups.has(i + "-" + j) && a === art) m = art === "klick" || art === "gold" || art === "alle" ? m * w : m + w; })); return m; }
 function stickerZahl() { return 0; }   // vorsichtig: Sticker-Bonus nicht mitgerechnet
-function faktor() { return (1 + blueten * R.staubBonus) * (1 + stickerZahl() * R.stickerBonus); }
-function dps() { let s = 0; HELDEN.forEach((h, i) => { if (!h.klick) s += F.heldSchaden(h, stufen[i]) * mult(i); }); return s * wert("alle") * faktor(); }
+function faktor() { return B.alle * (1 + stickerZahl() * R.stickerBonus); }
+function dps() { let s = 0; HELDEN.forEach((h, i) => { if (!h.klick) s += F.heldSchaden(h, stufen[i]) * mult(i); }); return s * wert("alle") * faktor() * B.held; }
 function klickSchaden() {
   const L = stufen[0];
-  const basis = (R.klickBasis + R.klickProStufe * L * F.meilensteinFaktor(L)) * wert("klick") * faktor();
-  const krit = Math.min(1, R.kritChance + wert("krit"));
+  const basis = (R.klickBasis + R.klickProStufe * L * F.meilensteinFaktor(L)) * wert("klick") * faktor() * B.klick;
+  const krit = Math.min(1, R.kritChance + wert("krit") + B.krit);
   return (basis + dps() * wert("klickDps")) * (1 + krit * (R.kritMal - 1));
 }
 function schaden() { return dps() + Math.min(klicks, R.maxKlicksProSek) * klickSchaden(); }
@@ -51,25 +61,25 @@ const zeit = s => s < 3600 ? (s / 60).toFixed(0) + " min" : (s / 3600).toFixed(1
 const marken = [50, 100, 125, 150, 175, 200], gemeldet = new Set();
 let naechsteStunde = 1;
 function bericht(titel) {
-  console.log(`${titel}: Rekord ${rekord}, Reisen ${reisen}, Blüten ${blueten}, Monster ${Math.round(st.kills)}, Wächter ${st.bosse}, Gold ${st.gold.toExponential(1)}, ` +
-    `Ups ${st.ups}, max. Stufe ${st.maxStufe}, Helden ${st.maxHelden}, Klicks ${Math.round(st.klicks)}, Schätze ~${Math.round(st.kills * R.schatzChance)}`);
+  console.log(`${titel}: Rekord ${rekord}, Reisen ${reisen}, Blüten ges. ${gesamt}, Baum ${STERNENBAUM.map(k => baum[k.id] || 0).join("/")}, Monster ${Math.round(st.kills)}, Wächter ${st.bosse}, Gold ${st.gold.toExponential(1)}, ` +
+    `Ups ${st.ups}, max. Stufe ${st.maxStufe}, Helden ${st.maxHelden}, Klicks ${Math.round(st.klicks)}, Schätze ~${Math.round(st.kills * (R.schatzChance + B.schatz))}`);
 }
 while (t < stundenMax * 3600) {
   const d = schaden();
   if (F.istBoss(zone)) {
-    if (F.monsterLeben(zone) / d <= R.bossZeit) {
-      const g = F.monsterGold(zone); gold += g; st.gold += g; st.bosse++; st.kills++;
+    if (F.monsterLeben(zone) / d <= R.bossZeit + B.bossZeit) {
+      const g = F.monsterGold(zone) * B.gold; gold += g; st.gold += g; st.bosse++; st.kills++;
       t += F.monsterLeben(zone) / d + 0.26; weiter(zone + 1); kaufen(); continue;
     }
     zone--;
   }
-  const k = 1 / (F.monsterLeben(zone) / d + 0.26), g = k * F.monsterGold(zone) * (1 + R.schatzChance * (R.schatzGold - 1)) * wert("gold");
+  const k = 1 / (F.monsterLeben(zone) / d + 0.26), g = k * F.monsterGold(zone) * (1 + (R.schatzChance + B.schatz) * (R.schatzGold - 1)) * wert("gold") * B.gold;
   kills += k; st.kills += k; gold += g; st.gold += g; st.klicks += klicks;
-  if (kills >= R.monsterProGebiet) { const z2 = zone + 1; if (!F.istBoss(z2) || F.monsterLeben(z2) / schaden() <= R.bossZeit) weiter(z2); }
+  if (kills >= R.monsterProGebiet) { const z2 = zone + 1; if (!F.istBoss(z2) || F.monsterLeben(z2) / schaden() <= R.bossZeit + B.bossZeit) weiter(z2); }
   t += 1; kaufen();
   // Sternenreise, wenn es länger nicht weitergeht und sie sich lohnt
-  const bekommt = F.sternenstaubFuer(hoechste - 1);
-  if (t - letzterFortschritt > STILL && bekommt > 0 && bekommt >= Math.max(1, blueten * 0.25)) { blueten += bekommt; reisen++; neu(); }
+  const bekommt = Math.floor(F.sternenstaubFuer(hoechste - 1) * B.ernte);
+  if (t - letzterFortschritt > STILL && bekommt > 0 && bekommt >= Math.max(1, gesamt * 0.25)) { blueten += bekommt; gesamt += bekommt; reisen++; baumKaufen(); neu(); }
   for (const m of marken) if (rekord >= m && !gemeldet.has(m)) { gemeldet.add(m); console.log(`Gebiet ${m} nach ${zeit(t)} (Reise ${reisen})`); }
   if (t >= naechsteStunde * 3600) { bericht(`nach ${naechsteStunde} h`); naechsteStunde++; }
 }

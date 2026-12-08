@@ -114,4 +114,35 @@ const FAEHIGKEITEN = [
     de: "Sternenschlag", en: "Star Strike", textDe: "Ein Schlag mit 60 s Heldenschaden", textEn: "One strike dealing 60 s of hero damage" },
 ];
 
-if (typeof module === "object") module.exports = { HELDEN, LANDSCHAFTEN, FAEHIGKEITEN };
+
+// Sternenbaum: Sternblüten schalten dauerhafte Verbesserungen frei (bleiben bei der Sternenreise).
+//   art = was verbessert wird, rechnung "mal" = Wert^Stufe, "plus" = Wert × Stufe, kosten = basis × wachstum^Stufe
+//   vor = Knoten, der vorher mindestens Stufe 1 haben muss. x/y = Platz im Baum (0–100).
+const STERNENBAUM = [
+  { id: "herz", art: "alle", rechnung: "plus", wert: 0.5, max: 10, basis: 1, wachstum: 1.6, x: 50, y: 88, icon: "bluete", ast: "herz",
+    de: "Sternenherz", en: "Star Heart", textDe: w => `+${w} % Schaden für alle`, textEn: w => `+${w}% damage for everyone` },
+  { id: "held", art: "held", rechnung: "mal", wert: 1.2, max: 12, basis: 2, wachstum: 1.35, x: 26, y: 66, icon: "schwert", ast: "kraft", vor: "herz",
+    de: "Heldenkraft", en: "Hero Power", textDe: w => `Heldenschaden × ${w}`, textEn: w => `Hero damage × ${w}` },
+  { id: "klick", art: "klick", rechnung: "mal", wert: 1.4, max: 10, basis: 2, wachstum: 1.4, x: 11, y: 42, icon: "faust", ast: "kraft", vor: "held",
+    de: "Zauberfinger", en: "Magic Fingers", textDe: w => `Klickschaden × ${w}`, textEn: w => `Click damage × ${w}` },
+  { id: "riesen", art: "alle", rechnung: "mal", wert: 2, max: 3, basis: 40, wachstum: 2.2, x: 33, y: 38, icon: "krone", ast: "kraft", vor: "held",
+    de: "Riesenkraft", en: "Giant Strength", textDe: w => `Aller Schaden × ${w}`, textEn: w => `All damage × ${w}` },
+  { id: "krit", art: "krit", rechnung: "plus", wert: 0.03, max: 8, basis: 3, wachstum: 1.5, x: 13, y: 16, icon: "krit", ast: "kraft", vor: "klick",
+    de: "Glückstreffer", en: "Lucky Hits", textDe: w => `+${w} % Chance auf kritische Klicks`, textEn: w => `+${w}% critical click chance` },
+  { id: "sanduhr", art: "bossZeit", rechnung: "plus", wert: 3, max: 10, basis: 1, wachstum: 1.5, x: 50, y: 60, icon: "uhr", ast: "zauber", vor: "herz",
+    de: "Sanduhr", en: "Hourglass", textDe: w => `+${w} s Zeit gegen Wächter`, textEn: w => `+${w} s against guardians` },
+  { id: "zauberuhr", art: "abklingen", rechnung: "plus", wert: -0.08, max: 8, basis: 3, wachstum: 1.5, x: 50, y: 36, icon: "funkel", ast: "zauber", vor: "sanduhr",
+    de: "Flinke Zauber", en: "Quick Spells", textDe: w => `Fähigkeiten laden ${w} % schneller`, textEn: w => `Skills recharge ${w}% faster` },
+  { id: "langzauber", art: "dauer", rechnung: "plus", wert: 5, max: 6, basis: 3, wachstum: 1.6, x: 50, y: 12, icon: "sternschnuppe", ast: "zauber", vor: "zauberuhr",
+    de: "Lange Zauber", en: "Long Spells", textDe: w => `Fähigkeiten wirken ${w} s länger`, textEn: w => `Skills last ${w} s longer` },
+  { id: "goldsegen", art: "gold", rechnung: "mal", wert: 1.15, max: 12, basis: 2, wachstum: 1.35, x: 74, y: 66, icon: "muenze", ast: "gold", vor: "herz",
+    de: "Goldsegen", en: "Gold Blessing", textDe: w => `Gold × ${w}`, textEn: w => `Gold × ${w}` },
+  { id: "rabatt", art: "kosten", rechnung: "mal", wert: 0.95, max: 6, basis: 3, wachstum: 1.6, x: 67, y: 40, icon: "geldsack", ast: "gold", vor: "goldsegen",
+    de: "Schnäppchen", en: "Bargain", textDe: w => `Helden ${w} % billiger`, textEn: w => `Heroes ${w}% cheaper` },
+  { id: "wichtel", art: "schatz", rechnung: "plus", wert: 0.005, max: 6, basis: 3, wachstum: 1.6, x: 88, y: 42, icon: "klee", ast: "gold", vor: "goldsegen",
+    de: "Wichtelduft", en: "Sprite Scent", textDe: w => `+${w} % Chance auf Schatzwichtel`, textEn: w => `+${w}% treasure sprite chance` },
+  { id: "ernte", art: "ernte", rechnung: "plus", wert: 0.1, max: 5, basis: 8, wachstum: 1.6, x: 86, y: 16, icon: "reise", ast: "gold", vor: "wichtel",
+    de: "Blütenernte", en: "Bloom Harvest", textDe: w => `+${w} % Sternblüten bei der Sternenreise`, textEn: w => `+${w}% Starblooms per star journey` },
+];
+
+if (typeof module === "object") module.exports = { HELDEN, LANDSCHAFTEN, FAEHIGKEITEN, STERNENBAUM };

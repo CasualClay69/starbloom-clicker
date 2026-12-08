@@ -8,7 +8,8 @@ function neuerStand(alt) {
   return {
     version: 2,
     gold: 0,
-    blueten: alt ? alt.blueten : 0,          // Sternblüten (Neustart-Währung)
+    blueten: alt ? alt.blueten : 0,          // Sternblüten (Neustart-Währung), werden im Sternenbaum ausgegeben
+    baum: alt ? alt.baum : {},                // Sternenbaum: id → Stufe (bleibt bei der Sternenreise)
     zone: 1, hoechste: 1, kills: 0,          // hoechste = höchstes freies Gebiet in diesem Durchlauf
     rekord: alt ? alt.rekord : 1,            // höchstes Gebiet überhaupt
     vorwaerts: true,
@@ -37,17 +38,33 @@ function upSumme(art) {
   return w;
 }
 function heldFaktor(i) { let m = 1; HELDEN[i].ups.forEach(([s, a, x], j) => { if (a === "held" && upAktiv(i, j)) m *= x; }); return m; }
-function bluetenFaktor() { return 1 + S.blueten * REGEL.staubBonus; }
+// Sternenbaum-Wirkungen (neu rechnen mit baumAuffrischen, wenn sich der Baum ändert)
+let BAUM = baumWerte({}, STERNENBAUM);
+function baumAuffrischen() { BAUM = baumWerte(S.baum, STERNENBAUM); setzeKostenMal(BAUM.kosten); }
+function baumStufe(id) { return (S.baum && S.baum[id]) || 0; }
+function baumOffen(k) { return !k.vor || baumStufe(k.vor) > 0; }
+function baumPreis(k) { return baumKosten(k, baumStufe(k.id)); }
+function baumKaufen(id) {
+  const k = STERNENBAUM.find(x => x.id === id);
+  if (!k || !baumOffen(k) || baumStufe(id) >= k.max || S.blueten < baumPreis(k)) return false;
+  S.blueten -= baumPreis(k); S.baum[id] = baumStufe(id) + 1;
+  S.stat.baumGekauft = (S.stat.baumGekauft || 0) + 1;
+  baumAuffrischen(); speichern();
+  return true;
+}
+function bossZeit() { return REGEL.bossZeit + BAUM.bossZeit; }
+function faehigDauer(f) { return f.dauer ? f.dauer + BAUM.dauer : 0; }
+function faehigAbklingen(f) { return Math.round(f.abklingen * BAUM.abklingen); }
 function faehigAktiv(id) { const f = S.faehig[id]; return f && f.aktivBis > Date.now(); }
-function alleFaktor() { return upSumme("alle") * bluetenFaktor() * stickerFaktor() * (faehigAktiv("mut") ? 2 : 1); }
-function heldDps(i) { const h = HELDEN[i]; return h.klick ? 0 : heldSchaden(h, S.stufen[i]) * heldFaktor(i) * alleFaktor(); }
+function alleFaktor() { return upSumme("alle") * BAUM.alle * stickerFaktor() * (faehigAktiv("mut") ? 2 : 1); }
+function heldDps(i) { const h = HELDEN[i]; return h.klick ? 0 : heldSchaden(h, S.stufen[i]) * heldFaktor(i) * BAUM.held * alleFaktor(); }
 function gesamtDps() { let s = 0; for (let i = 0; i < HELDEN.length; i++) s += heldDps(i); return s; }
 function klickSchaden() {
   const L = S.stufen[0];
-  return (REGEL.klickBasis + REGEL.klickProStufe * L * meilensteinFaktor(L)) * upSumme("klick") * bluetenFaktor() * stickerFaktor() + gesamtDps() * upSumme("klickDps");
+  return (REGEL.klickBasis + REGEL.klickProStufe * L * meilensteinFaktor(L)) * upSumme("klick") * BAUM.klick * BAUM.alle * stickerFaktor() + gesamtDps() * upSumme("klickDps");
 }
-function kritChance() { return Math.min(1, REGEL.kritChance + upSumme("krit") + (faehigAktiv("glueck") ? 0.5 : 0)); }
-function goldFaktor() { return upSumme("gold") * (faehigAktiv("gold") ? 2 : 1); }
+function kritChance() { return Math.min(1, REGEL.kritChance + upSumme("krit") + BAUM.krit + (faehigAktiv("glueck") ? 0.5 : 0)); }
+function goldFaktor() { return upSumme("gold") * BAUM.gold * (faehigAktiv("gold") ? 2 : 1); }
 
 // ---------- Monster ----------
 function landschaftVon(z) { return Math.floor((z - 1) / 10); }
@@ -58,12 +75,12 @@ function artBild(li, art) { return li * 37 + (typeof art === "number" ? art * 11
 function buchSchluessel(li, art) { return li + "-" + art; }
 function neuesMonster() {
   const z = S.zone, boss = istBoss(z), ober = boss && istOberwaechter(z), li = landschaftVon(z) % LANDSCHAFTEN.length, L = LANDSCHAFTEN[li];
-  const schatz = !boss && Math.random() < REGEL.schatzChance;
+  const schatz = !boss && Math.random() < REGEL.schatzChance + BAUM.schatz;
   const art = ober ? "boss" : boss ? "wache" : Math.floor(Math.random() * L.monster.length);
   const name = schatz ? T("Schatzwichtel", "Treasure Sprite") : N(art === "boss" ? { de: L.boss[0], en: L.boss[1] } : art === "wache" ? { de: L.wache[0], en: L.wache[1] } : { de: L.monster[art][0], en: L.monster[art][1] });
   const bild = schatz ? Math.floor(Math.random() * 1e9) : artBild(li, art);
   const leben = monsterLeben(z);
-  M = { z, boss, ober, schatz, li, art, bild, name, leben, max: leben, bossEnde: boss ? Date.now() + REGEL.bossZeit * 1000 : 0, tot: false };
+  M = { z, boss, ober, schatz, li, art, bild, name, leben, max: leben, bossEnde: boss ? Date.now() + bossZeit() * 1000 : 0, tot: false };
   ui.monsterNeu();
 }
 function schaden(menge, quelle) {   // quelle: "klick" | "dps" | "stern"
@@ -172,18 +189,18 @@ function faehigNutzen(id) {
   if (!faehigFrei(f) || (st.bereitAb && st.bereitAb > jetzt)) return;
   S.stat.faehigGenutzt = (S.stat.faehigGenutzt || 0) + 1;
   S.stat.faehigArten = Object.assign(S.stat.faehigArten || {}, { [id]: true });
-  S.faehig[id] = { aktivBis: jetzt + f.dauer * 1000, bereitAb: jetzt + f.abklingen * 1000 };
+  S.faehig[id] = { aktivBis: jetzt + faehigDauer(f) * 1000, bereitAb: jetzt + faehigAbklingen(f) * 1000 };
   if (id === "stern") { const d = gesamtDps() * 60; ui.trefferZahl(d, true); schaden(d, "stern"); }
   ton.faehig(); ui.faehigkeiten();
 }
 
 // ---------- Sternenreise (Neustart) ----------
-function reiseBlueten() { return sternenstaubFuer(S.hoechste - 1); }
+function reiseBlueten() { return Math.floor(sternenstaubFuer(S.hoechste - 1) * BAUM.ernte); }
 function sternenreise() {
   const neu = reiseBlueten();
   if (neu <= 0) return;
   const alt = S;
-  alt.blueten += neu; alt.stat.reisen++;
+  alt.blueten += neu; alt.stat.reisen++; alt.stat.bluetenGesamt = (alt.stat.bluetenGesamt || 0) + neu;
   S = neuerStand(alt);
   S.faehig = {};
   speichern(); ui.alles(); neuesMonster();
@@ -193,12 +210,16 @@ function sternenreise() {
 // ---------- Ablauf ----------
 // Logik auf eigenem Takt (läuft auch im Hintergrund-Tab weiter), Anzeige über requestAnimationFrame.
 let letzteLogik = Date.now(), hagelRest = 0;
+const DEV = { tempo: 1, autoKlick: 0, unverwundbar: false };   // nur für das Dev-Menü (F9)
+let autoRest = 0;
 function logik() {
   const jetzt = Date.now(), dt = (jetzt - letzteLogik) / 1000; letzteLogik = jetzt;
   if (dt > 5) { pauseNachrechnen(dt); return; }   // Rechner schlief o. Ä.: wie offline behandeln
   S.stat.spielzeit = (S.stat.spielzeit || 0) + dt;
   if (M && !M.tot) {
-    const d = gesamtDps() * dt;
+    const d = gesamtDps() * dt * DEV.tempo;
+    if (DEV.autoKlick) { autoRest += DEV.autoKlick * dt; while (autoRest >= 1 && M && !M.tot) { autoRest--; klick(undefined, undefined, true); } }
+    if (DEV.unverwundbar && M && M.boss) M.bossEnde = Date.now() + bossZeit() * 1000;
     if (d > 0) schaden(d, "dps");
     if (faehigAktiv("hagel")) {
       hagelRest += 10 * dt;
@@ -218,6 +239,9 @@ function laden() {
     if (x && x.version === 2) {   // Version 1 = alte große Zahlen, wird verworfen
       S = Object.assign(neuerStand(), x);
       while (S.stufen.length < HELDEN.length) S.stufen.push(0);
+      S.baum = S.baum || {};
+      if (S.stat.bluetenGesamt === undefined) S.stat.bluetenGesamt = S.blueten;   // ältere Stände
+      baumAuffrischen();
       return true;
     }
   } catch (e) { console.warn(e); }
@@ -230,7 +254,7 @@ function pauseNachrechnen(sekunden) {
   if (sek < 5 || dps <= 0) return;
   const z = istBoss(S.zone) ? Math.max(1, S.zone - 1) : S.zone;
   const kills = Math.floor(dps * sek / monsterLeben(z));
-  const g = kills * monsterGold(z) * upSumme("gold") * REGEL.offlineAnteil;
+  const g = kills * monsterGold(z) * upSumme("gold") * BAUM.gold * REGEL.offlineAnteil;
   if (g <= 0) return;
   S.gold += g; S.stat.gold += g; S.stat.kills += kills;
   if (sek >= 60) ui.willkommen(sek, kills, g);

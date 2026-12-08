@@ -1,9 +1,9 @@
-// Balancing-Simulation: node werkzeuge/simulation.js [klicksProSek] [sternblueten] [regeln.json]
+// Balancing-Simulation: node werkzeuge/simulation.js [klicksProSek] [schadensfaktor] [regeln.json]
 // Spielt einen Durchlauf mit gierigem Einkauf und meldet, wann welche Gebiete erreicht werden.
 const fs = require("fs");
 const F = require("../js/formeln.js");
 const { HELDEN } = require("../js/daten.js");
-const klicks = Number(process.argv[2] ?? 4), staub = Number(process.argv[3] ?? 0);
+const klicks = Number(process.argv[2] ?? 4), staub = Number(process.argv[3] ?? 1);   // 2. Wert: Schadensfaktor (z. B. aus dem Sternenbaum)
 if (process.argv[4]) {   // JSON aus dem Formel-Editor ({regel, helden}) oder nur Regelwerte
   const d = JSON.parse(fs.readFileSync(process.argv[4], "utf8"));
   Object.assign(F.REGEL, d.regel || (d.helden ? {} : d));
@@ -14,12 +14,12 @@ const R = F.REGEL;
 const stufen = HELDEN.map(() => 0), ups = new Set();
 let gold = 0, zone = 1, hoechste = 1, kills = 0, t = 0;
 function mult(i) { let m = 1; HELDEN[i].ups.forEach(([s, art, w], j) => { if (ups.has(i + "-" + j) && art === "held") m *= w; }); return m; }
-function alle() { let m = 1 + staub * R.staubBonus; HELDEN.forEach((h, i) => h.ups.forEach(([s, art, w], j) => { if (ups.has(i + "-" + j) && art === "alle") m *= w; })); return m; }
+function alle() { let m = staub; HELDEN.forEach((h, i) => h.ups.forEach(([s, art, w], j) => { if (ups.has(i + "-" + j) && art === "alle") m *= w; })); return m; }
 function wert(art) { let m = art === "klick" || art === "gold" ? 1 : 0; HELDEN.forEach((h, i) => h.ups.forEach(([s, a, w], j) => { if (ups.has(i + "-" + j) && a === art) m = art === "klick" || art === "gold" ? m * w : m + w; })); return m; }
 function dps() { let s = 0; HELDEN.forEach((h, i) => { if (!h.klick) s += F.heldSchaden(h, stufen[i]) * mult(i); }); return s * alle(); }
 function klickSchaden() {
   const L = stufen[0];
-  const basis = (R.klickBasis + R.klickProStufe * L * F.meilensteinFaktor(L)) * wert("klick") * (1 + staub * R.staubBonus);
+  const basis = (R.klickBasis + R.klickProStufe * L * F.meilensteinFaktor(L)) * wert("klick") * (staub);
   const krit = Math.min(1, R.kritChance + wert("krit"));
   return (basis + dps() * wert("klickDps")) * (1 + krit * (R.kritMal - 1));
 }
