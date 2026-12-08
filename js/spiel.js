@@ -1,0 +1,222 @@
+"use strict";
+// =====================================================
+//  STARBLOOM CLICKER – Spielstand und Spiellogik
+// =====================================================
+const SPEICHER = "starbloom-spielstand";
+
+function neuerStand(alt) {
+  return {
+    version: 2,
+    gold: 0,
+    blueten: alt ? alt.blueten : 0,          // Sternblüten (Neustart-Währung)
+    zone: 1, hoechste: 1, kills: 0,          // hoechste = höchstes freies Gebiet in diesem Durchlauf
+    rekord: alt ? alt.rekord : 1,            // höchstes Gebiet überhaupt
+    vorwaerts: true,
+    stufen: HELDEN.map(() => 0),
+    ups: {},
+    faehig: alt ? alt.faehig : {},           // id → {aktivBis, bereitAb} (Zeit in ms)
+    kaufMenge: alt ? alt.kaufMenge : 1,
+    ton: alt ? alt.ton : true,
+    stat: alt ? alt.stat : { klicks: 0, kills: 0, gold: 0, reisen: 0, bosse: 0, schaetze: 0, start: Date.now() },
+    zeit: Date.now(),
+  };
+}
+let S = neuerStand();
+let M = null;   // aktuelles Monster
+
+// ---------- Werte ----------
+function upAktiv(i, j) { return !!S.ups[i + "-" + j]; }
+function upSumme(art) {
+  const mal = art === "klick" || art === "gold" || art === "alle";
+  let w = mal ? 1 : 0;
+  HELDEN.forEach((h, i) => h.ups.forEach(([s, a, x], j) => { if (a === art && upAktiv(i, j)) w = mal ? w * x : w + x; }));
+  return w;
+}
+function heldFaktor(i) { let m = 1; HELDEN[i].ups.forEach(([s, a, x], j) => { if (a === "held" && upAktiv(i, j)) m *= x; }); return m; }
+function bluetenFaktor() { return 1 + S.blueten * REGEL.staubBonus; }
+function faehigAktiv(id) { const f = S.faehig[id]; return f && f.aktivBis > Date.now(); }
+function alleFaktor() { return upSumme("alle") * bluetenFaktor() * (faehigAktiv("mut") ? 2 : 1); }
+function heldDps(i) { const h = HELDEN[i]; return h.klick ? 0 : heldSchaden(h, S.stufen[i]) * heldFaktor(i) * alleFaktor(); }
+function gesamtDps() { let s = 0; for (let i = 0; i < HELDEN.length; i++) s += heldDps(i); return s; }
+function klickSchaden() {
+  const L = S.stufen[0];
+  return (REGEL.klickBasis + REGEL.klickProStufe * L * meilensteinFaktor(L)) * upSumme("klick") * bluetenFaktor() + gesamtDps() * upSumme("klickDps");
+}
+function kritChance() { return Math.min(1, REGEL.kritChance + upSumme("krit") + (faehigAktiv("glueck") ? 0.5 : 0)); }
+function goldFaktor() { return upSumme("gold") * (faehigAktiv("gold") ? 2 : 1); }
+
+// ---------- Monster ----------
+function landschaftVon(z) { return Math.floor((z - 1) / 10); }
+function neuesMonster() {
+  const z = S.zone, boss = istBoss(z), L = LANDSCHAFTEN[landschaftVon(z) % LANDSCHAFTEN.length];
+  const schatz = !boss && Math.random() < REGEL.schatzChance;
+  const seed = Math.floor(Math.random() * 1e9);
+  const name = boss ? N({ de: L.boss[0], en: L.boss[1] }) : schatz ? T("Schatzwichtel", "Treasure Sprite") : (n => SPRACHE === "de" ? n[0] : n[1])(L.monster[seed % L.monster.length]);
+  const leben = monsterLeben(z);
+  M = { z, boss, schatz, seed, name, leben, max: leben, bossEnde: boss ? Date.now() + REGEL.bossZeit * 1000 : 0, tot: false };
+  ui.monsterNeu();
+}
+function schaden(menge, quelle) {   // quelle: "klick" | "dps" | "stern"
+  if (!M || M.tot) return;
+  M.leben -= menge;
+  if (M.leben <= 0) besiegt();
+}
+function besiegt() {
+  M.tot = true;
+  const g = monsterGold(M.z, M.schatz) * goldFaktor();
+  S.gold += g; S.stat.gold += g; S.stat.kills++;
+  if (M.boss) S.stat.bosse++;
+  if (M.schatz) S.stat.schaetze++;
+  ui.monsterBesiegt(g);
+  if (S.zone === S.hoechste) {
+    S.kills = M.boss ? REGEL.monsterProGebiet : S.kills + 1;
+    if (S.kills >= REGEL.monsterProGebiet) {
+      S.hoechste++; S.rekord = Math.max(S.rekord, S.hoechste);
+      ui.gebietFrei();
+    }
+  }
+  const dieses = M;
+  setTimeout(() => {
+    if (M !== dieses) return;   // inzwischen anderes Gebiet gewählt
+    if (S.vorwaerts && S.zone < S.hoechste) wechsleZone(S.zone + 1);
+    else neuesMonster();
+  }, 260);
+}
+function bossVerloren() {
+  ui.meldung(T("Zu langsam! Der Wächter ist noch zu stark.", "Too slow! The guardian is still too strong."), "schlecht");
+  S.vorwaerts = false;
+  wechsleZone(Math.max(1, S.zone - 1));
+}
+function wechsleZone(z) {
+  if (z < 1 || z > S.hoechste) return;
+  const andereLandschaft = landschaftVon(z) !== landschaftVon(S.zone);
+  S.zone = z;
+  S.kills = z < S.hoechste ? REGEL.monsterProGebiet : 0;
+  if (andereLandschaft) ui.landschaft();
+  neuesMonster(); ui.zonen();
+}
+
+// ---------- Klicken ----------
+let klickZeiten = [];
+function klick(x, y, auto) {
+  if (!M || M.tot) return;
+  const jetzt = performance.now();
+  if (!auto) {
+    klickZeiten = klickZeiten.filter(t => jetzt - t < 1000);
+    if (klickZeiten.length >= REGEL.maxKlicksProSek) return;
+    klickZeiten.push(jetzt);
+    S.stat.klicks++;
+  }
+  const krit = Math.random() < kritChance();
+  const d = klickSchaden() * (krit ? REGEL.kritMal : 1);
+  ui.trefferZahl(d, krit, x, y);
+  schaden(d, "klick");
+}
+
+// ---------- Helden kaufen ----------
+// Nächste Zielstufe für „Next“: Schadens-Meilenstein, Verbesserung oder Fähigkeit dieses Helden
+function naechstesZiel(i) {
+  const L = S.stufen[i];
+  const ziele = [naechsterMeilenstein(L), ...HELDEN[i].ups.map(u => u[0]), ...FAEHIGKEITEN.filter(f => f.held === i).map(f => f.stufe)].filter(z => z > L);
+  return Math.min(...ziele);
+}
+function kaufAnzahl(i) {
+  const h = HELDEN[i], L = S.stufen[i];
+  if (S.kaufMenge === "max") return Math.max(1, heldMaxKaufbar(h, L, S.gold));
+  if (S.kaufMenge === "next") return naechstesZiel(i) - L;
+  return S.kaufMenge;
+}
+function heldKaufen(i) {
+  const h = HELDEN[i], n = kaufAnzahl(i), k = heldKostenN(h, S.stufen[i], n);
+  if (k > S.gold) return false;
+  S.gold -= k; S.stufen[i] += n;
+  ton.kauf();
+  ui.held(i); ui.faehigkeiten();
+  return true;
+}
+function upKaufen(i, j) {
+  const h = HELDEN[i], [s] = h.ups[j], k = upgradePreis(h, s);
+  if (upAktiv(i, j) || S.stufen[i] < s || k > S.gold) return false;
+  S.gold -= k; S.ups[i + "-" + j] = true;
+  ton.kauf(); ui.alleHelden();
+  return true;
+}
+function upText(i, j) {
+  const [s, art, w] = HELDEN[i].ups[j], name = N(HELDEN[i]).split(" ")[0];
+  switch (art) {
+    case "held": return T(`${name}: Schaden +${Math.round((w - 1) * 100)} %`, `${name}: damage +${Math.round((w - 1) * 100)}%`);
+    case "alle": return T(`Alle Helden: Schaden +${Math.round((w - 1) * 100)} %`, `All heroes: damage +${Math.round((w - 1) * 100)}%`);
+    case "klick": return T(`Klickschaden +${Math.round((w - 1) * 100)} %`, `Click damage +${Math.round((w - 1) * 100)}%`);
+    case "klickDps": return T(`Klicks: +${w * 100} % des Heldenschadens`, `Clicks: +${w * 100}% of hero damage`);
+    case "krit": return T(`+${Math.round(w * 100)} % Chance auf kritische Klicks`, `+${Math.round(w * 100)}% critical click chance`);
+    case "gold": return T(`Gold +${Math.round((w - 1) * 100)} %`, `Gold +${Math.round((w - 1) * 100)}%`);
+  }
+}
+
+// ---------- Fähigkeiten ----------
+function faehigFrei(f) { return S.stufen[f.held] >= f.stufe; }
+function faehigNutzen(id) {
+  const f = FAEHIGKEITEN.find(x => x.id === id), jetzt = Date.now(), st = S.faehig[id] || {};
+  if (!faehigFrei(f) || (st.bereitAb && st.bereitAb > jetzt)) return;
+  S.faehig[id] = { aktivBis: jetzt + f.dauer * 1000, bereitAb: jetzt + f.abklingen * 1000 };
+  if (id === "stern") { const d = gesamtDps() * 60; ui.trefferZahl(d, true); schaden(d, "stern"); }
+  ton.faehig(); ui.faehigkeiten();
+}
+
+// ---------- Sternenreise (Neustart) ----------
+function reiseBlueten() { return sternenstaubFuer(S.hoechste - 1); }
+function sternenreise() {
+  const neu = reiseBlueten();
+  if (neu <= 0) return;
+  const alt = S;
+  alt.blueten += neu; alt.stat.reisen++;
+  S = neuerStand(alt);
+  S.faehig = {};
+  speichern(); ui.alles(); neuesMonster();
+  ui.meldung(T(`Sternenreise! +${zahl(neu)} Sternblüten`, `Star journey! +${zahl(neu)} Starblooms`), "gut");
+}
+
+// ---------- Ablauf ----------
+// Logik auf eigenem Takt (läuft auch im Hintergrund-Tab weiter), Anzeige über requestAnimationFrame.
+let letzteLogik = Date.now(), hagelRest = 0;
+function logik() {
+  const jetzt = Date.now(), dt = (jetzt - letzteLogik) / 1000; letzteLogik = jetzt;
+  if (dt > 5) { pauseNachrechnen(dt); return; }   // Rechner schlief o. Ä.: wie offline behandeln
+  if (M && !M.tot) {
+    const d = gesamtDps() * dt;
+    if (d > 0) schaden(d, "dps");
+    if (faehigAktiv("hagel")) {
+      hagelRest += 10 * dt;
+      while (hagelRest >= 1 && M && !M.tot) { hagelRest--; klick(undefined, undefined, true); }
+    }
+    if (M && M.boss && !M.tot && jetzt > M.bossEnde) bossVerloren();
+  }
+}
+function anzeige() { ui.tick(); requestAnimationFrame(anzeige); }
+function starteAblauf() { letzteLogik = Date.now(); setInterval(logik, 50); requestAnimationFrame(anzeige); }
+
+// ---------- Speichern ----------
+function speichern() { S.zeit = Date.now(); localStorage.setItem(SPEICHER, JSON.stringify(S)); }
+function laden() {
+  try {
+    const x = JSON.parse(localStorage.getItem(SPEICHER));
+    if (x && x.version === 2) {   // Version 1 = alte große Zahlen, wird verworfen
+      S = Object.assign(neuerStand(), x);
+      while (S.stufen.length < HELDEN.length) S.stufen.push(0);
+      return true;
+    }
+  } catch (e) { console.warn(e); }
+  return false;
+}
+function offlineFortschritt() { pauseNachrechnen((Date.now() - S.zeit) / 1000); }
+function pauseNachrechnen(sekunden) {
+  const sek = Math.min(sekunden, REGEL.offlineMaxStd * 3600);
+  const dps = gesamtDps();
+  if (sek < 5 || dps <= 0) return;
+  const z = istBoss(S.zone) ? Math.max(1, S.zone - 1) : S.zone;
+  const kills = Math.floor(dps * sek / monsterLeben(z));
+  const g = kills * monsterGold(z) * upSumme("gold") * REGEL.offlineAnteil;
+  if (g <= 0) return;
+  S.gold += g; S.stat.gold += g; S.stat.kills += kills;
+  if (sek >= 60) ui.willkommen(sek, kills, g);
+}

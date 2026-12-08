@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Starbloom Clicker</title>
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+  <header id="kopf">
+    <div id="titelLogo" class="logo"></div>
+    <div id="goldAnzeige" class="wertBox gold"><span class="symbol" id="goldSymbol"></span><span><small id="goldName"></small><b id="goldWert">0</b></span></div>
+    <div id="bluetenBox" class="wertBox blueten"><span class="symbol" id="bluetenSymbol"></span><span><small id="bluetenName"></small><b id="bluetenWert">0</b></span></div>
+    <div class="kopfKnoepfe">
+      <button id="knopfReise" class="knopf reise versteckt"></button>
+      <button id="knopfEditor" class="knopf rund"></button>
+      <button id="knopfOptionen" class="knopf rund"></button>
+    </div>
+  </header>
+
+  <main id="spielfeld">
+    <section id="heldenFeld">
+      <div class="heldenKopf"><h2 id="heldenTitel"></h2>
+        <div id="kaufMenge"><button data-n="1"></button><button data-n="10"></button><button data-n="25"></button><button data-n="next"></button><button data-n="max"></button></div>
+      </div>
+      <div id="heldenListe"></div>
+    </section>
+
+    <section id="buehne">
+      <div id="hintergrund"></div>
+      <div id="teilchen"></div>
+      <div id="zonenKopf">
+        <button id="zoneZurueck" class="pfeil"></button>
+        <div id="zonenLeiste"></div>
+        <button id="zoneVor" class="pfeil"></button>
+        <button id="vorwaerts" class="pfeil"></button>
+      </div>
+      <div id="gebietName"></div>
+      <div id="bossUhr"><div id="bossUhrBalken"></div><span id="bossUhrText"></span></div>
+      <div id="monsterFlaeche"><div id="monster" class="monster"></div><div id="schatten"></div></div>
+      <div id="monsterInfo">
+        <div id="monsterName"></div>
+        <div id="lebenLeiste"><div id="lebenBalken"></div><span id="lebenText"></span></div>
+        <div id="fortschritt"></div>
+      </div>
+      <div id="dpsWert"></div>
+      <div id="faehigLeiste"></div>
+      <div id="meldungen"></div>
+    </section>
+  </main>
+  <div id="tipp"></div>
+
+  <script src="js/basis.js"></script>
+  <script src="js/formeln.js"></script>
+  <script src="js/daten.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="js/grafik.js"></script>
+  <script src="js/ton.js"></script>
+  <script src="js/spiel.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/editor.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

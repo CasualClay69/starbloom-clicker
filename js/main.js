@@ -1,0 +1,16 @@
+"use strict";
+// =====================================================
+//  STARBLOOM CLICKER – Start
+// =====================================================
+let geloescht = false;
+(function start() {
+  const hatStand = laden();
+  ui.aufbauen();
+  ui.alles();
+  neuesMonster();
+  if (hatStand) offlineFortschritt();
+  starteAblauf();
+  setInterval(speichern, 10000);
+  addEventListener("beforeunload", () => { if (!geloescht) speichern(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden && !geloescht) speichern(); });
+})();

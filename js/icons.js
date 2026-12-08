@@ -1,0 +1,68 @@
+"use strict";
+// =====================================================
+//  STARBLOOM CLICKER – gezeichnete Icons (ein Stil: gefüllt, 2-px-Kontur in Tinte, Lichtkante oben links)
+//  ICON(name) → SVG-Text. Größe bestimmt das CSS (.ic { width: 1em; height: 1em }).
+// =====================================================
+const ICON_TINTE = "#3b2340";
+let iconNr = 0;
+const ICONS = {
+  muenze: id => `<defs><radialGradient id="${id}a" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff6b8"/><stop offset=".45" stop-color="#ffd23d"/><stop offset="1" stop-color="#e59a12"/></radialGradient></defs>
+    <circle cx="16" cy="16" r="13" fill="url(#${id}a)" stroke="${ICON_TINTE}" stroke-width="2"/>
+    <circle cx="16" cy="16" r="9" fill="none" stroke="#c97c0a" stroke-width="1.6" opacity=".8"/>
+    <path d="M16 10.2l1.7 3.5 3.8.5-2.8 2.6.7 3.8-3.4-1.8-3.4 1.8.7-3.8-2.8-2.6 3.8-.5z" fill="#fff3a6" stroke="#c97c0a" stroke-width="1" stroke-linejoin="round"/>`,
+  bluete: id => `<defs><radialGradient id="${id}a" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff0f7"/><stop offset=".55" stop-color="#ff9fcf"/><stop offset="1" stop-color="#e2509a"/></radialGradient></defs>
+    <g stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round" fill="url(#${id}a)">${[0, 72, 144, 216, 288].map(w => `<ellipse cx="16" cy="8.5" rx="5" ry="7" transform="rotate(${w} 16 16)"/>`).join("")}</g>
+    <path d="M16 11.5l1.4 2.9 3.2.4-2.3 2.2.6 3.1-2.9-1.5-2.9 1.5.6-3.1-2.3-2.2 3.2-.4z" fill="#ffe14d" stroke="${ICON_TINTE}" stroke-width="1.4" stroke-linejoin="round"/>`,
+  schwert: id => `<path d="M23.5 4.5l4 0 0 4L14 22l-4-4z" fill="#e8eef8" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M24.5 6.5L12.5 18.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>
+    <path d="M7 15.5l9.5 9.5" stroke="${ICON_TINTE}" stroke-width="6.5" stroke-linecap="round"/><path d="M7 15.5l9.5 9.5" stroke="#ffc93d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M6 26l3.5-3.5" stroke="${ICON_TINTE}" stroke-width="6" stroke-linecap="round"/><path d="M6 26l3.5-3.5" stroke="#b9734a" stroke-width="2.6" stroke-linecap="round"/>`,
+  faust: id => `<defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0c2"/><stop offset="1" stop-color="#f2a97a"/></linearGradient></defs>
+    <path d="M8 13.5c0-2.6 1.8-4 3.8-4h9.6c2.6 0 4.6 2 4.6 4.6v5.4c0 4.6-3.6 8-8.2 8h-2.3C11.3 27.5 8 24.4 8 20.3z" fill="url(#${id}a)" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M12.2 9.6v5.2M16.4 9.6v5.2M20.6 9.6v5.2" stroke="${ICON_TINTE}" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M8 16.5c2.5-.5 5 .3 6 2.4" fill="none" stroke="${ICON_TINTE}" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M4 7l2.5 2.5M8.5 3.5l.8 3.3M2.5 12.5l3.2.4" stroke="#ff9f1a" stroke-width="2" stroke-linecap="round"/>`,
+  zahnrad: id => `<path d="M14 3h4l.8 3.4 2.6 1.1 3-1.8 2.9 2.9-1.8 3 1.1 2.6L30 14v4l-3.4.8-1.1 2.6 1.8 3-2.9 2.9-3-1.8-2.6 1.1L18 30h-4l-.8-3.4-2.6-1.1-3 1.8-2.9-2.9 1.8-3-1.1-2.6L2 18v-4l3.4-.8 1.1-2.6-1.8-3 2.9-2.9 3 1.8 2.6-1.1z" fill="#b8c7e8" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="16" cy="16" r="4.5" fill="#fff8ef" stroke="${ICON_TINTE}" stroke-width="2"/><path d="M9 10.5a8 8 0 0 1 5-3" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/>`,
+  formel: id => `<rect x="5" y="4" width="22" height="24" rx="4" fill="#fff8ef" stroke="${ICON_TINTE}" stroke-width="2"/>
+    <path d="M5 9h22" stroke="${ICON_TINTE}" stroke-width="2"/><rect x="5" y="4" width="22" height="5" rx="2" fill="#ff9fcf" stroke="${ICON_TINTE}" stroke-width="2"/>
+    <path d="M9 23l4-5 3.5 2.5L23 13" fill="none" stroke="#5aa9ff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="23" cy="13" r="2" fill="#ffd23d" stroke="${ICON_TINTE}" stroke-width="1.4"/>`,
+  links: id => `<path d="M20 7L11 16l9 9" fill="none" stroke="${ICON_TINTE}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+  rechts: id => `<path d="M12 7l9 9-9 9" fill="none" stroke="${ICON_TINTE}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+  vor: id => `<path d="M6 8l9 8-9 8zM16 8l9 8-9 8z" fill="#fff" stroke="${ICON_TINTE}" stroke-width="2.2" stroke-linejoin="round"/>`,
+  pause: id => `<rect x="8" y="7" width="5.5" height="18" rx="2" fill="#fff" stroke="${ICON_TINTE}" stroke-width="2.2"/><rect x="18.5" y="7" width="5.5" height="18" rx="2" fill="#fff" stroke="${ICON_TINTE}" stroke-width="2.2"/>`,
+  krone: id => `<defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a0"/><stop offset="1" stop-color="#f0a818"/></linearGradient></defs>
+    <path d="M5 24l-1.5-13 6.5 5L16 6l6 10 6.5-5L27 24z" fill="url(#${id}a)" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M5 24h22v3H5z" fill="#f0a818" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/><circle cx="16" cy="19" r="2.3" fill="#ff5d8f" stroke="${ICON_TINTE}" stroke-width="1.4"/>`,
+  schild: id => `<defs><linearGradient id="${id}a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8d8ff"/><stop offset="1" stop-color="#4f86e8"/></linearGradient></defs>
+    <path d="M16 3.5l10 3.5v8c0 6.5-4.4 11.2-10 13.5C10.4 26.2 6 21.5 6 15V7z" fill="url(#${id}a)" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M16 7.5l6.5 2.3v5.4c0 4.2-2.7 7.4-6.5 9.2" fill="none" stroke="#fff" stroke-width="1.6" opacity=".7"/>
+    <path d="M16 11.5l1.4 2.9 3.2.4-2.3 2.2.6 3.1-2.9-1.5-2.9 1.5.6-3.1-2.3-2.2 3.2-.4z" fill="#ffe14d" stroke="${ICON_TINTE}" stroke-width="1.3" stroke-linejoin="round"/>`,
+  klee: id => `<g fill="#6fd16a" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round">${[0, 90, 180, 270].map(w => `<path d="M16 15c-1-4.5-7-6.5-8-2.5S11 17 16 15z" transform="rotate(${w + 45} 16 15)"/>`).join("")}</g>
+    <path d="M16 15c1 5 2 9 5 12" fill="none" stroke="${ICON_TINTE}" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="15" r="1.8" fill="#c7f5a8"/>`,
+  geldsack: id => `<defs><radialGradient id="${id}a" cx="40%" cy="40%" r="70%"><stop offset="0" stop-color="#f4cf96"/><stop offset="1" stop-color="#c98a45"/></radialGradient></defs>
+    <path d="M12 9c-5 3-7.5 8-7.5 12 0 4.5 4.6 7 11.5 7s11.5-2.5 11.5-7c0-4-2.5-9-7.5-12z" fill="url(#${id}a)" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M11 4.5c2 1.5 8 1.5 10 0l-2 4.5h-6z" fill="#c98a45" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/><path d="M11.5 9h9" stroke="#e85d7a" stroke-width="2.6" stroke-linecap="round"/>
+    <circle cx="16" cy="19.5" r="4.6" fill="#ffd23d" stroke="${ICON_TINTE}" stroke-width="1.6"/><path d="M16 17v5" stroke="#c97c0a" stroke-width="1.6" stroke-linecap="round"/>`,
+  sternschnuppe: id => `<path d="M3 26L14 15M6 29l9-9M2 21l8-8" stroke="#ffb3e6" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M20 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="#ffe14d" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M18.5 9.5l1.2-2.4" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>`,
+  gruppe: id => `<circle cx="11" cy="12" r="5" fill="#ffd9b8" stroke="${ICON_TINTE}" stroke-width="2"/><circle cx="21.5" cy="12" r="5" fill="#ffd9b8" stroke="${ICON_TINTE}" stroke-width="2"/>
+    <path d="M3 27c0-5 3.5-8 8-8s8 3 8 8z" fill="#7ec8ff" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 27c0-5 3.5-8 8-8s8 3 8 8z" fill="#ff9fcf" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>`,
+  krit: id => `<path d="M16 2l3 8.5 8.5-3.5-4 8.2 6.5 4.3-8.5 1.5.5 8.8L16 24l-6 6.3.5-8.8L2 20l6.5-4.3-4-8.2L13 10.5z" fill="#ffd23d" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M16 9l1.6 4.7 4.6-1.9-2.2 4.4 3.5 2.3-4.6.8.3 4.8-3.2-3.4-3.2 3.4.3-4.8-4.6-.8 3.5-2.3-2.2-4.4 4.6 1.9z" fill="#ff6b3d"/>`,
+  funkel: id => `<path d="M16 3c1.2 7 3 8.8 10 10-7 1.2-8.8 3-10 10-1.2-7-3-8.8-10-10 7-1.2 8.8-3 10-10z" fill="#fff3a0" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M25 20c.5 3 1.3 3.8 4 4.3-2.7.5-3.5 1.3-4 4.2-.5-2.9-1.3-3.7-4-4.2 2.7-.5 3.5-1.3 4-4.3z" fill="#ff9fcf" stroke="${ICON_TINTE}" stroke-width="1.5" stroke-linejoin="round"/>`,
+  reise: id => `<path d="M16 2.5l3.6 7.4 8.1 1.2-5.9 5.7 1.4 8.1L16 21l-7.2 3.9 1.4-8.1-5.9-5.7 8.1-1.2z" fill="#fff3a0" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M16 8.5l1.7 3.4 3.8.6-2.7 2.6.6 3.8-3.4-1.8-3.4 1.8.6-3.8-2.7-2.6 3.8-.6z" fill="#ffc93d"/><circle cx="6" cy="26" r="1.6" fill="#b49cff"/><circle cx="26.5" cy="27" r="2" fill="#ff9fcf"/>`,
+  ton: id => `<path d="M5 12h5l7-6v20l-7-6H5z" fill="#fff8ef" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/><path d="M21 11.5c1.8 2.5 1.8 6.5 0 9M24.5 8c3.6 4.5 3.6 11.5 0 16" fill="none" stroke="${ICON_TINTE}" stroke-width="2.2" stroke-linecap="round"/>`,
+  stumm: id => `<path d="M5 12h5l7-6v20l-7-6H5z" fill="#fff8ef" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/><path d="M21 12l7 8M28 12l-7 8" stroke="#e8505f" stroke-width="2.6" stroke-linecap="round"/>`,
+  haken: id => `<circle cx="16" cy="16" r="12.5" fill="#6fd16a" stroke="${ICON_TINTE}" stroke-width="2"/><path d="M10 16.5l4 4 8-8.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
+  schloss: id => `<path d="M10.5 14v-3a5.5 5.5 0 0 1 11 0v3" fill="none" stroke="${ICON_TINTE}" stroke-width="2.4"/><rect x="7" y="14" width="18" height="14" rx="3.5" fill="#c9b8e0" stroke="${ICON_TINTE}" stroke-width="2"/><circle cx="16" cy="20.5" r="2" fill="${ICON_TINTE}"/>`,
+  uhr: id => `<circle cx="16" cy="16" r="12.5" fill="#fff8ef" stroke="${ICON_TINTE}" stroke-width="2"/><path d="M16 9v7.5l5 3" fill="none" stroke="${ICON_TINTE}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+};
+function ICON(name, klasse = "") {
+  const f = ICONS[name]; if (!f) return "";
+  return `<svg class="ic ${klasse}" viewBox="0 0 32 32" aria-hidden="true">${f("ic" + (++iconNr))}</svg>`;
+}

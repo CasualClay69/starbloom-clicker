@@ -1,0 +1,102 @@
+"use strict";
+// =====================================================
+//  STARBLOOM CLICKER – Helden, Gebiete, Monster, Fähigkeiten
+//  Startkosten (kosten) und Grundschaden (schaden) der Helden lassen sich im Formel-Editor (F8) ändern.
+// =====================================================
+
+// Verbesserungen: bei Stufe s, Art: held (× nur dieser Held), alle (× alle Helden), klick (× Klickschaden),
+// klickDps (+Anteil des Gesamtschadens pro Klick), krit (+ Krit-Chance), gold (× Gold)
+const HELDEN = [
+  { id: "pippa", de: "Pippa Plätzchen", en: "Pippa Crumble", rolleDe: "Bäckerin mit Kraftfaust", rolleEn: "Baker with a mighty fist",
+    kosten: 10, schaden: 0, klick: true, bild: { haut: "#ffd9b8", haar: "#e0703a", farbe: "#ffb3c7", hut: "koch" },
+    ups: [[10, "klick", 1.25], [25, "krit", 0.03], [50, "klickDps", 0.01], [100, "klick", 1.5], [150, "klickDps", 0.01]] },
+  { id: "rostbart", de: "Opa Rostbart", en: "Grandpa Rustbeard", rolleDe: "Ritter im Ruhestand", rolleEn: "Retired knight",
+    kosten: 50, schaden: 1, bild: { haut: "#f6c9a4", haar: "#d8d8e0", farbe: "#9fc7ff", hut: "helm" },
+    ups: [[10, "held", 1.25], [25, "held", 1.25], [50, "alle", 1.03], [100, "held", 1.5]] },
+  { id: "mimi", de: "Mimi Mauzauber", en: "Mimi Meowgic", rolleDe: "Zauberkatze", rolleEn: "Wizard cat",
+    kosten: 150, schaden: 2.5, bild: { haut: "#ffcf8a", haar: "#ff9f43", farbe: "#c9a7ff", hut: "katze" },
+    ups: [[10, "held", 1.25], [25, "held", 1.25], [50, "krit", 0.02], [100, "held", 1.5]] },
+  { id: "bruno", de: "Bruno Borkenbart", en: "Bruno Barkbeard", rolleDe: "Freundlicher Waldtroll", rolleEn: "Friendly forest troll",
+    kosten: 500, schaden: 5, bild: { haut: "#a8d68f", haar: "#6b4b2a", farbe: "#8fd18a", hut: "blatt" },
+    ups: [[10, "held", 1.25], [25, "held", 1.25], [50, "gold", 1.1], [100, "held", 1.5]] },
+  { id: "kiki", de: "Käpt'n Kiki", en: "Captain Kiki", rolleDe: "Piraten-Papagei", rolleEn: "Pirate parrot",
+    kosten: 1500, schaden: 12, bild: { haut: "#7fd6c2", haar: "#ff5d5d", farbe: "#ffd35c", hut: "pirat" },
+    ups: [[10, "held", 1.25], [25, "held", 1.25], [50, "alle", 1.03], [100, "held", 1.5]] },
+  { id: "lotte", de: "Lotte Laterne", en: "Lottie Lantern", rolleDe: "Glühwürmchen-Fee", rolleEn: "Firefly fairy",
+    kosten: 5000, schaden: 30, bild: { haut: "#ffe7c2", haar: "#ffd84d", farbe: "#fff3a0", hut: "fluegel" },
+    ups: [[10, "held", 1.25], [25, "held", 1.25], [50, "klickDps", 0.01], [100, "held", 1.5]] },
+  { id: "schnecke", de: "Sir Schleimsalot", en: "Sir Slimealot", rolleDe: "Edle Rennschnecke", rolleEn: "Noble racing snail",
+    kosten: 15000, schaden: 60, bild: { haut: "#c8e88a", haar: "#b07a4a", farbe: "#f0c08a", hut: "haus" },
+    ups: [[10, "held", 1.25], [25, "held", 1.25], [50, "alle", 1.03], [100, "held", 1.5]] },
+  { id: "hilde", de: "Hagelhilde", en: "Hailey Hailstorm", rolleDe: "Wetterhexe", rolleEn: "Weather witch",
+    kosten: 50000, schaden: 150, bild: { haut: "#e9d8ff", haar: "#5a6bd8", farbe: "#a9c4ff", hut: "hexe" },
+    ups: [[10, "held", 1.25], [25, "held", 1.25], [50, "gold", 1.1], [100, "held", 1.5]] },
+  { id: "pilz", de: "Professor Pilzhut", en: "Professor Toadcap", rolleDe: "Zerstreuter Gelehrter", rolleEn: "Absent-minded scholar",
+    kosten: 150000, schaden: 300, bild: { haut: "#ffe0c4", haar: "#ffffff", farbe: "#ff8a8a", hut: "pilz" },
+    ups: [[10, "held", 1.25], [25, "held", 1.25], [50, "alle", 1.03], [100, "held", 1.5]] },
+  { id: "ziege", de: "Donna Donnerziege", en: "Thunder Nanny", rolleDe: "Bergziege mit Blitz", rolleEn: "Mountain goat with lightning",
+    kosten: 500000, schaden: 800, bild: { haut: "#f2efe6", haar: "#bfb7a3", farbe: "#ffe27a", hut: "hoerner" },
+    ups: [[10, "held", 1.25], [25, "held", 1.25], [50, "krit", 0.02], [100, "held", 1.5]] },
+  { id: "pudding", de: "Prinz Pudding", en: "Prince Pudding", rolleDe: "Wackelnder Thronfolger", rolleEn: "Wobbly heir to the throne",
+    kosten: 2000000, schaden: 2000, bild: { haut: "#ffd6a8", haar: "#8a4b2a", farbe: "#ffb06b", hut: "krone" },
+    ups: [[10, "held", 1.25], [25, "held", 1.25], [50, "alle", 1.03], [100, "held", 1.5]] },
+  { id: "wolken", de: "Die Wolkenwichtel", en: "The Cloud Sprites", rolleDe: "Drei flauschige Brüder", rolleEn: "Three fluffy brothers",
+    kosten: 6000000, schaden: 4000, bild: { haut: "#ffffff", haar: "#bfe3ff", farbe: "#d6ecff", hut: "wolke" },
+    ups: [[10, "held", 1.25], [25, "held", 1.25], [50, "gold", 1.1], [100, "held", 1.5]] },
+  { id: "komet", de: "Kapitänin Kometa", en: "Captain Comet", rolleDe: "Sternenfahrerin", rolleEn: "Star sailor",
+    kosten: 20000000, schaden: 10000, bild: { haut: "#f1c4a0", haar: "#2f2f5a", farbe: "#8f9bff", hut: "raum" },
+    ups: [[10, "held", 1.25], [25, "held", 1.25], [50, "alle", 1.03], [100, "held", 1.5]] },
+  { id: "sela", de: "Sternkönigin Sela", en: "Star Queen Sela", rolleDe: "Hüterin des Mondgartens", rolleEn: "Keeper of the Moon Garden",
+    kosten: 60000000, schaden: 20000, bild: { haut: "#dcd0ff", haar: "#f5f0ff", farbe: "#b49cff", hut: "diadem" },
+    ups: [[10, "held", 1.25], [25, "held", 1.25], [50, "alle", 1.05], [100, "held", 1.5]] },
+];
+
+// Gebiete: alle 10 Gebiete wechselt die Landschaft
+const LANDSCHAFTEN = [
+  { de: "Butterblumenwiese", en: "Buttercup Meadow", himmel: ["#bfe9ff", "#fff6d8"], huegel: ["#9be37a", "#6fcf5b"], deko: "blume",
+    monster: [["Wabbelbert", "Wobblebert"], ["Kleckskäfer", "Splotch Beetle"], ["Pusteblob", "Puffblob"], ["Hüpfrübe", "Hopturnip"], ["Grasgrummel", "Grassgrumble"], ["Kicherkiesel", "Giggle Pebble"]],
+    boss: ["Königin Pollenpuste", "Queen Pollenpuff"], farben: ["#ffd84d", "#ff9fce", "#8fe0ff", "#b6f27a"] },
+  { de: "Pilzwald", en: "Mushroom Woods", himmel: ["#a9dcc0", "#e9f7d8"], huegel: ["#6cbf6a", "#3f9a55"], deko: "pilz",
+    monster: [["Sporenschnuff", "Sporesniff"], ["Moosmops", "Mossmop"], ["Rindenrüpel", "Barkbully"], ["Tupfentroll", "Dotty Troll"], ["Wurzelwusel", "Rootscurry"], ["Schimmelschorsch", "Moldy Morty"]],
+    boss: ["Der Große Fliegenpilz", "The Great Toadstool"], farben: ["#ff6b6b", "#c79a6b", "#9fd36b", "#e0b3ff"] },
+  { de: "Zuckerwattehügel", en: "Candyfloss Hills", himmel: ["#ffd6ec", "#fff0f7"], huegel: ["#ffb3d9", "#ff8cc6"], deko: "lolli",
+    monster: [["Bonbonbeißer", "Bonbon Biter"], ["Lakritzlurch", "Licorice Newt"], ["Gummibrumm", "Gummyhum"], ["Kaugummikoloss", "Bubblegum Brute"], ["Zuckerzottel", "Sugar Shag"], ["Brausebold", "Fizzbold"]],
+    boss: ["Baron Bittersüß", "Baron Bittersweet"], farben: ["#ff7eb6", "#7ed6ff", "#fff07e", "#b47eff"] },
+  { de: "Kristallhöhle", en: "Crystal Cave", himmel: ["#5b4f8f", "#8f7fd1"], huegel: ["#6f63a8", "#4c4285"], deko: "kristall",
+    monster: [["Glitzergnatz", "Glitter Gnat"], ["Steinschmatz", "Rockmuncher"], ["Funkelfledder", "Sparkle Bat"], ["Quarzquark", "Quartz Quark"], ["Höhlenhumpel", "Cave Hobbler"], ["Geodengrinser", "Geode Grinner"]],
+    boss: ["Amethyst-Golem", "Amethyst Golem"], farben: ["#8fe8ff", "#d28fff", "#7fffc4", "#ffb3f0"] },
+  { de: "Muschelstrand", en: "Seashell Shore", himmel: ["#8fd8ff", "#e8fbff"], huegel: ["#ffe3a3", "#f5cd7a"], deko: "muschel",
+    monster: [["Krabbelkrabbe", "Crabby Crab"], ["Quallenquabbel", "Jelly Wobble"], ["Sandschluffi", "Sandsloucher"], ["Seesternsepp", "Starfish Steve"], ["Muschelmotz", "Shellgrouch"], ["Tangtatzer", "Kelp Clapper"]],
+    boss: ["Admiral Achtarm", "Admiral Eightarms"], farben: ["#ff8f6b", "#6bd6ff", "#ffd56b", "#ff9fd6"] },
+  { de: "Nebelmoor", en: "Misty Moor", himmel: ["#a8b8c8", "#e0e8ee"], huegel: ["#7f9a86", "#5d7a69"], deko: "schilf",
+    monster: [["Moorgluckser", "Bog Gurgler"], ["Nebelnörgel", "Fog Grumbler"], ["Irrlichtle", "Will-o'-Wisplet"], ["Froschfratz", "Frog Fiend"], ["Schlammschlurf", "Mudshuffle"], ["Unkenunhold", "Toad Rascal"]],
+    boss: ["Die Moormuhme", "The Bog Granny"], farben: ["#9fd6a8", "#c8b3ff", "#d6e88f", "#8fc8d6"] },
+  { de: "Wolkenburg", en: "Cloud Castle", himmel: ["#9fd0ff", "#ffffff"], huegel: ["#ffffff", "#e6f2ff"], deko: "turm",
+    monster: [["Flauschflatter", "Fluff Flapper"], ["Windwuschel", "Wind Fuzz"], ["Regenrumpel", "Rain Rumble"], ["Blitzbacke", "Zap Cheek"], ["Dunstdrache", "Haze Drake"], ["Böenbengel", "Gust Brat"]],
+    boss: ["Graf Gewitter", "Count Thunderclap"], farben: ["#b3d9ff", "#fff3a0", "#ffc4e0", "#c4fff0"] },
+  { de: "Vulkantal", en: "Volcano Valley", himmel: ["#ff9f6b", "#ffe0b3"], huegel: ["#a85a4a", "#7a3f38"], deko: "lava",
+    monster: [["Glutgnom", "Ember Gnome"], ["Ascheasi", "Ash Imp"], ["Lavalümmel", "Lava Lout"], ["Funkenfauch", "Spark Hisser"], ["Magmamampf", "Magma Muncher"], ["Rußraupe", "Soot Caterpillar"]],
+    boss: ["Herzog Heißhunger", "Duke Hotstomach"], farben: ["#ff6b3d", "#ffb43d", "#ff3d7e", "#d68f6b"] },
+  { de: "Frostgipfel", en: "Frost Peak", himmel: ["#bfe6ff", "#f5fcff"], huegel: ["#f2fbff", "#cfe8f5"], deko: "tanne",
+    monster: [["Bibberbär", "Shiver Bear"], ["Eiszapfenzwerg", "Icicle Dwarf"], ["Schneeschnupf", "Snow Sniffle"], ["Frostfloh", "Frost Flea"], ["Hagelhamster", "Hail Hamster"], ["Firnfauch", "Firn Hisser"]],
+    boss: ["Yeti Yolanda", "Yolanda the Yeti"], farben: ["#bfefff", "#ffffff", "#d0c4ff", "#a8e0ff"] },
+  { de: "Mondgarten", en: "Moon Garden", himmel: ["#2b2f6b", "#6b5fbf"], huegel: ["#4a4f9a", "#343878"], deko: "stern",
+    monster: [["Traumtrampel", "Dream Stomper"], ["Sternschnuppi", "Shooting Scamp"], ["Mondmotte", "Moon Moth"], ["Schlummerschreck", "Slumber Scare"], ["Kometenkauz", "Comet Owlet"], ["Nachtnudel", "Night Noodle"]],
+    boss: ["Der Mitternachtsmampfer", "The Midnight Muncher"], farben: ["#fff3a0", "#b3a8ff", "#8fe8ff", "#ffb3e6"] },
+];
+
+// Fähigkeiten: freigeschaltet durch eine Heldenstufe
+const FAEHIGKEITEN = [
+  { id: "hagel", held: 0, stufe: 10, dauer: 30, abklingen: 600, symbol: "faust",
+    de: "Funkelhagel", en: "Spark Barrage", textDe: "30 s lang 10 Klicks pro Sekunde von selbst", textEn: "10 automatic clicks per second for 30 s" },
+  { id: "mut", held: 1, stufe: 25, dauer: 30, abklingen: 600, symbol: "schild",
+    de: "Heldenmut", en: "Valor", textDe: "30 s lang doppelter Heldenschaden", textEn: "Double hero damage for 30 s" },
+  { id: "glueck", held: 2, stufe: 25, dauer: 30, abklingen: 1200, symbol: "klee",
+    de: "Glückspfote", en: "Lucky Paw", textDe: "30 s lang +50 % Krit-Chance", textEn: "+50 % critical chance for 30 s" },
+  { id: "gold", held: 3, stufe: 25, dauer: 30, abklingen: 1800, symbol: "geldsack",
+    de: "Goldregen", en: "Gold Shower", textDe: "30 s lang doppeltes Gold", textEn: "Double gold for 30 s" },
+  { id: "stern", held: 5, stufe: 25, dauer: 0, abklingen: 1800, symbol: "sternschnuppe",
+    de: "Sternenschlag", en: "Star Strike", textDe: "Ein Schlag mit 60 s Heldenschaden", textEn: "One strike dealing 60 s of hero damage" },
+];
+
+if (typeof module === "object") module.exports = { HELDEN, LANDSCHAFTEN, FAEHIGKEITEN };
