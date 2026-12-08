@@ -35,6 +35,10 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; touch-action: manipulation; }   /* kein Doppeltipp-Zoom beim schnellen Tippen */
 html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+/* Tippen soll nichts markieren und kein Kopieren-Menü öffnen (iPhone braucht die -webkit-Varianten) */
+*, *::before, *::after { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+img, svg { -webkit-user-drag: none; }
 body {
   font-family: var(--schrift); font-weight: 500; color: var(--tinte); overflow: hidden; user-select: none;
   background:
@@ -615,5 +619,8 @@ input[type="number"], input[type="text"], textarea { cursor: text; }
   .knopf.reise { padding: 6px 10px 8px; }
 }
 
-/* iPhone-Safari: oben unscharfer Rand der Browserleiste → Kopfzeile etwas tiefer */
-@media (orientation: portrait) { .iosBrowser #kopf { padding-top: 30px; } }
+/* iPhone: oben unscharfer Rand (Statusleiste bzw. Safari-Leiste) → Kopfzeile tiefer */
+@media (orientation: portrait) {
+  .iosBrowser #kopf { padding-top: calc(env(safe-area-inset-top, 0px) + 30px); }
+  .iosApp #kopf { padding-top: calc(env(safe-area-inset-top, 20px) + 22px); }   /* als App vom Home-Bildschirm: unter Uhr und Akku */
+}

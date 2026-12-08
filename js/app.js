@@ -37,10 +37,13 @@ const app = (() => {
   }
   function aufbauen() {
     startbild();
-    // iPhone/iPad im Safari-Browser: Safari legt oben einen Unschärfe-Verlauf über die Seite → Kopfzeile tiefer setzen
+    // iPhone/iPad: oben liegt ein Unschärfe-Verlauf über der Seite (Statusleiste bzw. Safari-Leiste) → Kopfzeile tiefer setzen
     const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-    if (ios && !navigator.standalone && !matchMedia("(display-mode: standalone)").matches) document.documentElement.classList.add("iosBrowser");
+    const alsApp = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+    if (ios) document.documentElement.classList.add(alsApp ? "iosApp" : "iosBrowser");
     // Zoomen per Zwei-Finger-Geste oder Doppelklick abfangen (Doppeltipp verhindert touch-action im CSS)
+    document.addEventListener("selectstart", e => { if (!e.target.closest?.("input, textarea")) e.preventDefault(); });
+    document.addEventListener("contextmenu", e => { if (!e.target.closest?.("input, textarea")) e.preventDefault(); });
     for (const art of ["gesturestart", "gesturechange", "dblclick"]) document.addEventListener(art, e => e.preventDefault(), { passive: false });
     if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
     setTimeout(updatePruefen, 4000);
