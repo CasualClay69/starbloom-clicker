@@ -61,6 +61,14 @@ const ICONS = {
   haken: id => `<circle cx="16" cy="16" r="12.5" fill="#6fd16a" stroke="${ICON_TINTE}" stroke-width="2"/><path d="M10 16.5l4 4 8-8.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`,
   schloss: id => `<path d="M10.5 14v-3a5.5 5.5 0 0 1 11 0v3" fill="none" stroke="${ICON_TINTE}" stroke-width="2.4"/><rect x="7" y="14" width="18" height="14" rx="3.5" fill="#c9b8e0" stroke="${ICON_TINTE}" stroke-width="2"/><circle cx="16" cy="20.5" r="2" fill="${ICON_TINTE}"/>`,
   uhr: id => `<circle cx="16" cy="16" r="12.5" fill="#fff8ef" stroke="${ICON_TINTE}" stroke-width="2"/><path d="M16 9v7.5l5 3" fill="none" stroke="${ICON_TINTE}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`,
+  album: id => `<path d="M6 5.5c0-1.4 1.1-2.5 2.5-2.5H26v23H8.5C7.1 26 6 27.1 6 28.5z" fill="#ff9fcf" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M6 28.5C6 27.1 7.1 26 8.5 26H26v3H8.5C7.1 29 6 28.5 6 28.5z" fill="#fff8ef" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="16.5" cy="14" r="6.5" fill="#fff3a0" stroke="${ICON_TINTE}" stroke-width="1.8"/>
+    <path d="M16.5 9.8l1.3 2.6 2.8.4-2 2 .5 2.8-2.6-1.4-2.6 1.4.5-2.8-2-2 2.8-.4z" fill="#ffc93d" stroke="${ICON_TINTE}" stroke-width="1" stroke-linejoin="round"/>
+    <path d="M9 6v18" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".6"/>`,
+  flagge: id => `<path d="M8 29V4" stroke="${ICON_TINTE}" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M9 5.5c4-2 7 1.5 11 0s5-1 6-.5v11c-1-.5-2-1-6 .5s-7-2-11 0z" fill="#74d66c" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M14 8.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z" fill="#fff3a0"/><circle cx="8" cy="4" r="2" fill="#ffd23d" stroke="${ICON_TINTE}" stroke-width="1.5"/>`,
 };
 function ICON(name, klasse = "") {
   const f = ICONS[name]; if (!f) return "";

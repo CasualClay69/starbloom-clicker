@@ -1,0 +1,121 @@
+"use strict";
+// =====================================================
+//  STARBLOOM CLICKER – Sticker-Album (Erfolge)
+//  100 Sticker in 14 Reihen, jede Reihe mit mehreren Stufen. Jeder Sticker gibt dauerhaft +REGEL.stickerBonus Schaden
+//  und bleibt bei der Sternenreise erhalten.
+// =====================================================
+const STICKER_REIHEN = [
+  { id: "monster", icon: "schwert", farbe: "#ffb3c7", wert: () => S.stat.kills,
+    de: "Monsterjagd", en: "Monster Hunt", textDe: n => `Besiege ${zahl(n)} Monster`, textEn: n => `Defeat ${zahl(n)} monsters`,
+    stufen: [[10, "Erster Pieks", "First Poke"], [50, "Kitzelkönig", "Tickle King"], [100, "Monsterschreck", "Monster Scarer"], [250, "Plüschpuster", "Fluff Buster"],
+      [500, "Wirbelwind", "Whirlwind"], [1000, "Tausendsassa", "Jack of All Trades"], [2500, "Monstermagnet", "Monster Magnet"], [5000, "Sturmfaust", "Storm Fist"],
+      [10000, "Legende", "Legend"], [25000, "Unaufhaltsam", "Unstoppable"]] },
+  { id: "klicks", icon: "faust", farbe: "#ffd9b8", wert: () => S.stat.klicks,
+    de: "Fleißige Finger", en: "Busy Fingers", textDe: n => `Tippe ${zahl(n)}-mal`, textEn: n => `Tap ${zahl(n)} times`,
+    stufen: [[100, "Tipp-Tapp", "Tip-Tap"], [500, "Klopfspecht", "Woodpecker"], [1000, "Trommelwirbel", "Drumroll"], [2500, "Flinke Finger", "Nimble Fingers"],
+      [5000, "Tastenzauber", "Tap Wizard"], [10000, "Blitzfinger", "Lightning Finger"], [25000, "Dauerfeuer", "Rapid Fire"], [50000, "Fingerweltmeister", "Finger Champion"]] },
+  { id: "waechter", icon: "krone", farbe: "#fff0a0", wert: () => S.stat.bosse,
+    de: "Wächter-Bezwinger", en: "Guardian Breaker", textDe: n => `Besiege ${zahl(n)} Wächter`, textEn: n => `Defeat ${zahl(n)} guardians`,
+    stufen: [[1, "Krone ab!", "Crown Off!"], [5, "Kronensammler", "Crown Collector"], [10, "Königsjäger", "Royal Hunter"], [25, "Schlossstürmer", "Castle Raider"],
+      [50, "Thronstürmer", "Throne Stormer"], [100, "Kaiserbezwinger", "Emperor Tamer"], [200, "Wächterschreck", "Guardian's Nightmare"]] },
+  { id: "gebiet", icon: "flagge", farbe: "#c9f2c0", wert: () => S.rekord,
+    de: "Weltenbummler", en: "Globetrotter", textDe: n => `Erreiche Gebiet ${n}`, textEn: n => `Reach zone ${n}`,
+    stufen: [[10, "Wanderschuhe", "Walking Boots"], [20, "Rucksack gepackt", "Backpack Ready"], [30, "Pfadfinder", "Pathfinder"], [40, "Brückenbauer", "Bridge Builder"],
+      [50, "Entdecker", "Explorer"], [60, "Gipfelstürmer", "Peak Climber"], [70, "Kartenzeichner", "Mapmaker"], [80, "Sternengucker", "Stargazer"],
+      [90, "Weit, weit weg", "Far, Far Away"], [100, "Weltreise", "World Tour"], [125, "Neuland", "New Lands"], [150, "Ans Ende der Welt", "World's End"],
+      [175, "Hinter dem Horizont", "Beyond the Horizon"], [200, "Wanderkönig", "King of the Road"]] },
+  { id: "schatz", icon: "klee", farbe: "#d6f7cc", wert: () => S.stat.schaetze,
+    de: "Glückspilz", en: "Lucky Duck", textDe: n => `Fange ${zahl(n)} Schatzwichtel`, textEn: n => `Catch ${zahl(n)} treasure sprites`,
+    stufen: [[1, "Glitzerfund", "Glitter Find"], [5, "Kleeblatt", "Four-Leaf Clover"], [10, "Schatzsucher", "Treasure Seeker"], [25, "Glitzernase", "Sparkle Nose"],
+      [50, "Wichtelfänger", "Sprite Catcher"], [100, "Glückskind", "Child of Fortune"]] },
+  { id: "helden", icon: "gruppe", farbe: "#d6e8ff", wert: () => S.stufen.filter(x => x > 0).length,
+    de: "Heldentruppe", en: "Hero Squad", textDe: n => `Habe ${n} Helden gleichzeitig`, textEn: n => `Have ${n} heroes at once`,
+    stufen: [[2, "Zu zweit", "Team of Two"], [3, "Kleine Bande", "Little Gang"], [5, "Fünferbande", "High Five"], [7, "Große Truppe", "Big Squad"],
+      [10, "Heldenparade", "Hero Parade"], [12, "Fast komplett", "Almost Complete"], [14, "Alle zusammen!", "All Together!"]] },
+  { id: "stufe", icon: "schild", farbe: "#e6dcff", wert: () => Math.max(...S.stufen),
+    de: "Training", en: "Training", textDe: n => `Bringe einen Helden auf Stufe ${n}`, textEn: n => `Get a hero to level ${n}`,
+    stufen: [[10, "Erste Übung", "First Practice"], [25, "Aufgewärmt", "Warmed Up"], [50, "Muskelkater", "Sore Muscles"], [75, "Durchhalter", "Stayer"],
+      [100, "Meisterklasse", "Master Class"], [150, "Profi", "Pro"], [200, "Superstar", "Superstar"], [300, "Heldenlegende", "Hero Legend"]] },
+  { id: "ups", icon: "funkel", farbe: "#fff3c4", wert: () => S.stat.upsGekauft || 0,
+    de: "Tüftelei", en: "Tinkering", textDe: n => `Kaufe insgesamt ${zahl(n)} Verbesserungen`, textEn: n => `Buy ${zahl(n)} upgrades in total`,
+    stufen: [[1, "Erste Idee", "First Idea"], [5, "Bastelkiste", "Craft Box"], [10, "Schraubendreher", "Screwdriver"], [25, "Erfindergeist", "Inventor"],
+      [50, "Werkstattmeister", "Workshop Master"], [100, "Genie", "Genius"]] },
+  { id: "faehig", icon: "sternschnuppe", farbe: "#ffe0f0", wert: () => S.stat.faehigGenutzt || 0,
+    de: "Zauberkunst", en: "Magic Tricks", textDe: n => `Setze ${zahl(n)}-mal Fähigkeiten ein`, textEn: n => `Use skills ${zahl(n)} times`,
+    stufen: [[1, "Simsalabim", "Abracadabra"], [10, "Funkelfinger", "Sparkle Fingers"], [25, "Zauberlehrling", "Apprentice"], [50, "Zaubermeister", "Spellmaster"],
+      [100, "Großmeister", "Grandmaster"], [250, "Erzmagier", "Archmage"]] },
+  { id: "zauberbuch", icon: "album", farbe: "#dff4ff", wert: () => Object.keys(S.stat.faehigArten || {}).length,
+    de: "Zauberbuch", en: "Spellbook", textDe: n => n === 1 ? "Setze eine Fähigkeit ein" : `Setze ${n} verschiedene Fähigkeiten ein`, textEn: n => n === 1 ? "Use a skill" : `Use ${n} different skills`,
+    stufen: [[1, "Erste Seite", "First Page"], [2, "Zwei Sprüche", "Two Spells"], [3, "Halbes Buch", "Half a Book"], [4, "Fast voll", "Nearly Full"], [5, "Ganzes Zauberbuch", "Complete Spellbook"]] },
+  { id: "gold", icon: "muenze", farbe: "#ffe9a8", wert: () => S.stat.gold,
+    de: "Sparschwein", en: "Piggy Bank", textDe: n => `Sammle insgesamt ${zahl(n)} Gold`, textEn: n => `Collect ${zahl(n)} gold in total`,
+    stufen: [[1000, "Taschengeld", "Pocket Money"], [10000, "Sparschwein", "Piggy Bank"], [100000, "Goldtopf", "Pot of Gold"], [1000000, "Schatztruhe", "Treasure Chest"],
+      [10000000, "Drachenhort", "Dragon Hoard"], [100000000, "Goldberg", "Mountain of Gold"], [1000000000, "Goldmeer", "Sea of Gold"]] },
+  { id: "reise", icon: "reise", farbe: "#f3d6ff", wert: () => S.stat.reisen,
+    de: "Sternenreisende", en: "Star Traveller", textDe: n => `Mache ${zahl(n)} Sternenreise${n > 1 ? "n" : ""}`, textEn: n => `Go on ${zahl(n)} star journey${n > 1 ? "s" : ""}`,
+    stufen: [[1, "Abflug!", "Lift-off!"], [3, "Mondspaziergang", "Moonwalk"], [5, "Sternenstaub", "Stardust"], [10, "Raumfahrer", "Spacefarer"],
+      [20, "Kometenschweif", "Comet Tail"], [50, "Milchstraße", "Milky Way"]] },
+  { id: "blueten", icon: "bluete", farbe: "#ffd6ea", wert: () => S.blueten,
+    de: "Blütengarten", en: "Bloom Garden", textDe: n => `Besitze ${zahl(n)} Sternblüten`, textEn: n => `Own ${zahl(n)} Starblooms`,
+    stufen: [[10, "Knospe", "Bud"], [50, "Blumenstrauß", "Bouquet"], [100, "Blütenbeet", "Flower Bed"], [250, "Blütenmeer", "Sea of Blooms"], [500, "Sternengarten", "Star Garden"]] },
+  { id: "zeit", icon: "uhr", farbe: "#e2f0d9", wert: () => Math.floor((S.stat.spielzeit || 0) / 60),
+    de: "Ausdauer", en: "Stamina", textDe: n => n < 60 ? `Spiele ${n} Minuten` : `Spiele ${n / 60} Stunde${n > 60 ? "n" : ""}`, textEn: n => n < 60 ? `Play for ${n} minutes` : `Play for ${n / 60} hour${n > 60 ? "s" : ""}`,
+    stufen: [[10, "Reingeschnuppert", "Just Peeking"], [60, "Stündchen", "One Hour"], [300, "Dranbleiber", "Sticking With It"], [1440, "Ein ganzer Tag", "A Whole Day"], [6000, "Starbloom-Fan", "Starbloom Fan"]] },
+];
+// flache Liste. Die ID „Reihe-Ziel“ (z. B. monster-100) bleibt fest: Spielstände und später die Steam-Erfolge hängen daran.
+const STICKER = STICKER_REIHEN.flatMap(r => r.stufen.map(([ziel, de, en], i) => ({ id: r.id + "-" + ziel, reihe: r, stufe: i, ziel, de, en })));
+
+function stickerAnzahl() { return Object.keys(S.sticker || {}).length; }
+function stickerFaktor() { return 1 + stickerAnzahl() * REGEL.stickerBonus; }
+
+const album = (() => {
+  // Ein Sticker als SVG-Kreis mit Zackenrand, Icon in der Mitte und Stufennummer
+  function bild(st, hat) {
+    const r = st.reihe, punkte = st.stufe + 1;
+    const zacken = [...Array(24)].map((_, i) => { const w = i / 24 * Math.PI * 2, a = i % 2 ? 44 : 47; return `${(50 + Math.cos(w) * a).toFixed(1)},${(50 + Math.sin(w) * a).toFixed(1)}`; }).join(" ");
+    return `<div class="sticker${hat ? "" : " fehlt"}" style="--f:${r.farbe}">
+      <svg viewBox="0 0 100 100" class="stickerRand"><polygon points="${zacken}"/><circle cx="50" cy="50" r="38"/></svg>
+      <span class="stickerIcon">${hat ? ICON(r.icon) : ICON("schloss")}</span>
+      <span class="stickerNr">${punkte}</span></div>`;
+  }
+  function pruefen() {
+    S.sticker = S.sticker || {};
+    let neu = 0;
+    STICKER.forEach(st => {
+      if (S.sticker[st.id] || st.reihe.wert() < st.ziel) return;
+      S.sticker[st.id] = Date.now(); S.stickerNeu = (S.stickerNeu || 0) + 1; neu++;
+      ui.meldung(`${bild(st, true)}<span>${T("Neuer Sticker", "New sticker")}: <b>${N(st)}</b></span>`, "stickerMeldung");
+      ton.frei();
+    });
+    if (neu) { zaehler(); ui.alleHelden(); }
+  }
+  function zaehler() {
+    const z = S.stickerNeu || 0, k = $("albumNeu");
+    k.textContent = z; k.classList.toggle("an", z > 0);
+  }
+  function oeffnen() {
+    S.stickerNeu = 0; zaehler(); S.stat.albumOffen = (S.stat.albumOffen || 0) + 1;
+    const anzahl = stickerAnzahl();
+    const reihen = STICKER_REIHEN.map(r => {
+      const liste = STICKER.filter(st => st.reihe === r).map(st => {
+        const hat = !!S.sticker[st.id], w = r.wert();
+        const fortschritt = hat ? ICON("haken") : `${zahl(Math.min(w, st.ziel))} / ${zahl(st.ziel)}`;
+        return `<div class="stickerFeld" title="${T(r.textDe(st.ziel), r.textEn(st.ziel))}">${bild(st, hat)}
+          <b>${hat ? N(st) : "???"}</b><small>${T(r.textDe(st.ziel), r.textEn(st.ziel))}</small><small class="stickerStand">${fortschritt}</small></div>`;
+      }).join("");
+      return `<h3>${ICON(r.icon)} ${N(r)}</h3><div class="stickerReihe">${liste}</div>`;
+    }).join("");
+    const kopf = `<p class="albumKopf"><b>${anzahl} / ${STICKER.length}</b> ${T("Sticker gesammelt", "stickers collected")} · ${T("jeder Sticker", "each sticker")} <b>+${Math.round(REGEL.stickerBonus * 100)} %</b> ${T("Schaden", "damage")} · ${T("zusammen", "total")} <b>+${Math.round(anzahl * REGEL.stickerBonus * 100)} %</b></p>`;
+    const f = ui.fenster(`${ICON("album")} ${T("Sticker-Album", "Sticker Album")}`, kopf + reihen);
+    f.classList.add("albumFenster");
+  }
+  function aufbauen() {
+    const k = $("knopfAlbum");
+    k.innerHTML = ICON("album") + `<span id="albumNeu" class="neuZahl"></span>`;
+    k.title = T("Sticker-Album", "Sticker Album");
+    k.onclick = oeffnen;
+    zaehler();
+    setInterval(pruefen, 500);
+  }
+  return { aufbauen, oeffnen, pruefen, bild };
+})();

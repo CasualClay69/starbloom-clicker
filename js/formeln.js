@@ -50,6 +50,7 @@ const REGEL_LISTE = [
   ["staubTeiler",      20,     "Sternenreise", "… ÷ diesen Wert", 0.5, "… ÷ this value"],
   ["staubBonus",       0.15,  "Sternenreise", "Schaden pro Funkelstaub (+ Anteil)", 0.01, "Damage per Starbloom (+ share)"],
   // Sonstiges
+  ["stickerBonus",     0.01,  "Sonstiges", "Schaden pro Sticker im Album (+ Anteil)", 0.005, "Damage per album sticker (+ share)"],
   ["offlineMaxStd",    12,    "Sonstiges", "Offline-Fortschritt höchstens (Stunden)", 1, "Offline progress at most (hours)"],
   ["offlineAnteil",    1,     "Sonstiges", "Offline-Gold (Anteil)", 0.1, "Offline gold (share)"],
 ];

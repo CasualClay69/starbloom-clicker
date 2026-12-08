@@ -355,3 +355,36 @@ code { background: #fff; border: 1px solid #e5cfe0; border-radius: 5px; padding:
   #hinweisRing.an { animation: none; box-shadow: 0 0 0 6px var(--gelb), 0 0 0 8.5px var(--tinte); }
   #sprechblase { transition: none; }
 }
+
+/* ---------- Sticker-Album ---------- */
+#knopfAlbum { position: relative; }
+.neuZahl {
+  position: absolute; top: -6px; right: -6px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px;
+  background: var(--rot); color: #fff; border: 2px solid var(--tinte); font-size: 0.8rem; font-weight: 700; line-height: 18px; text-align: center;
+  display: none;
+}
+.neuZahl.an { display: block; animation: plopp 0.35s cubic-bezier(.3, 1.8, .5, 1); }
+.sticker { position: relative; width: 72px; height: 72px; flex: none; display: grid; place-items: center; }
+.stickerRand { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 3px 3px rgba(59, 35, 64, 0.22)); }
+.stickerRand polygon { fill: #fff; stroke: var(--tinte); stroke-width: 2.5; stroke-linejoin: round; }
+.stickerRand circle { fill: var(--f); stroke: var(--tinte); stroke-width: 2; }
+.stickerIcon { position: relative; font-size: 2.1rem; line-height: 0; }
+.stickerNr { position: absolute; bottom: 2px; right: 4px; min-width: 22px; height: 22px; padding: 0 4px; border-radius: 11px; background: var(--gelb); border: 2px solid var(--tinte); font-size: 0.75rem; font-weight: 700; line-height: 18px; text-align: center; }
+.sticker.fehlt .stickerRand polygon { fill: #f1e8ef; stroke: #b9a7b6; stroke-dasharray: 5 4; }
+.sticker.fehlt .stickerRand circle { fill: #e9dfe7; stroke: #cbbcc8; }
+.sticker.fehlt .stickerIcon { opacity: 0.45; font-size: 1.6rem; }
+.sticker.fehlt .stickerNr { background: #e9dfe7; border-color: #b9a7b6; color: #8d7a8a; }
+.albumFenster { width: min(100%, 880px); }
+.albumKopf { background: #fff; border: 2px solid #ecdbe8; border-radius: 14px; padding: 8px 14px; }
+.albumFenster h3 { display: flex; align-items: center; gap: 8px; }
+.albumFenster h3 .ic { width: 1.3em; height: 1.3em; }
+.stickerReihe { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.stickerFeld { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 8px 6px; background: #fff; border: 2px solid #ecdbe8; border-radius: 16px; }
+.stickerFeld b { font-size: 0.92rem; font-weight: 700; margin-top: 4px; }
+.stickerFeld small { font-size: 0.75rem; color: var(--tinte-weich); line-height: 1.25; }
+.stickerFeld .stickerStand { font-weight: 700; color: var(--tinte); font-variant-numeric: tabular-nums; }
+.stickerFeld .stickerStand .ic { width: 1.4em; height: 1.4em; }
+.meldung.stickerMeldung { white-space: nowrap; background: linear-gradient(#fffbe6, #fff0b8); padding: 4px 18px 4px 6px; gap: 10px; }
+.meldung.stickerMeldung .sticker { width: 48px; height: 48px; }
+.meldung.stickerMeldung .stickerIcon { font-size: 1.4rem; }
+.meldung.stickerMeldung .stickerNr { min-width: 17px; height: 17px; line-height: 13px; font-size: 0.62rem; bottom: -2px; right: -2px; border-width: 1.5px; }

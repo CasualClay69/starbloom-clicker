@@ -7,6 +7,7 @@ let geloescht = false;
   const hatStand = laden();
   ui.aufbauen();
   einfuehrung.aufbauen();
+  album.aufbauen();
   ui.alles();
   neuesMonster();
   if (hatStand) offlineFortschritt();

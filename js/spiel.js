@@ -19,6 +19,8 @@ function neuerStand(alt) {
     ton: alt ? alt.ton : true,
     einf: alt ? alt.einf : {},                // erledigte Schritte der Einführung
     einfBasis: alt ? alt.einfBasis : {},      // Zählerstände beim Neustart der Einführung
+    sticker: alt ? alt.sticker : {},          // Sticker-Album: id → Zeitpunkt
+    stickerNeu: alt ? alt.stickerNeu : 0,
     stat: alt ? alt.stat : { klicks: 0, kills: 0, gold: 0, reisen: 0, bosse: 0, schaetze: 0, start: Date.now() },
     zeit: Date.now(),
   };
@@ -37,12 +39,12 @@ function upSumme(art) {
 function heldFaktor(i) { let m = 1; HELDEN[i].ups.forEach(([s, a, x], j) => { if (a === "held" && upAktiv(i, j)) m *= x; }); return m; }
 function bluetenFaktor() { return 1 + S.blueten * REGEL.staubBonus; }
 function faehigAktiv(id) { const f = S.faehig[id]; return f && f.aktivBis > Date.now(); }
-function alleFaktor() { return upSumme("alle") * bluetenFaktor() * (faehigAktiv("mut") ? 2 : 1); }
+function alleFaktor() { return upSumme("alle") * bluetenFaktor() * stickerFaktor() * (faehigAktiv("mut") ? 2 : 1); }
 function heldDps(i) { const h = HELDEN[i]; return h.klick ? 0 : heldSchaden(h, S.stufen[i]) * heldFaktor(i) * alleFaktor(); }
 function gesamtDps() { let s = 0; for (let i = 0; i < HELDEN.length; i++) s += heldDps(i); return s; }
 function klickSchaden() {
   const L = S.stufen[0];
-  return (REGEL.klickBasis + REGEL.klickProStufe * L * meilensteinFaktor(L)) * upSumme("klick") * bluetenFaktor() + gesamtDps() * upSumme("klickDps");
+  return (REGEL.klickBasis + REGEL.klickProStufe * L * meilensteinFaktor(L)) * upSumme("klick") * bluetenFaktor() * stickerFaktor() + gesamtDps() * upSumme("klickDps");
 }
 function kritChance() { return Math.min(1, REGEL.kritChance + upSumme("krit") + (faehigAktiv("glueck") ? 0.5 : 0)); }
 function goldFaktor() { return upSumme("gold") * (faehigAktiv("gold") ? 2 : 1); }
@@ -161,6 +163,7 @@ function faehigNutzen(id) {
   const f = FAEHIGKEITEN.find(x => x.id === id), jetzt = Date.now(), st = S.faehig[id] || {};
   if (!faehigFrei(f) || (st.bereitAb && st.bereitAb > jetzt)) return;
   S.stat.faehigGenutzt = (S.stat.faehigGenutzt || 0) + 1;
+  S.stat.faehigArten = Object.assign(S.stat.faehigArten || {}, { [id]: true });
   S.faehig[id] = { aktivBis: jetzt + f.dauer * 1000, bereitAb: jetzt + f.abklingen * 1000 };
   if (id === "stern") { const d = gesamtDps() * 60; ui.trefferZahl(d, true); schaden(d, "stern"); }
   ton.faehig(); ui.faehigkeiten();
@@ -185,6 +188,7 @@ let letzteLogik = Date.now(), hagelRest = 0;
 function logik() {
   const jetzt = Date.now(), dt = (jetzt - letzteLogik) / 1000; letzteLogik = jetzt;
   if (dt > 5) { pauseNachrechnen(dt); return; }   // Rechner schlief o. Ä.: wie offline behandeln
+  S.stat.spielzeit = (S.stat.spielzeit || 0) + dt;
   if (M && !M.tot) {
     const d = gesamtDps() * dt;
     if (d > 0) schaden(d, "dps");
