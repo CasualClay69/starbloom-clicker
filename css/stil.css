@@ -105,7 +105,7 @@ button { font-family: inherit; color: inherit; cursor: pointer; }
 #kaufMenge { display: flex; padding: 3px; gap: 3px; background: rgba(59, 35, 64, 0.12); border-radius: 14px; }
 #kaufMenge button { --lippe: #e2d2e8; border-width: 2px; border-radius: 11px; padding: 3px 11px 5px; font-weight: 700; font-size: 0.92rem; box-shadow: inset 0 -3px 0 var(--lippe); }
 #kaufMenge button.aktiv { --farbe: var(--gelb); --lippe: var(--gelb-tief); background: linear-gradient(#ffe98a, var(--gelb)); }
-#heldenListe { overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; scrollbar-color: #e7b9d2 transparent; }
+#heldenListe { overflow-y: auto; padding: 16px 12px 12px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; scrollbar-color: #e7b9d2 transparent; }
 #heldenListe::-webkit-scrollbar { width: 10px; }
 #heldenListe::-webkit-scrollbar-thumb { background: #e7b9d2; border-radius: 10px; border: 2px solid var(--papier); }
 .heldKarte { display: grid; grid-template-columns: 72px 1fr auto; gap: 12px; align-items: center; background: #fff; border: 2.5px solid var(--tinte); border-radius: 20px; padding: 8px 10px 8px 8px;
@@ -386,5 +386,28 @@ code { background: #fff; border: 1px solid #e5cfe0; border-radius: 5px; padding:
 .stickerFeld .stickerStand .ic { width: 1.4em; height: 1.4em; }
 .meldung.stickerMeldung { white-space: nowrap; background: linear-gradient(#fffbe6, #fff0b8); padding: 4px 18px 4px 6px; gap: 10px; }
 .meldung.stickerMeldung .sticker { width: 48px; height: 48px; }
+.meldung.stickerMeldung > .ic { width: 40px; height: 40px; margin: 4px; }
 .meldung.stickerMeldung .stickerIcon { font-size: 1.4rem; }
 .meldung.stickerMeldung .stickerNr { min-width: 17px; height: 17px; line-height: 13px; font-size: 0.62rem; bottom: -2px; right: -2px; border-width: 1.5px; }
+
+/* ---------- Kaufhilfen: Tipp-Marke, Sparbalken, Hinweis in der Liste ---------- */
+.heldKarte { position: relative; }
+.tippMarke {
+  position: absolute; top: -11px; right: 16px; display: none; align-items: center; gap: 4px; padding: 1px 10px 2px 6px;
+  background: linear-gradient(#fff3a8, var(--gelb)); border: 2px solid var(--tinte); border-radius: 999px;
+  font-size: 0.8rem; font-weight: 700; box-shadow: var(--schatten-klein); pointer-events: none;
+}
+.tippMarke .ic { width: 1.15em; height: 1.15em; }
+.heldKarte.bester { background: #fffbea; }
+.heldKarte.bester .tippMarke { display: flex; animation: tippWippen 1.6s ease-in-out infinite; }
+@keyframes tippWippen { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.kaufKnopf.zuTeuer { background: linear-gradient(90deg, #d5f3ca var(--anteil, 0%), transparent var(--anteil, 0%)), linear-gradient(#f7f2f8, #ece4ee); }
+#heldenFeld { position: relative; }
+#listenHinweis {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3; display: none;
+  --farbe: var(--gelb); --lippe: var(--gelb-tief); background: linear-gradient(#fff3a8, var(--gelb)); white-space: nowrap;
+}
+#listenHinweis.oben { bottom: auto; top: 78px; }
+#listenHinweis.an { display: inline-flex; }
+#listenHinweis.an:hover { transform: translateX(-50%) translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .heldKarte.bester .tippMarke { animation: none; } }

@@ -69,6 +69,7 @@ function stickerAnzahl() { return Object.keys(S.sticker || {}).length; }
 function stickerFaktor() { return 1 + stickerAnzahl() * REGEL.stickerBonus; }
 
 const album = (() => {
+  let kette = 0;   // Sticker in der aktuellen Meldungs-Welle
   // Ein Sticker als SVG-Kreis mit Zackenrand, Icon in der Mitte und Stufennummer
   function bild(st, hat) {
     const r = st.reihe, punkte = st.stufe + 1;
@@ -80,14 +81,17 @@ const album = (() => {
   }
   function pruefen() {
     S.sticker = S.sticker || {};
-    let neu = 0;
-    STICKER.forEach(st => {
-      if (S.sticker[st.id] || st.reihe.wert() < st.ziel) return;
-      S.sticker[st.id] = Date.now(); S.stickerNeu = (S.stickerNeu || 0) + 1; neu++;
-      ui.meldung(`${bild(st, true)}<span>${T("Neuer Sticker", "New sticker")}: <b>${N(st)}</b></span>`, "stickerMeldung");
-      ton.frei();
-    });
-    if (neu) { zaehler(); ui.alleHelden(); }
+    const neu = STICKER.filter(st => !S.sticker[st.id] && st.reihe.wert() >= st.ziel);
+    if (!neu.length) return;
+    neu.forEach(st => { S.sticker[st.id] = Date.now(); });
+    S.stickerNeu = (S.stickerNeu || 0) + neu.length;
+    // Höchstens drei Sticker-Meldungen gleichzeitig, sonst eine Sammelmeldung (sie würden das Monster verdecken)
+    const da = document.querySelectorAll("#meldungen .stickerMeldung");
+    if (!da.length) kette = 0;
+    kette += neu.length;
+    if (kette <= 3) neu.forEach(st => ui.meldung(`${bild(st, true)}<span>${T("Neuer Sticker", "New sticker")}: <b>${N(st)}</b></span>`, "stickerMeldung"));
+    else { da.forEach(m => m.remove()); ui.meldung(`${ICON("album")}<span>${T(`<b>${kette} neue Sticker!</b> Schau ins Album.`, `<b>${kette} new stickers!</b> Check your album.`)}</span>`, "stickerMeldung"); }
+    ton.frei(); zaehler(); ui.alleHelden();
   }
   function zaehler() {
     const z = S.stickerNeu || 0, k = $("albumNeu");

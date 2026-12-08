@@ -53,7 +53,8 @@ const ui = (() => {
       k.innerHTML = `<div class="heldPortrait">${heldSvg(h)}</div>
         <div class="heldInfo"><b class="heldName">${N(h)}</b><small class="heldRolle">${T(h.rolleDe, h.rolleEn)}</small>
           <div class="heldWerte"></div><div class="heldUps"></div></div>
-        <button class="kaufKnopf"><span class="kaufText"></span><span class="kaufPreis"></span></button>`;
+        <button class="kaufKnopf"><span class="kaufText"></span><span class="kaufPreis"></span></button>
+        <span class="tippMarke">${ICON("krit")}${T("Tipp!", "Tip!")}</span>`;
       k.querySelector(".kaufKnopf").onclick = () => heldKaufen(i);
       const ups = k.querySelector(".heldUps");
       h.ups.forEach((u, j) => {
@@ -109,7 +110,9 @@ const ui = (() => {
     const n = kaufAnzahl(i), preis = heldKostenN(h, L, n);
     k.querySelector(".kaufText").textContent = S.kaufMenge === "next" ? T(`bis Stufe ${L + n}`, `to level ${L + n}`) : L === 0 ? T("Anheuern", "Hire") : `+${n} ${T("Stufe" + (n > 1 ? "n" : ""), "level" + (n > 1 ? "s" : ""))}`;
     k.querySelector(".kaufPreis").innerHTML = ICON("muenze") + " " + zahl(preis);
-    k.querySelector(".kaufKnopf").classList.toggle("zuTeuer", preis > S.gold);
+    const knopf = k.querySelector(".kaufKnopf");
+    knopf.classList.toggle("zuTeuer", preis > S.gold);
+    knopf.style.setProperty("--anteil", Math.min(100, S.gold / Math.max(1, preis) * 100).toFixed(1) + "%");   // Sparbalken
     k.querySelectorAll(".upKnopf").forEach((b, j) => {
       const [s] = h.ups[j];
       b.classList.toggle("gekauft", upAktiv(i, j));
@@ -117,7 +120,39 @@ const ui = (() => {
       b.classList.toggle("kaufbar", !upAktiv(i, j) && L >= s && upgradePreis(h, s) <= S.gold);
     });
   }
-  function alleHelden() { for (let i = 0; i < HELDEN.length; i++) held(i); werte(); }
+  function alleHelden() { for (let i = 0; i < HELDEN.length; i++) held(i); tippMarke(); listenHinweis(); werte(); }
+
+  // Welcher Kauf bringt gerade am meisten Schaden pro Gold? (Klicks zählen mit, angenommen 4 pro Sekunde)
+  const KLICKS_ANNAHME = 4;
+  function besterKauf() {
+    const staerke = () => gesamtDps() + KLICKS_ANNAHME * klickSchaden();
+    const basis = staerke(); let best = -1, wert = 0;
+    for (let i = 0; i <= sichtbarBis(); i++) {
+      const n = kaufAnzahl(i), k = heldKostenN(HELDEN[i], S.stufen[i], n);
+      if (n <= 0 || k > S.gold) continue;
+      S.stufen[i] += n; const w = (staerke() - basis) / k; S.stufen[i] -= n;
+      if (w > wert) { wert = w; best = i; }
+    }
+    return best;
+  }
+  function tippMarke() {
+    const best = besterKauf();
+    HELDEN.forEach((h, i) => $("held" + i).classList.toggle("bester", i === best));
+  }
+  // Kaufbare Helden außerhalb des sichtbaren Bereichs: Knopf unten (oder oben) in der Liste
+  function listenHinweis() {
+    const liste = $("heldenListe"), r = liste.getBoundingClientRect(), h = $("listenHinweis");
+    const kaufbar = [...liste.querySelectorAll(".heldKarte:not(.versteckt)")].filter(k => !k.querySelector(".kaufKnopf").classList.contains("zuTeuer"));
+    const unten = kaufbar.filter(k => k.getBoundingClientRect().top > r.bottom - 40);
+    const oben = kaufbar.filter(k => k.getBoundingClientRect().bottom < r.top + 40);
+    const ziel = unten[0] || oben[oben.length - 1], n = unten.length || oben.length;
+    h.classList.toggle("an", !!ziel);
+    h.classList.toggle("oben", !unten.length && !!oben.length);
+    if (!ziel) return;
+    const text = `${unten.length ? "▼" : "▲"} ${n} ${T(n === 1 ? "Held kaufbar" : "Helden kaufbar", n === 1 ? "hero to buy" : "heroes to buy")}`;
+    if (h.textContent !== text) h.textContent = text;
+    h.onclick = () => ziel.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
 
   // ---------- Zonen ----------
   function zonen() {
