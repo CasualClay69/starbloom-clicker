@@ -111,7 +111,7 @@ const album = (() => {
       }).join("");
       return `<h3>${ICON(r.icon)} ${N(r)}</h3><div class="stickerReihe">${liste}</div>`;
     }).join("");
-    const kopf = `<p class="albumKopf"><b>${anzahl} / ${STICKER.length}</b> ${T("Sticker gesammelt", "stickers collected")} · ${T("jeder Sticker", "each sticker")} <b>+${Math.round(REGEL.stickerBonus * 100)} %</b> ${T("Schaden", "damage")} · ${T("zusammen", "total")} <b>+${Math.round(anzahl * REGEL.stickerBonus * 100)} %</b></p>`;
+    const kopf = `<p class="albumKopf"><b>${anzahl} / ${STICKER.length}</b> ${T("Sticker gesammelt", "stickers collected")} · ${T("jeder Sticker", "each sticker")} <b>+${Math.round(REGEL.stickerBonus * 100)}&nbsp;%</b> ${T("Schaden", "damage")} · ${T("zusammen", "total")} <b>+${Math.round(anzahl * REGEL.stickerBonus * 100)}&nbsp;%</b></p>`;
     const f = ui.fenster(`${ICON("album")} ${T("Sticker-Album", "Sticker Album")}`, kopf + reihen);
     f.classList.add("albumFenster");
   }

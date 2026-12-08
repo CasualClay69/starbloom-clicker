@@ -3,6 +3,9 @@
 //  STARBLOOM CLICKER – Dev-Menü zum Testen (F9, am Handy: Adresse mit ?dev öffnen)
 //  Alles hier greift direkt in den Spielstand ein. Vorher am besten „Stand sichern“ drücken.
 // =====================================================
+// Knopf oben einblenden (zum Testen). Vor der richtigen Veröffentlichung auf false stellen –
+// dann geht das Menü nur noch mit F9 oder über die Adresse mit ?dev.
+const DEV_KNOPF = true;
 const dev = (() => {
   const SICHERUNG = "starbloom-dev-sicherung";
   let fensterEl = null;
@@ -103,8 +106,8 @@ const dev = (() => {
   }
   function aufbauen() {
     addEventListener("keydown", e => { if (e.key === "F9") { e.preventDefault(); oeffnen(); } });
-    if (/[?&]dev\b/.test(location.search)) {   // am Handy: Knopf oben einblenden
-      const k = el("button", "knopf rund", ICON("formel")); k.id = "knopfDev"; k.title = "Dev-Menü (F9)"; k.onclick = oeffnen;
+    if (DEV_KNOPF || /[?&]dev\b/.test(location.search)) {
+      const k = el("button", "knopf rund", "<b>DEV</b>"); k.id = "knopfDev"; k.title = "Dev-Menü (F9)"; k.setAttribute("aria-label", "Dev-Menü"); k.onclick = oeffnen;
       document.querySelector(".kopfKnoepfe").appendChild(k);
     }
     setInterval(info, 500);

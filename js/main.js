@@ -6,6 +6,7 @@ let geloescht = false;
 (function start() {
   const hatStand = laden();
   ui.aufbauen();
+  app.aufbauen();
   einfuehrung.aufbauen();
   album.aufbauen();
   buch.aufbauen();

@@ -2,9 +2,18 @@
 <html lang="de">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Starbloom Clicker</title>
-  <meta name="robots" content="noindex">
+  <!-- Privates Spiel: Suchmaschinen sollen es nicht finden -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#ff7eb6">
+  <meta name="color-scheme" content="only light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Starbloom">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="stylesheet" href="css/stil.css">
 </head>
 <body>
@@ -54,7 +63,11 @@
     </section>
   </main>
   <div id="tipp"></div>
+  <div id="startBild"><div class="startMitte"><span id="startBluete"></span><b>Starbloom<small>Clicker</small></b></div>
+    <div class="startFuss">Ein Spiel von Stefan R.<span id="startVersion"></span></div></div>
+  <div id="drehHinweis"><span id="drehBluete"></span><div class="handy"></div><b id="drehText">Bitte dreh dein Handy</b><span id="drehText2">Starbloom spielst du hochkant.</span></div>
 
+  <script src="js/version.js"></script>
   <script src="js/basis.js"></script>
   <script src="js/formeln.js"></script>
   <script src="js/daten.js"></script>
@@ -69,6 +82,7 @@
   <script src="js/baum.js"></script>
   <script src="js/dev.js"></script>
   <script src="js/editor.js"></script>
+  <script src="js/app.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

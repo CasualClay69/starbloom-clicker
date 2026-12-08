@@ -14,6 +14,9 @@ const ui = (() => {
     $("goldName").textContent = T("Gold", "Gold");
     $("bluetenName").textContent = T("Sternblüten", "Starblooms");
     $("heldenTitel").textContent = T("Helden", "Heroes");
+    $("drehBluete").innerHTML = ICON("bluete");
+    $("drehText").textContent = T("Bitte dreh dein Handy", "Please turn your phone");
+    $("drehText2").textContent = T("Starbloom spielst du hochkant.", "Starbloom is played upright.");
     $("knopfReise").innerHTML = `${ICON("reise")}<span>${T("Sternenreise", "Star Journey")}</span>`;
     $("knopfOptionen").title = T("Optionen", "Options");
     $("knopfEditor").title = T("Formel-Editor (F8)", "Formula editor (F8)");
@@ -34,6 +37,8 @@ const ui = (() => {
     $("zoneVor").onclick = () => wechsleZone(S.zone + 1);
     $("vorwaerts").onclick = () => { S.vorwaerts = !S.vorwaerts; zonen(); if (S.vorwaerts && S.zone < S.hoechste && M && !M.boss) wechsleZone(S.hoechste); };
     $("knopfReise").onclick = reiseFenster;
+    let breitAlt = innerWidth < 640;
+    addEventListener("resize", () => { if ((innerWidth < 640) !== breitAlt) { breitAlt = !breitAlt; zonen(); } });
     $("knopfOptionen").onclick = optionen;
     $("knopfEditor").onclick = () => editor.oeffnen();
     document.addEventListener("keydown", e => {
@@ -157,7 +162,8 @@ const ui = (() => {
   // ---------- Zonen ----------
   function zonen() {
     const leiste = $("zonenLeiste"); leiste.innerHTML = "";
-    const von = Math.max(1, Math.min(S.zone - 3, S.hoechste - 6)), bis = von + 7;
+    const n = innerWidth < 640 ? 5 : 8;   // am Handy weniger Gebietsknöpfe
+    const von = Math.max(1, Math.min(S.zone - Math.floor((n - 1) / 2), S.hoechste - n + 2)), bis = von + n - 1;
     for (let z = von; z <= bis; z++) {
       const b = el("button", "zoneKnopf" + (z === S.zone ? " aktiv" : "") + (z > S.hoechste ? " zu" : "") + (istBoss(z) ? " boss" : ""), istBoss(z) ? `${ICON("krone")}<small>${z}</small>` : String(z));
       b.onclick = () => wechsleZone(z);
@@ -335,6 +341,7 @@ const ui = (() => {
         <button class="knopf klein ${SPRACHE === "en" ? "haupt" : ""}" onclick="setzeSprache('en')">English</button></span></div>
       <div class="optZeile"><span>${T("Töne", "Sound")}</span><button class="knopf klein rund" id="tonKnopf">${ICON(S.ton ? "ton" : "stumm")}</button></div>
       <div class="optZeile"><span>${T("Einführung", "Tutorial")}</span><button class="knopf klein" id="einfKnopf">${T("Neu starten", "Restart")}</button></div>
+      <div class="optZeile"><span>${T("Version", "Version")}</span><span>${APP_VERSION} <button class="knopf klein" onclick="app.updatePruefen()">${T("Nach Update suchen", "Check for update")}</button></span></div>
       <h3>${T("Statistik", "Statistics")}</h3>
       <div class="statListe">
         <span>${T("Klicks", "Clicks")}</span><b>${zahl(s.klicks)}</b>

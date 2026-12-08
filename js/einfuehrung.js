@@ -65,20 +65,26 @@ const einfuehrung = (() => {
     if ($("overlay")) return verstecken();
     const schritt = EINFUEHRUNG.find(s => !erledigt(s.id) && s.wann() && sichtbar(s.ziel()));
     if (!schritt) return verstecken();
-    const z = schritt.ziel();
-    if (schritt !== schrittAlt) {
-      schrittAlt = schritt;
+    const z = schritt.ziel(), seite = seiteFuer(z, schritt);
+    if (schritt !== schrittAlt || blase.dataset.seite !== seite) {
+      schrittAlt = schritt; blase.dataset.seite = seite;
       blase.querySelector(".blaseText").textContent = T(schritt.de, schritt.en);
-      blase.className = "an " + schritt.seite;
+      blase.className = "an " + seite;
     }
     ringSetzen(schritt.ohneRing ? null : z);
-    platzieren(z, schritt.seite, schritt.ruhig);
+    platzieren(z, seite, schritt.ruhig);
   }
   // Rahmen ohne Animation (transform): für Ziele, die wackeln oder hüpfen – sonst wandert die Blase mit
   function ruhigerRahmen(z) {
     const p = z.offsetParent; if (!p) return z.getBoundingClientRect();
     const pr = p.getBoundingClientRect(), left = pr.left + p.clientLeft + z.offsetLeft, top = pr.top + p.clientTop + z.offsetTop;
     return { left, top, width: z.offsetWidth, height: z.offsetHeight, right: left + z.offsetWidth, bottom: top + z.offsetHeight };
+  }
+  // Am schmalen Handy ist neben dem Ziel kein Platz: dann darüber (oder darunter, wenn oben zu wenig Raum ist)
+  function seiteFuer(z, schritt) {
+    if (innerWidth >= 640 || (schritt.seite !== "links" && schritt.seite !== "rechts")) return schritt.seite;
+    const r = schritt.ruhig ? ruhigerRahmen(z) : z.getBoundingClientRect();
+    return r.top > 150 ? "oben" : "unten";
   }
   function platzieren(z, seite, ruhig) {
     const r = ruhig ? ruhigerRahmen(z) : z.getBoundingClientRect(), b = blase.getBoundingClientRect(), abstand = 16;

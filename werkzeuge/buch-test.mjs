@@ -8,8 +8,8 @@ let ok = true;
 const pruefe = (name, wahr, info = "") => { console.log((wahr ? "✓ " : "✗ ") + name + (info ? "  " + info : "")); if (!wahr) ok = false; };
 await ev(`S.einf = Object.fromEntries(EINFUEHRUNG.map(s => [s.id, true])); true`);
 // gleiche Art = gleiches Bild
-const a = await ev(`(() => { const z = []; for (let i = 0; i < 30; i++) { neuesMonster(); z.push(M.art + ":" + M.bild); } return [...new Set(z)].length; })()`);
-pruefe("Arten haben feste Bilder (höchstens 6 Varianten + Schatz)", a <= 7, a + " Varianten");
+const a = await ev(`(() => { const z = []; for (let i = 0; i < 30; i++) { neuesMonster(); if (!M.schatz) z.push(M.art + ":" + M.bild); } return [...new Set(z)].length; })()`);
+pruefe("Arten haben feste Bilder (höchstens 6 Varianten)", a <= 6, a + " Varianten");
 // Wache (5) und Oberwächter (10)
 await ev(`S.hoechste = 12; S.stufen[0] = 1; wechsleZone(5); true`); await schlaf(500);
 pruefe("Gebiet 5: Wache", await ev(`M.boss && !M.ober && M.art === "wache" && M.name === N({de: LANDSCHAFTEN[0].wache[0], en: LANDSCHAFTEN[0].wache[1]})`), await ev(`M.name`));

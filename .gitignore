@@ -2,3 +2,5 @@ werkzeuge/bilder/
 werkzeuge/bild-*.png
 .impeccable/
 node_modules/
+qr-code.png
+qr-code.svg

@@ -315,6 +315,7 @@ code { background: #fff; border: 1px solid #e5cfe0; border-radius: 5px; padding:
 
 @media (max-width: 900px) {
   #spielfeld { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+  #buehne { order: -1; }
   .editor { grid-template-columns: 1fr; }
   .logoText { font-size: 1.4rem; }
 }
@@ -495,3 +496,120 @@ button:not(:disabled), [role="button"], a, label, .sticker, .buchKarte, select {
 #monsterFlaeche { cursor: var(--zeiger-monster); }
 button:disabled, .kaufKnopf.zuTeuer, .upKnopf.gesperrt, .faehigKnopf.gesperrt, .zoneKnopf.zu, .pfeil:disabled { cursor: var(--zeiger); }
 input[type="number"], input[type="text"], textarea { cursor: text; }
+
+/* =====================================================
+   HANDY HOCHKANT: Bühne oben, Helden darunter, Kopfzeile in zwei Reihen
+   ===================================================== */
+@media (max-width: 640px) and (orientation: portrait) {
+  body { height: 100dvh; }
+  #kopf { flex-wrap: wrap; gap: 6px 8px; padding: max(8px, env(safe-area-inset-top)) 10px 6px; }
+  .logoText, #knopfEditor { display: none; }
+  .logoBluete { width: 36px; height: 36px; }
+  .wertBox { height: 44px; gap: 6px; padding: 0 12px 0 4px; flex: 1 1 0; min-width: 0; }
+  .wertBox.gold, .wertBox.blueten { width: auto; margin-left: 0; }
+  .wertBox.gold { flex-grow: 1.4; }
+  .wertBox .symbol { width: 34px; height: 34px; font-size: 1.65rem; }
+  .wertBox small { font-size: 0.66rem; }
+  .wertBox b { font-size: 1.12rem; }
+  .kopfKnoepfe { order: 3; width: 100%; margin-left: 0; gap: 6px; justify-content: flex-end; }
+  .kopfKnoepfe .knopf.rund { width: 42px; height: 42px; font-size: 1.3rem; }
+  .knopf.reise { margin-right: auto; padding: 6px 12px 8px; font-size: 0.92rem; }
+  .kopfKnoepfe .knopf.rund { flex: none; }
+  .knopf.reise { min-width: 0; white-space: nowrap; }
+
+  #spielfeld { display: flex; flex-direction: column; gap: 8px; padding: 0 8px max(8px, env(safe-area-inset-bottom)); }
+  #buehne { order: -1; flex: 0 0 auto; height: 53dvh; min-height: 330px; border-radius: 22px; }
+  #buehne::after { border-radius: 19px; }
+  #heldenFeld { flex: 1 1 0; border-radius: 22px; }
+
+  #zonenKopf { margin-top: 8px; gap: 4px; padding: 4px 6px; }
+  #zonenLeiste { gap: 4px; }
+  .zoneKnopf, .pfeil { width: 36px; height: 36px; font-size: 0.92rem; }
+  .zoneKnopf small { font-size: 0.52rem; }
+  #vorwaerts { margin-left: 2px; }
+  #gebietName { margin-top: 5px; font-size: 0.95rem; -webkit-text-stroke-width: 3.5px; }
+  #bossUhr { width: 220px; height: 22px; margin-top: 5px; }
+  #bossUhrText { font-size: 0.8rem; }
+  .monster { width: min(25dvh, 60vw); }
+  .monster.boss { width: min(28dvh, 66vw); }
+  .monster.boss.ober { width: min(30dvh, 72vw); }
+  #schatten { width: 150px; height: 20px; }
+  #monsterInfo { gap: 4px; margin-bottom: 4px; }
+  #monsterName { font-size: 1.2rem; -webkit-text-stroke-width: 4px; }
+  #monsterName.boss { font-size: 1.35rem; }
+  #lebenLeiste { height: 24px; width: 88%; border-width: 2.5px; }
+  #lebenText { font-size: 0.85rem; }
+  #fortschritt, #dpsWert { font-size: 0.78rem; padding: 1px 10px 2px; }
+  #dpsWert { margin-bottom: 8px; }
+  #faehigLeiste { gap: 9px; margin-bottom: 12px; }
+  .faehigKnopf { width: 50px; height: 50px; border-width: 2.5px; }
+  .faehigKnopf .fSymbol { font-size: 1.65rem; }
+  .faehigKnopf .fTaste { display: none; }
+  .faehigKnopf .fUhr { font-size: 0.66rem; bottom: -11px; }
+  #meldungen { top: 96px; width: 94%; }
+  .meldung { font-size: 0.9rem; }
+  .trefferZahl { font-size: 1.15rem; }
+  .trefferZahl.krit { font-size: 1.8rem; }
+  .goldPlus { font-size: 1.25rem; }
+
+  .heldenKopf { padding: 7px 8px 7px 12px; gap: 6px; }
+  .heldenKopf h2 { font-size: 1.1rem; -webkit-text-stroke-width: 3.5px; }
+  #kaufMenge { gap: 2px; padding: 2px; }
+  #kaufMenge button { padding: 2px 7px 4px; font-size: 0.78rem; }
+  #heldenListe { padding: 10px 8px; gap: 8px; }
+  .heldKarte { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px; padding: 6px 7px 6px 6px; border-radius: 16px; }
+  .heldPortrait { width: 48px; height: 48px; }
+  .heldName { font-size: 0.98rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .heldRolle { display: none; }
+  .heldWerte { font-size: 0.76rem; margin: 2px 0 4px; overflow: hidden; }
+  .heldUps { gap: 3px; flex-wrap: wrap; }
+  .upKnopf { width: 26px; height: 26px; font-size: 0.85rem; }
+  .kaufKnopf { min-width: 88px; padding: 4px 6px 7px; border-radius: 14px; }
+  .kaufKnopf .kaufText { font-size: 0.72rem; }
+  .kaufKnopf .kaufPreis { font-size: 0.88rem; }
+  .tippMarke { font-size: 0.7rem; }
+  #listenHinweis { font-size: 0.84rem; bottom: 8px; }
+  #listenHinweis.oben { top: 52px; }
+
+  .overlay { padding: max(8px, env(safe-area-inset-top)) 8px 8px; }
+  .fenster { max-height: 94dvh; border-radius: 22px; }
+  .fenster h2 { font-size: 1.15rem; padding: 10px 16px; -webkit-text-stroke-width: 3.5px; }
+  .fensterInhalt { padding: 12px 14px; }
+  .fensterKnoepfe { padding: 10px 14px; }
+  .stickerReihe { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
+  .buchRaster { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .buchBild { width: 96px; height: 96px; }
+  .baumFlaeche { margin: 4px 14px 26px; }
+  .baumKnoten { width: 44px; height: 44px; border-width: 2px; }
+  .baumKnoten .ic { width: 22px; height: 22px; }
+  .baumKnoten .baumStufe { font-size: 0.64rem; padding: 0 5px; bottom: -12px; border-width: 1.5px; }
+  #sprechblase { width: min(300px, calc(100vw - 16px)); }
+}
+
+/* Handy quer: Bitte drehen (das Spiel ist am Handy nur hochkant gedacht) */
+#drehHinweis { display: none; }
+@media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+  #drehHinweis { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 20px;
+    background: radial-gradient(ellipse at 50% 30%, #ffe1f0, #fdf1f6 70%); }
+  #drehHinweis .ic { width: 84px; height: 84px; animation: drehen 18s linear infinite; }
+  #drehHinweis b { font-size: 1.5rem; color: var(--rosa); -webkit-text-stroke: 4px var(--tinte); paint-order: stroke fill; }
+  #drehHinweis .handy { width: 46px; height: 74px; border: 4px solid var(--tinte); border-radius: 10px; background: #fff; animation: handyDrehen 2.4s ease-in-out infinite; }
+}
+@keyframes handyDrehen { 0%, 25% { transform: rotate(-90deg); } 55%, 100% { transform: rotate(0); } }
+
+/* ---------- Startbild ---------- */
+#startBild { position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 35%, #fff 0, #ffe1f0 45%, #f3dcff 100%); transition: opacity 0.45s, visibility 0.45s; }
+#startBild.weg { opacity: 0; visibility: hidden; }
+.startMitte { display: flex; flex-direction: column; align-items: center; gap: 6px; animation: startHuepf 0.7s cubic-bezier(.25, 1.6, .5, 1); }
+.startMitte .ic { width: 120px; height: 120px; animation: drehen 18s linear infinite; filter: drop-shadow(0 6px 8px rgba(217, 70, 138, 0.35)); }
+.startMitte b { display: flex; flex-direction: column; align-items: center; line-height: 0.9; font-size: 3.2rem; font-weight: 700; color: var(--rosa); -webkit-text-stroke: 7px var(--tinte); paint-order: stroke fill; letter-spacing: 0.03em; }
+.startMitte small { font-size: 1.7rem; color: var(--gelb); letter-spacing: 0.18em; }
+.startFuss { position: absolute; bottom: max(26px, env(safe-area-inset-bottom)); font-weight: 600; color: var(--tinte-weich); }
+@keyframes startHuepf { 0% { transform: scale(0.6); opacity: 0; } }
+#knopfDev { --farbe: #e4f3ff; --lippe: #9cc3e6; background: linear-gradient(#fff, #e4f3ff); }
+#knopfDev b { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; }
+@media (max-width: 400px) and (orientation: portrait) {
+  .knopf.reise span { display: none; }
+  .knopf.reise { padding: 6px 10px 8px; }
+}
