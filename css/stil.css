@@ -318,3 +318,40 @@ code { background: #fff; border: 1px solid #e5cfe0; border-radius: 5px; padding:
   .logoText { font-size: 1.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; } }
+
+/* ---------- Einführung: Sprechblase von Pippa ---------- */
+#sprechblase {
+  position: fixed; z-index: 60; left: -999px; top: -999px; width: 320px;
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px 10px 10px;
+  background: var(--papier); border: 3px solid var(--tinte); border-radius: 20px; box-shadow: var(--schatten);
+  pointer-events: none; opacity: 0; transform: scale(0.9); transition: opacity 0.2s, transform 0.25s cubic-bezier(.25, 1.6, .5, 1);
+}
+#sprechblase.an { opacity: 1; transform: none; }
+#sprechblase::before, #sprechblase::after { content: ""; position: absolute; width: 0; height: 0; border: solid transparent; }
+#sprechblase.rechts::before { right: 100%; top: var(--spitze); margin-top: -12px; border-width: 12px 14px 12px 0; border-right-color: var(--tinte); }
+#sprechblase.rechts::after  { right: calc(100% - 4px); top: var(--spitze); margin-top: -8px; border-width: 8px 10px 8px 0; border-right-color: var(--papier); }
+#sprechblase.links::before  { left: 100%; top: var(--spitze); margin-top: -12px; border-width: 12px 0 12px 14px; border-left-color: var(--tinte); }
+#sprechblase.links::after   { left: calc(100% - 4px); top: var(--spitze); margin-top: -8px; border-width: 8px 0 8px 10px; border-left-color: var(--papier); }
+#sprechblase.oben::before   { top: 100%; left: var(--spitze); margin-left: -12px; border-width: 14px 12px 0; border-top-color: var(--tinte); }
+#sprechblase.oben::after    { top: calc(100% - 4px); left: var(--spitze); margin-left: -8px; border-width: 10px 8px 0; border-top-color: var(--papier); }
+#sprechblase.unten::before  { bottom: 100%; left: var(--spitze); margin-left: -12px; border-width: 0 12px 14px; border-bottom-color: var(--tinte); }
+#sprechblase.unten::after   { bottom: calc(100% - 4px); left: var(--spitze); margin-left: -8px; border-width: 0 8px 10px; border-bottom-color: var(--papier); }
+.blasePippa { flex: none; width: 52px; height: 52px; border-radius: 50%; overflow: hidden; border: 2.5px solid var(--tinte); background: #ffe4ee; }
+.blasePippa svg { width: 100%; height: 100%; display: block; }
+.blaseText { margin: 0; flex: 1; font-size: 1rem; font-weight: 600; line-height: 1.3; }
+.blaseZu {
+  flex: none; pointer-events: auto; cursor: pointer; width: 34px; height: 34px; padding: 0; display: grid; place-items: center;
+  border: 2.5px solid var(--tinte); border-radius: 50%; background: linear-gradient(#e9ffe3, #bfeeb4);
+  box-shadow: inset 0 -3px 0 rgba(62, 157, 69, 0.35), var(--schatten-klein); font-size: 1.2rem;
+}
+.blaseZu:active { transform: translateY(1px); }
+#hinweisRing { position: fixed; z-index: 59; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+#hinweisRing.an { opacity: 1; animation: hinweisPuls 1.3s ease-in-out infinite; }
+@keyframes hinweisPuls {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(255, 210, 61, 0.35); }
+  50% { box-shadow: 0 0 0 7px rgba(255, 210, 61, 0.95), 0 0 0 9.5px var(--tinte); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hinweisRing.an { animation: none; box-shadow: 0 0 0 6px var(--gelb), 0 0 0 8.5px var(--tinte); }
+  #sprechblase { transition: none; }
+}

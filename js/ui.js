@@ -20,7 +20,7 @@ const ui = (() => {
     $("vorwaerts").title = T("Automatisch weiterziehen", "Advance automatically");
     document.querySelectorAll("#kaufMenge button").forEach(b => {
       b.textContent = b.dataset.n === "max" ? "Max" : b.dataset.n === "next" ? "Next" : "×" + b.dataset.n;
-      b.onclick = () => { S.kaufMenge = ["max", "next"].includes(b.dataset.n) ? b.dataset.n : Number(b.dataset.n); kaufMengeZeigen(); alleHelden(); };
+      b.onclick = () => { if (b.dataset.n === "next") S.stat.nextGewaehlt = (S.stat.nextGewaehlt || 0) + 1; S.kaufMenge = ["max", "next"].includes(b.dataset.n) ? b.dataset.n : Number(b.dataset.n); kaufMengeZeigen(); alleHelden(); };
       if (b.dataset.n === "next") { b.onmouseenter = () => tipp(b, T("<b>Next</b><br>Levelt den Helden bis zum nächsten Ziel: Verbesserung, Fähigkeit oder Schadens-Meilenstein (×" + REGEL.meilenstein1Mal + " alle " + REGEL.meilenstein1Alle + " Stufen).", "<b>Next</b><br>Levels the hero up to the next goal: upgrade, skill or damage milestone (×" + REGEL.meilenstein1Mal + " every " + REGEL.meilenstein1Alle + " levels).")); b.onmouseleave = () => tipp(null); }
     });
     $("monsterFlaeche").addEventListener("pointerdown", e => {
@@ -299,6 +299,7 @@ const ui = (() => {
         <span><button class="knopf klein ${SPRACHE === "de" ? "haupt" : ""}" onclick="setzeSprache('de')">Deutsch</button>
         <button class="knopf klein ${SPRACHE === "en" ? "haupt" : ""}" onclick="setzeSprache('en')">English</button></span></div>
       <div class="optZeile"><span>${T("Töne", "Sound")}</span><button class="knopf klein rund" id="tonKnopf">${ICON(S.ton ? "ton" : "stumm")}</button></div>
+      <div class="optZeile"><span>${T("Einführung", "Tutorial")}</span><button class="knopf klein" id="einfKnopf">${T("Neu starten", "Restart")}</button></div>
       <h3>${T("Statistik", "Statistics")}</h3>
       <div class="statListe">
         <span>${T("Klicks", "Clicks")}</span><b>${zahl(s.klicks)}</b>
@@ -314,6 +315,7 @@ const ui = (() => {
       [T("Spielstand löschen", "Delete save"), () => { if (confirm(T("Wirklich alles löschen?", "Really delete everything?"))) { localStorage.removeItem(SPEICHER); geloescht = true; location.reload(); } }, "gefahr"],
       [T("Schließen", "Close"), fensterZu, "haupt"],
     ]);
+    fo.querySelector("#einfKnopf").onclick = () => { fensterZu(); einfuehrung.neuStarten(); };
     fo.querySelector("#tonKnopf").onclick = e => { S.ton = !S.ton; e.currentTarget.innerHTML = ICON(S.ton ? "ton" : "stumm"); };
   }
   function willkommen(sek, kills, gold) {

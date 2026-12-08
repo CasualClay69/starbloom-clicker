@@ -17,6 +17,8 @@ function neuerStand(alt) {
     faehig: alt ? alt.faehig : {},           // id → {aktivBis, bereitAb} (Zeit in ms)
     kaufMenge: alt ? alt.kaufMenge : 1,
     ton: alt ? alt.ton : true,
+    einf: alt ? alt.einf : {},                // erledigte Schritte der Einführung
+    einfBasis: alt ? alt.einfBasis : {},      // Zählerstände beim Neustart der Einführung
     stat: alt ? alt.stat : { klicks: 0, kills: 0, gold: 0, reisen: 0, bosse: 0, schaetze: 0, start: Date.now() },
     zeit: Date.now(),
   };
@@ -137,7 +139,7 @@ function heldKaufen(i) {
 function upKaufen(i, j) {
   const h = HELDEN[i], [s] = h.ups[j], k = upgradePreis(h, s);
   if (upAktiv(i, j) || S.stufen[i] < s || k > S.gold) return false;
-  S.gold -= k; S.ups[i + "-" + j] = true;
+  S.gold -= k; S.ups[i + "-" + j] = true; S.stat.upsGekauft = (S.stat.upsGekauft || 0) + 1;
   ton.kauf(); ui.alleHelden();
   return true;
 }
@@ -158,6 +160,7 @@ function faehigFrei(f) { return S.stufen[f.held] >= f.stufe; }
 function faehigNutzen(id) {
   const f = FAEHIGKEITEN.find(x => x.id === id), jetzt = Date.now(), st = S.faehig[id] || {};
   if (!faehigFrei(f) || (st.bereitAb && st.bereitAb > jetzt)) return;
+  S.stat.faehigGenutzt = (S.stat.faehigGenutzt || 0) + 1;
   S.faehig[id] = { aktivBis: jetzt + f.dauer * 1000, bereitAb: jetzt + f.abklingen * 1000 };
   if (id === "stern") { const d = gesamtDps() * 60; ui.trefferZahl(d, true); schaden(d, "stern"); }
   ton.faehig(); ui.faehigkeiten();

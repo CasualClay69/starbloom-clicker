@@ -6,6 +6,7 @@ let geloescht = false;
 (function start() {
   const hatStand = laden();
   ui.aufbauen();
+  einfuehrung.aufbauen();
   ui.alles();
   neuesMonster();
   if (hatStand) offlineFortschritt();
