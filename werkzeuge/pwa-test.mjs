@@ -34,7 +34,7 @@ pruefe("Neuigkeiten seit 1.5 erscheinen", /1\.7/.test(neu) && /1\.6/.test(neu) &
 pruefe("Neuigkeiten als gesehen gemerkt", await ev(`localStorage.getItem("starbloom-neuigkeiten") === APP_VERSION`));
 await ev(`ui.fensterZu(); app.neuigkeiten(); true`); await schlaf(300);
 pruefe("Alle Neuigkeiten (Optionen)", await ev(`document.querySelectorAll(".neuFenster .versionEintrag").length === VERSIONEN.length`));
-pruefe("Dev-Knopf sichtbar", await ev(`!!$("knopfDev")`));
+pruefe("kein Dev-Knopf für Spieler", await ev(`!$("knopfDev")`));
 pruefe("Keine JS-Fehler", fehler.length === 0, fehler.join(" | "));
 console.log(ok ? "✅ ALLES OK" : "❌ FEHLER");
 await ende(); process.exit(ok ? 0 : 1);

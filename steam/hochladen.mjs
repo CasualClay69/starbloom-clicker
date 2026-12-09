@@ -38,7 +38,7 @@ ok(`App-ID ${appId}, Depot-ID ${depotId}`);
 // ----- 2. Test + Bauen -----
 if (!OHNE_BAUEN) {
   console.log("\n▶ Rundumtest …");
-  for (const t of ["test", "einfuehrung-test", "ende-test", "auftraege-test"]) if (!lauf("node", [`werkzeuge/${t}.mjs`])) halt(`Test ${t} ist fehlgeschlagen – so wird nichts hochgeladen.`);
+  for (const t of ["test", "einfuehrung-test", "ende-test", "auftraege-test", "fortschritt-test"]) if (!lauf("node", [`werkzeuge/${t}.mjs`])) halt(`Test ${t} ist fehlgeschlagen – so wird nichts hochgeladen.`);
   if (!lauf("node", ["werkzeuge/sprachen.mjs", "pruefen"])) halt("Übersetzungen unvollständig.");
   console.log("\n▶ Bauen …");
   if (!lauf("npm", ["run", "dist"])) halt("Bauen fehlgeschlagen.");

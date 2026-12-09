@@ -329,236 +329,255 @@
 328	Seu certificado
 329	Imprimir
 330	Continuar jogando
-331	Duende do Tesouro
-332	{0} Brilhante
-333	Devagar demais! O guardião ainda é forte demais.
-334	{0}: dano +{1}%
-335	Todos os heróis: dano +{0}%
-336	Dano por toque +{0}%
-337	Toques: +{0}% do dano dos heróis
-338	Ouro +{0}%
-339	Viagem estelar! +{0} Estrelores
-340	Caça aos Monstros
-341	Primeiro Cutucão
-342	Rei das Cócegas
-343	Assusta-Monstros
-344	Redemoinho
-345	Faz-Tudo
-346	Punho da Tempestade
-347	Lenda
-348	Dedos Ocupados
-349	Toque {0} vezes
-350	Tique-Toque
-351	Pica-Pau
-352	Rufar de Tambor
-353	Mago do Toque
-354	Dedo Relâmpago
-355	Campeão dos Dedos
-356	Quebra-Guardiões
-357	Fora a Coroa!
-358	Colecionador de Coroas
-359	Caçador Real
-360	Invasor de Castelos
-361	Domador de Imperadores
-362	Pesadelo dos Guardiões
-363	Viajante
-364	Chegue à zona {0}
-365	Botas de Caminhada
-366	Mochila Pronta
-367	Desbravador
-368	Explorador
-369	Escalador de Picos
-370	Observador de Estrelas
-371	Muito, Muito Longe
-372	Volta ao Mundo
-373	Fim do Mundo
-374	Além do Horizonte
-375	Rei da Estrada
-376	Sortudo
-377	Achado Brilhante
-378	Trevo de Quatro Folhas
-379	Nariz Cintilante
-380	Pega-Duendes
-381	Filho da Sorte
-382	Caça Brilhante
-383	Pegue um monstro brilhante
-384	Pegue {0} monstros brilhantes
-385	Achado Cintilante
-386	Olho Brilhante
-387	Caçador de Brilhos
-388	Olhar de Diamante
-389	Esquadrão de Heróis
-390	Tenha {0} heróis ao mesmo tempo
-391	Dupla
-392	Turminha
-393	Toca Aqui
-394	Grande Esquadrão
-395	Desfile de Heróis
-396	Quase Completo
-397	Todos Juntos!
-398	Treino
-399	Leve um herói ao nível {0}
-400	Primeiro Treino
-401	Aquecido
-402	Músculos Doloridos
-403	Aula de Mestre
-404	Profissional
-405	Superestrela
-406	Lenda dos Heróis
-407	Bricolagem
-408	Compre {0} melhorias no total
-409	Primeira Ideia
-410	Caixa de Artesanato
-411	Chave de Fenda
-412	Inventor
-413	Mestre da Oficina
-414	Gênio
-415	Truques de Mágica
-416	Use habilidades {0} vezes
-417	Abracadabra
-418	Dedos Cintilantes
-419	Aprendiz
-420	Mestre dos Feitiços
-421	Grão-Mestre
-422	Arquimago
-423	Amigos Animais
-424	Faça nascer seu primeiro companheiro
-425	Reúna {0} companheiros
-426	Ajudante de Chocadeira
-427	Amigo dos Animais
-428	Fazendinha
-429	Encantador de Animais
-430	Todos os Companheiros!
-431	Cofrinho
-432	Junte {0} de ouro no total
-433	Mesada
-434	Pote de Ouro
-435	Baú do Tesouro
-436	Tesouro do Dragão
-437	Mar de Ouro
-438	Viajante Estelar
-439	Faça uma viagem estelar
-440	Faça {0} viagens estelares
-441	Decolar!
-442	Passeio Lunar
-443	Poeira Estelar
-444	Astronauta
-445	Cauda de Cometa
-446	Via Láctea
-447	Jardim de Flores
-448	Junte {0} Estrelores no total
-449	Botão
-450	Buquê
-451	Canteiro
-452	Mar de Flores
-453	Jardim Estelar
-454	Ajudante da Pippa
-455	Conclua uma tarefa para a Pippa
-456	Conclua {0} tarefas para a Pippa
-457	De Nada!
-458	Mão Amiga
-459	Leva e Traz
-460	O Melhor da Pippa
-461	Resgate das Cores
-462	Derrote Nuncacor na zona 150
-463	Derrote Nuncacor {0} vezes
-464	Portador das Cores
-465	Amigo do Arco-Íris
-466	Parceiro das Nuvens
-467	Persistência
-468	Jogue por {0} minutos
-469	Jogue por 1 hora
-470	Jogue por {0} horas
-471	Só Espiando
-472	Uma Hora
-473	Firme e Forte
-474	Maratonista
-475	Fã de Starbloom
-476	Novo adesivo
-477	<b>{0} adesivos novos!</b> Veja seu álbum.
-478	adesivos coletados
-479	cada adesivo
-480	total
-481	Álbum de Adesivos
-482	Ouro
-483	Heróis
-484	Vire o celular
-485	Starbloom é jogado na vertical.
-486	Viagem Estelar
-487	Opções
-488	Editor de fórmulas (F8)
-489	Avançar automaticamente
-490	Máx.
-491	<b>Próx.</b><br>Leva o herói até a próxima meta: melhoria, habilidade ou marco de dano (×{0} a cada {1} níveis).
-492	Dica!
-493	Recarga
-494	Desbloquear: {0} nível {1}
-495	 comprado
-496	a partir do nível {0}
-497	Nv.
-498	por toque
-499	DPS
-500	até o nível {0}
-501	Contratar
-502	+1 nível
-503	+{0} níveis
-504	herói para comprar
-505	heróis para comprar
-506	Zona
-507	 Um monstro brilhante! Pegue-o!
-508	 Zona concluída
-509	Traga as cores de volta!
-510	Derrote o guardião!
-511	monstros
-512	<b>Brilho pego!</b> +{0} de ouro · novo carimbo no seu livro
-513	 Guardião derrotado!
-514	Estrelores: aprenda novos poderes na Árvore Estelar
-515	Fechar
-516	<p>Seus heróis viajam até as estrelas e começam de novo – com <b>{0} Estrelores novos</b>.</p><p>Use os Estrelores na <b>Árvore Estelar</b> para aprender poderes que duram para sempre. Ouro, níveis dos heróis e melhorias são perdidos.</p>
-517	<p>Chegue à zona {0} para juntar Estrelores.</p>
-518	Cancelar
-519	Para as estrelas!
-520	Idioma
-521	Som
-522	Tutorial
-523	Recomeçar
-524	Visual
-525	O que há de novo?
-526	Tela cheia
-527	Liga / Desliga (F11)
-528	Procurar atualização
-529	Estatísticas
-530	Toques
-531	Monstros derrotados
-532	Guardiões derrotados
-533	Duendes do tesouro
-534	Ouro total
-535	Zona mais alta
-536	Viagens estelares
-537	Teclas: 1–5 habilidades · A avanço automático · ← → zona
-538	Teclas: 1–5 habilidades · A avanço automático · ← → zona · F8 editor de fórmulas
-539	Apagar jogo salvo
-540	Apagar tudo mesmo?
-541	Sair do jogo
-542	Bem-vindo de volta!
-543	<p>Em {0} seus heróis derrotaram <b>{1} monstros</b> e juntaram <b>{2} {3}</b>.</p>
-544	Legal!
-545	Starbloom agora fala 6 idiomas: alemão, inglês, chinês, russo, espanhol e português.
-546	Escolha seu idioma nas opções com uma bandeira.
-547	Monstros brilhantes: muito raramente um monstro brilha. Ele deixa cair muito ouro e ganha um carimbo brilhante no livro dos monstros.
-548	Nova fileira de adesivos “Caça Brilhante”.
-549	Leia todas as notícias nas opções.
-550	As atualizações agora carregam sozinhas quando o jogo começa.
-551	O quadro da Pippa agora fica ao lado do nome da zona e não cobre mais o seu companheiro.
-552	Tarefas da Pippa: o quadro dela tem três pequenas tarefas – com ouro, Estrelores ou um ovo quentinho de recompensa.
-553	Nova fileira de adesivos “Ajudante da Pippa”.
-554	O grande final: Nuncacor espera na zona 150.
-555	Créditos e um certificado de “Herói de Starbloom” com o seu nome.
-556	Nova fileira de adesivos “Resgate das Cores”.
-557	Companheiros: os guardiões às vezes deixam cair um ovo. Faça nascer 12 animais que lutam com você.
-558	App para iPhone: a barra superior não fica mais borrada.
-559	Tocar não seleciona mais o texto.
-560	Celular: não dá mais zoom ao tocar rápido.
-561	Celular: a barra superior não fica mais embaixo da barra de status.
-562	Starbloom Clicker chegou! 14 heróis, 15 terras, a Árvore Estelar, o álbum de adesivos e o livro dos monstros.
-563	Dá para jogar no celular (na vertical) e como app na tela inicial.
+331	Álbum de Adesivos
+332	Final
+333	Derrote Nuncacor na zona 150 e traga as cores de volta.
+334	{0}: faltam {1} monstros
+335	{0}: ainda não descoberto (a partir da zona {1})
+336	… e mais {0} terras
+337	Um ovo no ninho: faltam {0} monstros para chocar.
+338	Derrote guardiões – às vezes eles deixam cair um ovo.
+339	Ainda escondidos em: {0}
+340	A árvore inteira ainda precisa de {0} Estrelores (você tem {1}).
+341	Mais barato agora: {0} por {1} Estrelores
+342	Estrelores vêm da viagem estelar (a partir da zona {0}).
+343	Você está na zona {0} ({1}) – faltam {2} zonas até o fim da Terra do Arco-Íris.
+344	Visual
+345	Feito!
+346	Tudo concluído – você é um verdadeiro herói de Starbloom!
+347	Seu caminho até 100 %
+348	Só conta o que fica depois de uma viagem estelar: adesivos, livro dos monstros, companheiros, Árvore Estelar, zonas e o final.
+349	Progresso
+350	Progresso: {0}
+351	Duende do Tesouro
+352	{0} Brilhante
+353	Devagar demais! O guardião ainda é forte demais.
+354	{0}: dano +{1}%
+355	Todos os heróis: dano +{0}%
+356	Dano por toque +{0}%
+357	Toques: +{0}% do dano dos heróis
+358	Ouro +{0}%
+359	Viagem estelar! +{0} Estrelores
+360	Caça aos Monstros
+361	Primeiro Cutucão
+362	Rei das Cócegas
+363	Assusta-Monstros
+364	Redemoinho
+365	Faz-Tudo
+366	Punho da Tempestade
+367	Lenda
+368	Dedos Ocupados
+369	Toque {0} vezes
+370	Tique-Toque
+371	Pica-Pau
+372	Rufar de Tambor
+373	Mago do Toque
+374	Dedo Relâmpago
+375	Campeão dos Dedos
+376	Quebra-Guardiões
+377	Fora a Coroa!
+378	Colecionador de Coroas
+379	Caçador Real
+380	Invasor de Castelos
+381	Domador de Imperadores
+382	Pesadelo dos Guardiões
+383	Viajante
+384	Chegue à zona {0}
+385	Botas de Caminhada
+386	Mochila Pronta
+387	Desbravador
+388	Explorador
+389	Escalador de Picos
+390	Observador de Estrelas
+391	Muito, Muito Longe
+392	Volta ao Mundo
+393	Fim do Mundo
+394	Além do Horizonte
+395	Rei da Estrada
+396	Sortudo
+397	Achado Brilhante
+398	Trevo de Quatro Folhas
+399	Nariz Cintilante
+400	Pega-Duendes
+401	Filho da Sorte
+402	Caça Brilhante
+403	Pegue um monstro brilhante
+404	Pegue {0} monstros brilhantes
+405	Achado Cintilante
+406	Olho Brilhante
+407	Caçador de Brilhos
+408	Olhar de Diamante
+409	Esquadrão de Heróis
+410	Tenha {0} heróis ao mesmo tempo
+411	Dupla
+412	Turminha
+413	Toca Aqui
+414	Grande Esquadrão
+415	Desfile de Heróis
+416	Quase Completo
+417	Todos Juntos!
+418	Treino
+419	Leve um herói ao nível {0}
+420	Primeiro Treino
+421	Aquecido
+422	Músculos Doloridos
+423	Aula de Mestre
+424	Profissional
+425	Superestrela
+426	Lenda dos Heróis
+427	Bricolagem
+428	Compre {0} melhorias no total
+429	Primeira Ideia
+430	Caixa de Artesanato
+431	Chave de Fenda
+432	Inventor
+433	Mestre da Oficina
+434	Gênio
+435	Truques de Mágica
+436	Use habilidades {0} vezes
+437	Abracadabra
+438	Dedos Cintilantes
+439	Aprendiz
+440	Mestre dos Feitiços
+441	Grão-Mestre
+442	Arquimago
+443	Amigos Animais
+444	Faça nascer seu primeiro companheiro
+445	Reúna {0} companheiros
+446	Ajudante de Chocadeira
+447	Amigo dos Animais
+448	Fazendinha
+449	Encantador de Animais
+450	Todos os Companheiros!
+451	Cofrinho
+452	Junte {0} de ouro no total
+453	Mesada
+454	Pote de Ouro
+455	Baú do Tesouro
+456	Tesouro do Dragão
+457	Mar de Ouro
+458	Viajante Estelar
+459	Faça uma viagem estelar
+460	Faça {0} viagens estelares
+461	Decolar!
+462	Passeio Lunar
+463	Poeira Estelar
+464	Astronauta
+465	Cauda de Cometa
+466	Via Láctea
+467	Jardim de Flores
+468	Junte {0} Estrelores no total
+469	Botão
+470	Buquê
+471	Canteiro
+472	Mar de Flores
+473	Jardim Estelar
+474	Ajudante da Pippa
+475	Conclua uma tarefa para a Pippa
+476	Conclua {0} tarefas para a Pippa
+477	De Nada!
+478	Mão Amiga
+479	Leva e Traz
+480	O Melhor da Pippa
+481	Resgate das Cores
+482	Derrote Nuncacor na zona 150
+483	Derrote Nuncacor {0} vezes
+484	Portador das Cores
+485	Amigo do Arco-Íris
+486	Parceiro das Nuvens
+487	Persistência
+488	Jogue por {0} minutos
+489	Jogue por 1 hora
+490	Jogue por {0} horas
+491	Só Espiando
+492	Uma Hora
+493	Firme e Forte
+494	Maratonista
+495	Fã de Starbloom
+496	Novo adesivo
+497	<b>{0} adesivos novos!</b> Veja seu álbum.
+498	adesivos coletados
+499	cada adesivo
+500	total
+501	Ouro
+502	Heróis
+503	Vire o celular
+504	Starbloom é jogado na vertical.
+505	Viagem Estelar
+506	Opções
+507	Editor de fórmulas (F8)
+508	Avançar automaticamente
+509	Máx.
+510	<b>Próx.</b><br>Leva o herói até a próxima meta: melhoria, habilidade ou marco de dano (×{0} a cada {1} níveis).
+511	Dica!
+512	Recarga
+513	Desbloquear: {0} nível {1}
+514	 comprado
+515	a partir do nível {0}
+516	Nv.
+517	por toque
+518	DPS
+519	até o nível {0}
+520	Contratar
+521	+1 nível
+522	+{0} níveis
+523	herói para comprar
+524	heróis para comprar
+525	Zona
+526	 Um monstro brilhante! Pegue-o!
+527	 Zona concluída
+528	Traga as cores de volta!
+529	Derrote o guardião!
+530	monstros
+531	<b>Brilho pego!</b> +{0} de ouro · novo carimbo no seu livro
+532	 Guardião derrotado!
+533	Estrelores: aprenda novos poderes na Árvore Estelar
+534	Fechar
+535	<p>Seus heróis viajam até as estrelas e começam de novo – com <b>{0} Estrelores novos</b>.</p><p>Use os Estrelores na <b>Árvore Estelar</b> para aprender poderes que duram para sempre. Ouro, níveis dos heróis e melhorias são perdidos.</p>
+536	<p>Chegue à zona {0} para juntar Estrelores.</p>
+537	Cancelar
+538	Para as estrelas!
+539	Idioma
+540	Som
+541	Tutorial
+542	Recomeçar
+543	O que há de novo?
+544	Tela cheia
+545	Liga / Desliga (F11)
+546	Procurar atualização
+547	Estatísticas
+548	Toques
+549	Monstros derrotados
+550	Guardiões derrotados
+551	Duendes do tesouro
+552	Ouro total
+553	Zona mais alta
+554	Viagens estelares
+555	Teclas: 1–5 habilidades · A avanço automático · ← → zona
+556	Teclas: 1–5 habilidades · A avanço automático · ← → zona · F8 editor de fórmulas
+557	Apagar jogo salvo
+558	Apagar tudo mesmo?
+559	Sair do jogo
+560	Bem-vindo de volta!
+561	<p>Em {0} seus heróis derrotaram <b>{1} monstros</b> e juntaram <b>{2} {3}</b>.</p>
+562	Legal!
+563	Caminho até 100 %: o anel no topo mostra seu progresso total. Toque nele para ver o que ainda falta em adesivos, livro dos monstros, companheiros, Árvore Estelar e zonas.
+564	Starbloom agora fala 6 idiomas: alemão, inglês, chinês, russo, espanhol e português.
+565	Escolha seu idioma nas opções com uma bandeira.
+566	Monstros brilhantes: muito raramente um monstro brilha. Ele deixa cair muito ouro e ganha um carimbo brilhante no livro dos monstros.
+567	Nova fileira de adesivos “Caça Brilhante”.
+568	Leia todas as notícias nas opções.
+569	As atualizações agora carregam sozinhas quando o jogo começa.
+570	O quadro da Pippa agora fica ao lado do nome da zona e não cobre mais o seu companheiro.
+571	Tarefas da Pippa: o quadro dela tem três pequenas tarefas – com ouro, Estrelores ou um ovo quentinho de recompensa.
+572	Nova fileira de adesivos “Ajudante da Pippa”.
+573	O grande final: Nuncacor espera na zona 150.
+574	Créditos e um certificado de “Herói de Starbloom” com o seu nome.
+575	Nova fileira de adesivos “Resgate das Cores”.
+576	Companheiros: os guardiões às vezes deixam cair um ovo. Faça nascer 12 animais que lutam com você.
+577	App para iPhone: a barra superior não fica mais borrada.
+578	Tocar não seleciona mais o texto.
+579	Celular: não dá mais zoom ao tocar rápido.
+580	Celular: a barra superior não fica mais embaixo da barra de status.
+581	Starbloom Clicker chegou! 14 heróis, 15 terras, a Árvore Estelar, o álbum de adesivos e o livro dos monstros.
+582	Dá para jogar no celular (na vertical) e como app na tela inicial.

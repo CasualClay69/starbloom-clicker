@@ -2,13 +2,16 @@
 //  VERSION – bei jeder Änderung hochzählen (sonst bekommen Spieler die neuen Dateien nicht).
 //  Neue Version: APP_VERSION, APP_NEU, APP_NEU_EN ändern UND oben in VERSIONEN einen Eintrag ergänzen.
 // =====================================================
-const APP_VERSION = "1.8";
+const APP_VERSION = "1.9";
 // Kurz, was neu ist (steht im Update-Fenster älterer Versionen). Keine Anführungszeichen im Text.
-const APP_NEU = "Neu: Starbloom spricht jetzt 6 Sprachen! In den Optionen wählst du deine Sprache per Flagge.";
-const APP_NEU_EN = "New: Starbloom now speaks 6 languages! Pick yours with a flag in the options.";
+const APP_NEU = "Neu: Fortschritt in Prozent! Der Ring oben zeigt, wo du stehst und was bis 100 % noch fehlt.";
+const APP_NEU_EN = "New: progress in percent! The ring at the top shows where you are and what is still missing for 100 %.";
 
 // Alle Versionen, die neueste zuerst (Optionen → Neuigkeiten)
 const VERSIONEN = [
+  { v: "1.9", datum: "2026-12-09",
+    de: ["Weg zu 100 %: Der Ring oben zeigt deinen Gesamtfortschritt. Tippe darauf und du siehst, was bei Stickern, Monsterbuch, Begleitern, Sternenbaum und Gebieten noch fehlt."],
+    en: ["Path to 100 %: the ring at the top shows your total progress. Tap it to see what is still missing in stickers, monster book, companions, Star Tree and zones."] },
   { v: "1.8", datum: "2026-12-09",
     de: ["Starbloom spricht jetzt 6 Sprachen: Deutsch, Englisch, Chinesisch, Russisch, Spanisch und Portugiesisch.", "In den Optionen wählst du deine Sprache mit einer Flagge."],
     en: ["Starbloom now speaks 6 languages: German, English, Chinese, Russian, Spanish and Portuguese.", "Pick your language in the options with a flag."] },

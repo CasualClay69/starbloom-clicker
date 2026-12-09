@@ -1,9 +1,9 @@
 // Sternenbaum und Dev-Menü testen: node werkzeuge/baum-test.mjs [de|en] → Bilder werkzeuge/bilder/<sprache>-baum-*.png
 import fs from "node:fs";
-import { starte, schlaf } from "./browser.mjs";
+import { starte, schlaf, SEITE } from "./browser.mjs";
 const sprache = process.argv[2] || "de";
 fs.mkdirSync("werkzeuge/bilder", { recursive: true });
-const { ev, fehler, bild, ende } = await starte({ sprache });
+const { ev, fehler, bild, ende } = await starte({ sprache, adresse: SEITE + "?dev" });   // ?dev: Dev-Menü ist für Spieler aus
 let ok = true;
 const pruefe = (name, wahr, info = "") => { console.log((wahr ? "✓ " : "✗ ") + name + (info ? "  " + info : "")); if (!wahr) ok = false; };
 await ev(`S.einf = Object.fromEntries(EINFUEHRUNG.filter(s => s.id !== "baum").map(s => [s.id, true])); true`);

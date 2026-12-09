@@ -4,8 +4,8 @@
 //  Alles hier greift direkt in den Spielstand ein. Vorher am besten „Stand sichern“ drücken.
 // =====================================================
 // Knopf oben einblenden (zum Testen). Vor der richtigen Veröffentlichung auf false stellen –
-// dann geht das Menü nur noch mit F9 oder über die Adresse mit ?dev.
-const DEV_KNOPF = true;
+// dann geht das Menü nur noch über die Adresse mit ?dev (dort auch F9).
+const DEV_KNOPF = false;
 const dev = (() => {
   const SICHERUNG = "starbloom-dev-sicherung";
   let fensterEl = null;
@@ -118,6 +118,8 @@ const dev = (() => {
     info();
   }
   function aufbauen() {
+    // Für Spieler unsichtbar: nur mit ?dev in der Adresse (dann auch F9) – oder DEV_KNOPF = true
+    if (!DEV_KNOPF && !/[?&]dev\b/.test(location.search)) return;
     addEventListener("keydown", e => { if (e.key === "F9") { e.preventDefault(); oeffnen(); } });
     if (DEV_KNOPF || /[?&]dev\b/.test(location.search)) {
       const k = el("button", "knopf rund", "<b>DEV</b>"); k.id = "knopfDev"; k.title = "Dev-Menü (F9)"; k.setAttribute("aria-label", "Dev-Menü"); k.onclick = oeffnen;

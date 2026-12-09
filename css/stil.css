@@ -824,3 +824,34 @@ input[type="number"], input[type="text"], textarea { cursor: text; }
 
 /* Chinesisch: Fredoka hat keine chinesischen Zeichen – Microsoft YaHei (Windows) bzw. PingFang/Noto übernehmen */
 :root:lang(zh) { --schrift: "Fredoka", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+
+/* ---------- Weg zu 100 % (js/fortschritt.js) ---------- */
+#knopfFortschritt { padding: 0; }
+.fsRing { position: relative; display: inline-grid; place-items: center; flex: none; }
+.fsRing svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fsRing b { position: relative; font-size: 0.32em; font-weight: 700; color: var(--tinte); letter-spacing: -0.02em; white-space: nowrap; }
+#knopfFortschritt .fsRing b { font-size: 0.68rem; }
+.fortschrittFenster { width: min(640px, 94vw); }
+.fsGesamt { display: flex; align-items: center; gap: 16px; background: #fff; border: 2px solid #ecdbe8; border-radius: 16px; padding: 10px 14px; margin-bottom: 12px; }
+.fsGesamt .fsRing b { font-size: 1.35rem; }
+.fsGesamt > div { display: flex; flex-direction: column; gap: 4px; }
+.fsGesamt small { color: #7d6a7b; line-height: 1.35; }
+.fsBereich { background: #fff; border: 2px solid #ecdbe8; border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; }
+.fsBereich.fertig { border-color: #bfe8b9; background: #f6fff4; }
+.fsKopf { display: flex; align-items: center; gap: 8px; }
+.fsKopf b { flex: 1; font-size: 1.05rem; }
+.fsIcon { font-size: 1.5rem; line-height: 0; }
+.fsZahl { font-weight: 700; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
+.fsBalken { height: 12px; border-radius: 6px; background: #f1e3ee; border: 2px solid var(--tinte); overflow: hidden; margin: 8px 0 6px; }
+.fsBalken i { display: block; height: 100%; background: linear-gradient(90deg, var(--rosa), var(--gelb)); border-radius: 4px; }
+.fertig .fsBalken i { background: var(--gruen); }
+.fsFehlt { margin: 0; padding-left: 20px; font-size: 0.9rem; line-height: 1.45; }
+.fsFehlt small { color: #8d7a8a; white-space: nowrap; }
+.fsGeschafft { margin: 0; color: var(--gruen-tief); font-weight: 700; }
+@media (max-width: 640px) {
+  .fsGesamt { gap: 10px; }
+  .fsGesamt .fsRing { width: 72px !important; height: 72px !important; }
+  .fsGesamt .fsRing b { font-size: 1.1rem; }
+  #knopfFortschritt .fsRing { width: 36px !important; height: 36px !important; }
+  #knopfFortschritt .fsRing b { font-size: 0.6rem; }
+}
