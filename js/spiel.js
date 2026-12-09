@@ -18,7 +18,8 @@ function neuerStand(alt) {
     ups: {},
     faehig: alt ? alt.faehig : {},           // id → {aktivBis, bereitAb} (Zeit in ms)
     kaufMenge: alt ? alt.kaufMenge : 1,
-    name: alt ? alt.name : "",               // Name für die Urkunde
+    name: alt ? alt.name : "",
+    auftraege: alt ? alt.auftraege : null,    // Pippas Aufträge (bleiben bei der Sternenreise)               // Name für die Urkunde
     ton: alt ? alt.ton : true,
     einf: alt ? alt.einf : {},                // erledigte Schritte der Einführung
     einfBasis: alt ? alt.einfBasis : {},      // Zählerstände beim Neustart der Einführung
@@ -107,7 +108,7 @@ function besiegt() {
   if (S.zone === S.hoechste) {
     S.kills = M.boss ? REGEL.monsterProGebiet : S.kills + 1;
     if (S.kills >= REGEL.monsterProGebiet) {
-      S.hoechste++; S.rekord = Math.max(S.rekord, S.hoechste);
+      S.hoechste++; S.rekord = Math.max(S.rekord, S.hoechste); S.stat.gebieteFrei = (S.stat.gebieteFrei || 0) + 1;
       ui.gebietFrei();
     }
   }
@@ -165,7 +166,7 @@ function kaufAnzahl(i) {
 function heldKaufen(i) {
   const h = HELDEN[i], n = kaufAnzahl(i), k = heldKostenN(h, S.stufen[i], n);
   if (k > S.gold) return false;
-  S.gold -= k; S.stufen[i] += n;
+  S.gold -= k; S.stufen[i] += n; S.stat.stufenGekauft = (S.stat.stufenGekauft || 0) + n;
   ton.kauf();
   ui.held(i); ui.faehigkeiten();
   return true;

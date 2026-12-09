@@ -736,3 +736,43 @@ input[type="number"], input[type="text"], textarea { cursor: text; }
   .overlay { background: none; backdrop-filter: none; }
   .urkName::placeholder { color: transparent; }
 }
+
+/* ---------- Pippas Aufträge ---------- */
+#auftragBrett { position: absolute; z-index: 4; top: 2%; left: 4%; width: clamp(58px, 10vh, 86px); aspect-ratio: 1; padding: 0; border: 0; background: none; touch-action: manipulation; transform-origin: 50% 95%; }
+#auftragBrett svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 4px 4px rgba(59, 35, 64, 0.2)); }
+#auftragBrett:hover { filter: brightness(1.05); }
+#auftragBrett .brettZahl { display: none; position: absolute; top: -6px; right: -6px; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 999px; place-items: center;
+  background: var(--gelb); border: 2.5px solid var(--tinte); font-weight: 700; font-size: 0.9rem; box-shadow: var(--schatten-klein); }
+#auftragBrett.fertig .brettZahl { display: grid; }
+#auftragBrett.fertig { animation: brettWinken 1.6s ease-in-out infinite; }
+#auftragBrett.fertig svg { filter: drop-shadow(0 0 10px rgba(255, 210, 61, 0.95)) drop-shadow(0 4px 4px rgba(59, 35, 64, 0.2)); }
+@keyframes brettWinken { 0%, 60%, 100% { rotate: 0deg; } 70% { rotate: -6deg; } 80% { rotate: 6deg; } 90% { rotate: -3deg; } }
+.auftragFenster { width: min(100%, 600px); }
+.auftragKopf { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.auftragPippa { width: 64px; height: 64px; flex: none; }
+.auftragPippa svg { width: 100%; height: 100%; }
+.auftragKopf p { margin: 0; position: relative; background: #fff; border: 2.5px solid var(--tinte); border-radius: 16px; padding: 8px 14px; font-weight: 600; }
+.auftragListe { display: flex; flex-direction: column; gap: 10px; }
+.auftragKarte { display: flex; align-items: center; gap: 12px; background: #fff; border: 2.5px solid #ecdbe8; border-radius: 18px; padding: 10px 12px; }
+.auftragKarte.fertig { border-color: var(--gelb-tief); background: linear-gradient(#fffbe6, #fff); }
+.auftragKarte.wartet { border-style: dashed; border-color: #d9c3e6; color: var(--tinte-weich); }
+.auftragIcon { width: 44px; height: 44px; flex: none; display: grid; place-items: center; background: #fff4f9; border: 2px solid #ecdbe8; border-radius: 50%; }
+.auftragIcon .ic { width: 28px; height: 28px; }
+.auftragKarte.wartet .auftragIcon .ic { opacity: 0.55; }
+.auftragText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.auftragText b { font-size: 1.02rem; line-height: 1.2; }
+.auftragText small { font-variant-numeric: tabular-nums; }
+.auftragBalken { position: relative; height: 18px; border: 2px solid var(--tinte); border-radius: 999px; background: #f1e6f3; overflow: hidden; }
+.auftragBalken span { display: block; height: 100%; background: linear-gradient(#c8f5bb, var(--gruen)); border-radius: 999px; transition: width 0.3s; }
+.auftragKarte.fertig .auftragBalken span { background: linear-gradient(#fff3a8, var(--gelb)); }
+.auftragBalken em { position: absolute; inset: 0; display: grid; place-items: center; font-style: normal; font-size: 0.75rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.auftragLohn { display: inline-flex; align-items: center; gap: 4px; font-size: 0.85rem; color: var(--tinte-weich); flex-wrap: wrap; }
+.auftragLohn b { color: var(--tinte); }
+.auftragKarte > .knopf { flex: none; }
+@media (max-width: 640px) and (orientation: portrait) {
+  .auftragKarte { flex-wrap: wrap; }
+  .auftragIcon { width: 38px; height: 38px; }
+  .auftragKarte > .knopf.haupt { width: 100%; justify-content: center; }
+  .meldung.stickerMeldung { white-space: normal; border-radius: 22px; max-width: 100%; line-height: 1.25; }
+}
+@media (prefers-reduced-motion: reduce) { #auftragBrett.fertig { animation: none; } }

@@ -1,7 +1,7 @@
 "use strict";
 // =====================================================
 //  STARBLOOM CLICKER – Sticker-Album (Erfolge)
-//  100 Sticker in 15 Reihen, jede Reihe mit mehreren Stufen. Jeder Sticker gibt dauerhaft +REGEL.stickerBonus Schaden
+//  100 Sticker in 16 Reihen, jede Reihe mit mehreren Stufen. Jeder Sticker gibt dauerhaft +REGEL.stickerBonus Schaden
 //  und bleibt bei der Sternenreise erhalten.
 // =====================================================
 const STICKER_REIHEN = [
@@ -12,8 +12,8 @@ const STICKER_REIHEN = [
       [10000, "Legende", "Legend"]] },
   { id: "klicks", icon: "faust", farbe: "#ffd9b8", wert: () => S.stat.klicks,
     de: "Fleißige Finger", en: "Busy Fingers", textDe: n => `Tippe ${zahl(n)}-mal`, textEn: n => `Tap ${zahl(n)} times`,
-    stufen: [[100, "Tipp-Tapp", "Tip-Tap"], [500, "Klopfspecht", "Woodpecker"], [1000, "Trommelwirbel", "Drumroll"], [2500, "Flinke Finger", "Nimble Fingers"],
-      [5000, "Tastenzauber", "Tap Wizard"], [10000, "Blitzfinger", "Lightning Finger"], [25000, "Dauerfeuer", "Rapid Fire"], [50000, "Fingerweltmeister", "Finger Champion"]] },
+    stufen: [[100, "Tipp-Tapp", "Tip-Tap"], [500, "Klopfspecht", "Woodpecker"], [1000, "Trommelwirbel", "Drumroll"],
+      [5000, "Tastenzauber", "Tap Wizard"], [10000, "Blitzfinger", "Lightning Finger"], [50000, "Fingerweltmeister", "Finger Champion"]] },
   { id: "waechter", icon: "krone", farbe: "#fff0a0", wert: () => S.stat.bosse,
     de: "Wächter-Bezwinger", en: "Guardian Breaker", textDe: n => `Besiege ${zahl(n)} Wächter`, textEn: n => `Defeat ${zahl(n)} guardians`,
     stufen: [[1, "Krone ab!", "Crown Off!"], [5, "Kronensammler", "Crown Collector"], [10, "Königsjäger", "Royal Hunter"], [25, "Schlossstürmer", "Castle Raider"],
@@ -23,7 +23,7 @@ const STICKER_REIHEN = [
     stufen: [[10, "Wanderschuhe", "Walking Boots"], [20, "Rucksack gepackt", "Backpack Ready"], [30, "Pfadfinder", "Pathfinder"],
       [50, "Entdecker", "Explorer"], [60, "Gipfelstürmer", "Peak Climber"], [80, "Sternengucker", "Stargazer"],
       [90, "Weit, weit weg", "Far, Far Away"], [100, "Weltreise", "World Tour"], [200, "Ans Ende der Welt", "World's End"],
-      [300, "Hinter dem Horizont", "Beyond the Horizon"], [400, "Wanderkönig", "King of the Road"]] },
+      [300, "Hinter dem Horizont", "Beyond the Horizon"], [450, "Wanderkönig", "King of the Road"]] },
   { id: "schatz", icon: "klee", farbe: "#d6f7cc", wert: () => S.stat.schaetze,
     de: "Glückspilz", en: "Lucky Duck", textDe: n => `Fange ${zahl(n)} Schatzwichtel`, textEn: n => `Catch ${zahl(n)} treasure sprites`,
     stufen: [[1, "Glitzerfund", "Glitter Find"], [5, "Kleeblatt", "Four-Leaf Clover"], [10, "Schatzsucher", "Treasure Seeker"], [25, "Glitzernase", "Sparkle Nose"],
@@ -34,7 +34,7 @@ const STICKER_REIHEN = [
       [10, "Heldenparade", "Hero Parade"], [12, "Fast komplett", "Almost Complete"], [14, "Alle zusammen!", "All Together!"]] },
   { id: "stufe", icon: "schild", farbe: "#e6dcff", wert: () => Math.max(...S.stufen),
     de: "Training", en: "Training", textDe: n => `Bringe einen Helden auf Stufe ${n}`, textEn: n => `Get a hero to level ${n}`,
-    stufen: [[10, "Erste Übung", "First Practice"], [25, "Aufgewärmt", "Warmed Up"], [50, "Muskelkater", "Sore Muscles"], [75, "Durchhalter", "Stayer"],
+    stufen: [[10, "Erste Übung", "First Practice"], [25, "Aufgewärmt", "Warmed Up"], [50, "Muskelkater", "Sore Muscles"],
       [100, "Meisterklasse", "Master Class"], [150, "Profi", "Pro"], [200, "Superstar", "Superstar"], [250, "Heldenlegende", "Hero Legend"]] },
   { id: "ups", icon: "funkel", farbe: "#fff3c4", wert: () => S.stat.upsGekauft || 0,
     de: "Tüftelei", en: "Tinkering", textDe: n => `Kaufe insgesamt ${zahl(n)} Verbesserungen`, textEn: n => `Buy ${zahl(n)} upgrades in total`,
@@ -50,14 +50,17 @@ const STICKER_REIHEN = [
   { id: "gold", icon: "muenze", farbe: "#ffe9a8", wert: () => S.stat.gold,
     de: "Sparschwein", en: "Piggy Bank", textDe: n => `Sammle insgesamt ${zahl(n)} Gold`, textEn: n => `Collect ${zahl(n)} gold in total`,
     stufen: [[1000, "Taschengeld", "Pocket Money"], [100000, "Sparschwein", "Piggy Bank"], [1000000, "Goldtopf", "Pot of Gold"], [100000000, "Schatztruhe", "Treasure Chest"],
-      [1000000000, "Drachenhort", "Dragon Hoard"], [10000000000, "Goldberg", "Mountain of Gold"], [100000000000, "Goldmeer", "Sea of Gold"]] },
+      [1000000000, "Drachenhort", "Dragon Hoard"], [100000000000, "Goldmeer", "Sea of Gold"]] },
   { id: "reise", icon: "reise", farbe: "#f3d6ff", wert: () => S.stat.reisen,
     de: "Sternenreisende", en: "Star Traveller", textDe: n => `Mache ${zahl(n)} Sternenreise${n > 1 ? "n" : ""}`, textEn: n => `Go on ${zahl(n)} star journey${n > 1 ? "s" : ""}`,
     stufen: [[1, "Abflug!", "Lift-off!"], [2, "Mondspaziergang", "Moonwalk"], [3, "Sternenstaub", "Stardust"], [4, "Raumfahrer", "Spacefarer"],
       [5, "Kometenschweif", "Comet Tail"], [6, "Milchstraße", "Milky Way"]] },
   { id: "blueten", icon: "bluete", farbe: "#ffd6ea", wert: () => S.stat.bluetenGesamt || 0,
     de: "Blütengarten", en: "Bloom Garden", textDe: n => `Sammle insgesamt ${zahl(n)} Sternblüten`, textEn: n => `Collect ${zahl(n)} Starblooms in total`,
-    stufen: [[10, "Knospe", "Bud"], [50, "Blumenstrauß", "Bouquet"], [250, "Blütenbeet", "Flower Bed"], [600, "Blütenmeer", "Sea of Blooms"], [1250, "Sternengarten", "Star Garden"]] },
+    stufen: [[10, "Knospe", "Bud"], [50, "Blumenstrauß", "Bouquet"], [250, "Blütenbeet", "Flower Bed"], [1000, "Blütenmeer", "Sea of Blooms"], [2500, "Sternengarten", "Star Garden"]] },
+  { id: "auftraege", icon: "auftrag", farbe: "#fff0d0", wert: () => S.stat.auftraege || 0,
+    de: "Pippas Helfer", en: "Pippa's Helper", textDe: n => n === 1 ? "Erledige einen Auftrag für Pippa" : `Erledige ${zahl(n)} Aufträge für Pippa`, textEn: n => n === 1 ? "Finish a task for Pippa" : `Finish ${zahl(n)} tasks for Pippa`,
+    stufen: [[1, "Gern geschehen!", "You're Welcome!"], [10, "Hilfsbereit", "Helping Hand"], [40, "Botengänger", "Errand Runner"], [100, "Pippas Bester", "Pippa's Best"]] },
   { id: "ende", icon: "regenbogen", farbe: "#e6d8ff", wert: () => S.stat.nimmerbunt || 0,
     de: "Farbenretter", en: "Color Rescue", textDe: n => n === 1 ? "Besiege Nimmerbunt in Gebiet 150" : `Besiege Nimmerbunt ${n}-mal`, textEn: n => n === 1 ? "Defeat Nevercolor in zone 150" : `Defeat Nevercolor ${n} times`,
     stufen: [[1, "Starbloom-Held", "Starbloom Hero"], [3, "Farbenbringer", "Color Bringer"], [6, "Regenbogenfreund", "Rainbow Friend"], [9, "Wolkenkumpel", "Cloud Buddy"]] },

@@ -12,6 +12,8 @@ if (process.argv[4]) {
 const R = F.REGEL;
 const STILL = Number(process.env.STILL || 180);   // so viele Sekunden ohne neues Gebiet → Sternenreise
 
+const AUFTRAEGE = Number(process.env.AUFTRAEGE ?? 12), AUFTRAG_ANTEIL = 0.015;   // erledigte Aufträge pro Stunde, Blüten-Anteil einer Reise
+let auftragBlueten = 0;
 let blueten = 0, gesamt = 0, rekord = 1, reisen = 0, t = 0;
 const baum = {}; let B = F.baumWerte(baum, STERNENBAUM);
 // Kind-Strategie: immer den günstigsten freien Knoten kaufen
@@ -86,6 +88,10 @@ while (t < stundenMax * 3600) {
   kills += k; st.kills += k; monsterBesiegt(k); gold += g; st.gold += g; st.klicks += klicks;
   if (kills >= R.monsterProGebiet) { const z2 = zone + 1; if (!F.istBoss(z2) || F.monsterLeben(z2) / schaden() <= R.bossZeit + B.bossZeit) weiter(z2); }
   t += 1; kaufen();
+  // Pippas Aufträge: etwa AUFTRAEGE pro Stunde, gut ein Drittel davon bringt Sternblüten (Anteil wie in js/auftraege.js)
+  if (rekord > R.staubAb && Math.floor(t / 3600 * AUFTRAEGE * 0.38) > auftragBlueten) {
+    auftragBlueten++; const b = Math.max(1, Math.floor(F.sternenstaubFuer(rekord - 1) * B.ernte * AUFTRAG_ANTEIL)); blueten += b; gesamt += b; baumKaufen();
+  }
   // Sternenreise, wenn es länger nicht weitergeht und sie sich lohnt
   const bekommt = Math.floor(F.sternenstaubFuer(hoechste - 1) * B.ernte);
   if (t - letzterFortschritt > STILL && bekommt > 0 && bekommt >= Math.max(1, gesamt * 0.25)) { blueten += bekommt; gesamt += bekommt; reisen++; baumKaufen(); neu(); }

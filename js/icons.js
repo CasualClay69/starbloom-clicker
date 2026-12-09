@@ -90,6 +90,11 @@ ICONS.regenbogen = id => `${["#ff6b6b", "#ffd23d", "#69db7c", "#4dabf7"].map((f,
     <path d="M2.5 24 A13.5 13.5 0 0 1 29.5 24" fill="none" stroke="${ICON_TINTE}" stroke-width="1.6"/>
     <path d="M3 27.5c-1.8 0-2.6-2.6-.6-3.6.2-2.2 3-3 4.2-1.4 1.4-1.4 4-.6 4 1.6 1.8.2 1.8 3.4-.2 3.4z" fill="#fff" stroke="${ICON_TINTE}" stroke-width="1.6" stroke-linejoin="round"/>
     <path d="M21.6 27.5c-1.8 0-2.6-2.6-.6-3.6.2-2.2 3-3 4.2-1.4 1.4-1.4 4-.6 4 1.6 1.8.2 1.8 3.4-.2 3.4z" fill="#fff" stroke="${ICON_TINTE}" stroke-width="1.6" stroke-linejoin="round"/>`;
+ICONS.auftrag = id => `<path d="M8 5h13l4 4v18H8z" fill="#fffaf0" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M21 5v4h4" fill="#f3e6d0" stroke="${ICON_TINTE}" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M11.5 13h9M11.5 17h7" stroke="#9a7aa8" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M12 22l2.6 2.6L20.5 19" fill="none" stroke="#3fae4a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="16.5" cy="5" r="2.6" fill="#ff5d8f" stroke="${ICON_TINTE}" stroke-width="1.5"/>`;
 function ICON(name, klasse = "") {
   const f = ICONS[name]; if (!f) return "";
   return `<svg class="ic ${klasse}" viewBox="0 0 32 32" aria-hidden="true">${f("ic" + (++iconNr))}</svg>`;

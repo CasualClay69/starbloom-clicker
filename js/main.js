@@ -12,6 +12,7 @@ let geloescht = false;
   buch.aufbauen();
   sternenbaum.aufbauen();
   begleiter.aufbauen();
+  auftraege.aufbauen();
   dev.aufbauen();
   ui.alles();
   neuesMonster();
