@@ -26,31 +26,6 @@
   },
   {
     "nr": 2,
-    "stickerId": "monster-50",
-    "steamName": "ACH_MONSTER_50",
-    "bildDatei": "ACH_MONSTER_50.png",
-    "bildGrauDatei": "ACH_MONSTER_50_grau.png",
-    "name_en": "Tickle King",
-    "text_en": "Defeat 50 monsters",
-    "reihe_en": "Monster Hunt",
-    "name_de": "Kitzelkönig",
-    "text_de": "Besiege 50 Monster",
-    "reihe_de": "Monsterjagd",
-    "name_zh": "挠痒痒之王",
-    "text_zh": "打败 50 只怪物",
-    "reihe_zh": "怪物狩猎",
-    "name_ru": "Король щекотки",
-    "text_ru": "Победи монстров: 50",
-    "reihe_ru": "Охота на монстров",
-    "name_es": "Rey de las Cosquillas",
-    "text_es": "Derrota a 50 monstruos",
-    "reihe_es": "Caza de Monstruos",
-    "name_pt": "Rei das Cócegas",
-    "text_pt": "Derrote 50 monstros",
-    "reihe_pt": "Caça aos Monstros"
-  },
-  {
-    "nr": 3,
     "stickerId": "monster-100",
     "steamName": "ACH_MONSTER_100",
     "bildDatei": "ACH_MONSTER_100.png",
@@ -75,7 +50,7 @@
     "reihe_pt": "Caça aos Monstros"
   },
   {
-    "nr": 4,
+    "nr": 3,
     "stickerId": "monster-500",
     "steamName": "ACH_MONSTER_500",
     "bildDatei": "ACH_MONSTER_500.png",
@@ -100,7 +75,7 @@
     "reihe_pt": "Caça aos Monstros"
   },
   {
-    "nr": 5,
+    "nr": 4,
     "stickerId": "monster-1000",
     "steamName": "ACH_MONSTER_1000",
     "bildDatei": "ACH_MONSTER_1000.png",
@@ -125,32 +100,7 @@
     "reihe_pt": "Caça aos Monstros"
   },
   {
-    "nr": 6,
-    "stickerId": "monster-5000",
-    "steamName": "ACH_MONSTER_5000",
-    "bildDatei": "ACH_MONSTER_5000.png",
-    "bildGrauDatei": "ACH_MONSTER_5000_grau.png",
-    "name_en": "Storm Fist",
-    "text_en": "Defeat 5,000 monsters",
-    "reihe_en": "Monster Hunt",
-    "name_de": "Sturmfaust",
-    "text_de": "Besiege 5.000 Monster",
-    "reihe_de": "Monsterjagd",
-    "name_zh": "风暴之拳",
-    "text_zh": "打败 5,000 只怪物",
-    "reihe_zh": "怪物狩猎",
-    "name_ru": "Штормовой кулак",
-    "text_ru": "Победи монстров: 5 000",
-    "reihe_ru": "Охота на монстров",
-    "name_es": "Puño Tormenta",
-    "text_es": "Derrota a 5000 monstruos",
-    "reihe_es": "Caza de Monstruos",
-    "name_pt": "Punho da Tempestade",
-    "text_pt": "Derrote 5.000 monstros",
-    "reihe_pt": "Caça aos Monstros"
-  },
-  {
-    "nr": 7,
+    "nr": 5,
     "stickerId": "monster-10000",
     "steamName": "ACH_MONSTER_10000",
     "bildDatei": "ACH_MONSTER_10000.png",
@@ -175,7 +125,7 @@
     "reihe_pt": "Caça aos Monstros"
   },
   {
-    "nr": 8,
+    "nr": 6,
     "stickerId": "klicks-100",
     "steamName": "ACH_KLICKS_100",
     "bildDatei": "ACH_KLICKS_100.png",
@@ -200,32 +150,7 @@
     "reihe_pt": "Dedos Ocupados"
   },
   {
-    "nr": 9,
-    "stickerId": "klicks-500",
-    "steamName": "ACH_KLICKS_500",
-    "bildDatei": "ACH_KLICKS_500.png",
-    "bildGrauDatei": "ACH_KLICKS_500_grau.png",
-    "name_en": "Woodpecker",
-    "text_en": "Tap 500 times",
-    "reihe_en": "Busy Fingers",
-    "name_de": "Klopfspecht",
-    "text_de": "Tippe 500-mal",
-    "reihe_de": "Fleißige Finger",
-    "name_zh": "啄木鸟",
-    "text_zh": "点击 500 次",
-    "reihe_zh": "勤劳的手指",
-    "name_ru": "Дятел",
-    "text_ru": "Нажми 500 раз",
-    "reihe_ru": "Быстрые пальчики",
-    "name_es": "Pájaro Carpintero",
-    "text_es": "Toca 500 veces",
-    "reihe_es": "Dedos Ocupados",
-    "name_pt": "Pica-Pau",
-    "text_pt": "Toque 500 vezes",
-    "reihe_pt": "Dedos Ocupados"
-  },
-  {
-    "nr": 10,
+    "nr": 7,
     "stickerId": "klicks-1000",
     "steamName": "ACH_KLICKS_1000",
     "bildDatei": "ACH_KLICKS_1000.png",
@@ -250,7 +175,7 @@
     "reihe_pt": "Dedos Ocupados"
   },
   {
-    "nr": 11,
+    "nr": 8,
     "stickerId": "klicks-5000",
     "steamName": "ACH_KLICKS_5000",
     "bildDatei": "ACH_KLICKS_5000.png",
@@ -275,7 +200,7 @@
     "reihe_pt": "Dedos Ocupados"
   },
   {
-    "nr": 12,
+    "nr": 9,
     "stickerId": "klicks-10000",
     "steamName": "ACH_KLICKS_10000",
     "bildDatei": "ACH_KLICKS_10000.png",
@@ -300,7 +225,7 @@
     "reihe_pt": "Dedos Ocupados"
   },
   {
-    "nr": 13,
+    "nr": 10,
     "stickerId": "klicks-50000",
     "steamName": "ACH_KLICKS_50000",
     "bildDatei": "ACH_KLICKS_50000.png",
@@ -325,7 +250,7 @@
     "reihe_pt": "Dedos Ocupados"
   },
   {
-    "nr": 14,
+    "nr": 11,
     "stickerId": "waechter-1",
     "steamName": "ACH_WAECHTER_1",
     "bildDatei": "ACH_WAECHTER_1.png",
@@ -350,7 +275,7 @@
     "reihe_pt": "Quebra-Guardiões"
   },
   {
-    "nr": 15,
+    "nr": 12,
     "stickerId": "waechter-5",
     "steamName": "ACH_WAECHTER_5",
     "bildDatei": "ACH_WAECHTER_5.png",
@@ -375,7 +300,7 @@
     "reihe_pt": "Quebra-Guardiões"
   },
   {
-    "nr": 16,
+    "nr": 13,
     "stickerId": "waechter-10",
     "steamName": "ACH_WAECHTER_10",
     "bildDatei": "ACH_WAECHTER_10.png",
@@ -400,7 +325,7 @@
     "reihe_pt": "Quebra-Guardiões"
   },
   {
-    "nr": 17,
+    "nr": 14,
     "stickerId": "waechter-25",
     "steamName": "ACH_WAECHTER_25",
     "bildDatei": "ACH_WAECHTER_25.png",
@@ -425,7 +350,7 @@
     "reihe_pt": "Quebra-Guardiões"
   },
   {
-    "nr": 18,
+    "nr": 15,
     "stickerId": "waechter-150",
     "steamName": "ACH_WAECHTER_150",
     "bildDatei": "ACH_WAECHTER_150.png",
@@ -450,7 +375,7 @@
     "reihe_pt": "Quebra-Guardiões"
   },
   {
-    "nr": 19,
+    "nr": 16,
     "stickerId": "waechter-300",
     "steamName": "ACH_WAECHTER_300",
     "bildDatei": "ACH_WAECHTER_300.png",
@@ -475,7 +400,7 @@
     "reihe_pt": "Quebra-Guardiões"
   },
   {
-    "nr": 20,
+    "nr": 17,
     "stickerId": "gebiet-10",
     "steamName": "ACH_GEBIET_10",
     "bildDatei": "ACH_GEBIET_10.png",
@@ -500,7 +425,7 @@
     "reihe_pt": "Viajante"
   },
   {
-    "nr": 21,
+    "nr": 18,
     "stickerId": "gebiet-20",
     "steamName": "ACH_GEBIET_20",
     "bildDatei": "ACH_GEBIET_20.png",
@@ -525,7 +450,7 @@
     "reihe_pt": "Viajante"
   },
   {
-    "nr": 22,
+    "nr": 19,
     "stickerId": "gebiet-30",
     "steamName": "ACH_GEBIET_30",
     "bildDatei": "ACH_GEBIET_30.png",
@@ -550,7 +475,7 @@
     "reihe_pt": "Viajante"
   },
   {
-    "nr": 23,
+    "nr": 20,
     "stickerId": "gebiet-50",
     "steamName": "ACH_GEBIET_50",
     "bildDatei": "ACH_GEBIET_50.png",
@@ -575,7 +500,7 @@
     "reihe_pt": "Viajante"
   },
   {
-    "nr": 24,
+    "nr": 21,
     "stickerId": "gebiet-60",
     "steamName": "ACH_GEBIET_60",
     "bildDatei": "ACH_GEBIET_60.png",
@@ -600,7 +525,7 @@
     "reihe_pt": "Viajante"
   },
   {
-    "nr": 25,
+    "nr": 22,
     "stickerId": "gebiet-80",
     "steamName": "ACH_GEBIET_80",
     "bildDatei": "ACH_GEBIET_80.png",
@@ -625,7 +550,7 @@
     "reihe_pt": "Viajante"
   },
   {
-    "nr": 26,
+    "nr": 23,
     "stickerId": "gebiet-90",
     "steamName": "ACH_GEBIET_90",
     "bildDatei": "ACH_GEBIET_90.png",
@@ -650,7 +575,7 @@
     "reihe_pt": "Viajante"
   },
   {
-    "nr": 27,
+    "nr": 24,
     "stickerId": "gebiet-100",
     "steamName": "ACH_GEBIET_100",
     "bildDatei": "ACH_GEBIET_100.png",
@@ -675,7 +600,7 @@
     "reihe_pt": "Viajante"
   },
   {
-    "nr": 28,
+    "nr": 25,
     "stickerId": "gebiet-200",
     "steamName": "ACH_GEBIET_200",
     "bildDatei": "ACH_GEBIET_200.png",
@@ -700,7 +625,7 @@
     "reihe_pt": "Viajante"
   },
   {
-    "nr": 29,
+    "nr": 26,
     "stickerId": "gebiet-300",
     "steamName": "ACH_GEBIET_300",
     "bildDatei": "ACH_GEBIET_300.png",
@@ -725,7 +650,7 @@
     "reihe_pt": "Viajante"
   },
   {
-    "nr": 30,
+    "nr": 27,
     "stickerId": "gebiet-450",
     "steamName": "ACH_GEBIET_450",
     "bildDatei": "ACH_GEBIET_450.png",
@@ -750,7 +675,7 @@
     "reihe_pt": "Viajante"
   },
   {
-    "nr": 31,
+    "nr": 28,
     "stickerId": "schatz-1",
     "steamName": "ACH_SCHATZ_1",
     "bildDatei": "ACH_SCHATZ_1.png",
@@ -775,7 +700,7 @@
     "reihe_pt": "Sortudo"
   },
   {
-    "nr": 32,
+    "nr": 29,
     "stickerId": "schatz-5",
     "steamName": "ACH_SCHATZ_5",
     "bildDatei": "ACH_SCHATZ_5.png",
@@ -800,7 +725,7 @@
     "reihe_pt": "Sortudo"
   },
   {
-    "nr": 33,
+    "nr": 30,
     "stickerId": "schatz-25",
     "steamName": "ACH_SCHATZ_25",
     "bildDatei": "ACH_SCHATZ_25.png",
@@ -825,7 +750,7 @@
     "reihe_pt": "Sortudo"
   },
   {
-    "nr": 34,
+    "nr": 31,
     "stickerId": "schatz-100",
     "steamName": "ACH_SCHATZ_100",
     "bildDatei": "ACH_SCHATZ_100.png",
@@ -850,7 +775,7 @@
     "reihe_pt": "Sortudo"
   },
   {
-    "nr": 35,
+    "nr": 32,
     "stickerId": "schatz-400",
     "steamName": "ACH_SCHATZ_400",
     "bildDatei": "ACH_SCHATZ_400.png",
@@ -875,7 +800,7 @@
     "reihe_pt": "Sortudo"
   },
   {
-    "nr": 36,
+    "nr": 33,
     "stickerId": "glitzer-1",
     "steamName": "ACH_GLITZER_1",
     "bildDatei": "ACH_GLITZER_1.png",
@@ -900,7 +825,7 @@
     "reihe_pt": "Caça Brilhante"
   },
   {
-    "nr": 37,
+    "nr": 34,
     "stickerId": "glitzer-5",
     "steamName": "ACH_GLITZER_5",
     "bildDatei": "ACH_GLITZER_5.png",
@@ -925,7 +850,7 @@
     "reihe_pt": "Caça Brilhante"
   },
   {
-    "nr": 38,
+    "nr": 35,
     "stickerId": "glitzer-20",
     "steamName": "ACH_GLITZER_20",
     "bildDatei": "ACH_GLITZER_20.png",
@@ -950,7 +875,7 @@
     "reihe_pt": "Caça Brilhante"
   },
   {
-    "nr": 39,
+    "nr": 36,
     "stickerId": "glitzer-40",
     "steamName": "ACH_GLITZER_40",
     "bildDatei": "ACH_GLITZER_40.png",
@@ -975,7 +900,7 @@
     "reihe_pt": "Caça Brilhante"
   },
   {
-    "nr": 40,
+    "nr": 37,
     "stickerId": "helden-2",
     "steamName": "ACH_HELDEN_2",
     "bildDatei": "ACH_HELDEN_2.png",
@@ -1000,7 +925,7 @@
     "reihe_pt": "Esquadrão de Heróis"
   },
   {
-    "nr": 41,
+    "nr": 38,
     "stickerId": "helden-3",
     "steamName": "ACH_HELDEN_3",
     "bildDatei": "ACH_HELDEN_3.png",
@@ -1025,7 +950,7 @@
     "reihe_pt": "Esquadrão de Heróis"
   },
   {
-    "nr": 42,
+    "nr": 39,
     "stickerId": "helden-5",
     "steamName": "ACH_HELDEN_5",
     "bildDatei": "ACH_HELDEN_5.png",
@@ -1050,7 +975,7 @@
     "reihe_pt": "Esquadrão de Heróis"
   },
   {
-    "nr": 43,
+    "nr": 40,
     "stickerId": "helden-7",
     "steamName": "ACH_HELDEN_7",
     "bildDatei": "ACH_HELDEN_7.png",
@@ -1075,7 +1000,7 @@
     "reihe_pt": "Esquadrão de Heróis"
   },
   {
-    "nr": 44,
+    "nr": 41,
     "stickerId": "helden-10",
     "steamName": "ACH_HELDEN_10",
     "bildDatei": "ACH_HELDEN_10.png",
@@ -1100,7 +1025,7 @@
     "reihe_pt": "Esquadrão de Heróis"
   },
   {
-    "nr": 45,
+    "nr": 42,
     "stickerId": "helden-12",
     "steamName": "ACH_HELDEN_12",
     "bildDatei": "ACH_HELDEN_12.png",
@@ -1125,7 +1050,7 @@
     "reihe_pt": "Esquadrão de Heróis"
   },
   {
-    "nr": 46,
+    "nr": 43,
     "stickerId": "helden-14",
     "steamName": "ACH_HELDEN_14",
     "bildDatei": "ACH_HELDEN_14.png",
@@ -1150,7 +1075,7 @@
     "reihe_pt": "Esquadrão de Heróis"
   },
   {
-    "nr": 47,
+    "nr": 44,
     "stickerId": "stufe-10",
     "steamName": "ACH_STUFE_10",
     "bildDatei": "ACH_STUFE_10.png",
@@ -1175,7 +1100,7 @@
     "reihe_pt": "Treino"
   },
   {
-    "nr": 48,
+    "nr": 45,
     "stickerId": "stufe-25",
     "steamName": "ACH_STUFE_25",
     "bildDatei": "ACH_STUFE_25.png",
@@ -1200,7 +1125,7 @@
     "reihe_pt": "Treino"
   },
   {
-    "nr": 49,
+    "nr": 46,
     "stickerId": "stufe-50",
     "steamName": "ACH_STUFE_50",
     "bildDatei": "ACH_STUFE_50.png",
@@ -1225,7 +1150,7 @@
     "reihe_pt": "Treino"
   },
   {
-    "nr": 50,
+    "nr": 47,
     "stickerId": "stufe-100",
     "steamName": "ACH_STUFE_100",
     "bildDatei": "ACH_STUFE_100.png",
@@ -1250,7 +1175,7 @@
     "reihe_pt": "Treino"
   },
   {
-    "nr": 51,
+    "nr": 48,
     "stickerId": "stufe-150",
     "steamName": "ACH_STUFE_150",
     "bildDatei": "ACH_STUFE_150.png",
@@ -1275,7 +1200,7 @@
     "reihe_pt": "Treino"
   },
   {
-    "nr": 52,
+    "nr": 49,
     "stickerId": "stufe-200",
     "steamName": "ACH_STUFE_200",
     "bildDatei": "ACH_STUFE_200.png",
@@ -1300,7 +1225,7 @@
     "reihe_pt": "Treino"
   },
   {
-    "nr": 53,
+    "nr": 50,
     "stickerId": "stufe-250",
     "steamName": "ACH_STUFE_250",
     "bildDatei": "ACH_STUFE_250.png",
@@ -1325,7 +1250,7 @@
     "reihe_pt": "Treino"
   },
   {
-    "nr": 54,
+    "nr": 51,
     "stickerId": "ups-1",
     "steamName": "ACH_UPS_1",
     "bildDatei": "ACH_UPS_1.png",
@@ -1350,7 +1275,7 @@
     "reihe_pt": "Bricolagem"
   },
   {
-    "nr": 55,
+    "nr": 52,
     "stickerId": "ups-5",
     "steamName": "ACH_UPS_5",
     "bildDatei": "ACH_UPS_5.png",
@@ -1375,7 +1300,7 @@
     "reihe_pt": "Bricolagem"
   },
   {
-    "nr": 56,
+    "nr": 53,
     "stickerId": "ups-10",
     "steamName": "ACH_UPS_10",
     "bildDatei": "ACH_UPS_10.png",
@@ -1400,7 +1325,7 @@
     "reihe_pt": "Bricolagem"
   },
   {
-    "nr": 57,
+    "nr": 54,
     "stickerId": "ups-25",
     "steamName": "ACH_UPS_25",
     "bildDatei": "ACH_UPS_25.png",
@@ -1425,7 +1350,7 @@
     "reihe_pt": "Bricolagem"
   },
   {
-    "nr": 58,
+    "nr": 55,
     "stickerId": "ups-60",
     "steamName": "ACH_UPS_60",
     "bildDatei": "ACH_UPS_60.png",
@@ -1450,7 +1375,7 @@
     "reihe_pt": "Bricolagem"
   },
   {
-    "nr": 59,
+    "nr": 56,
     "stickerId": "ups-125",
     "steamName": "ACH_UPS_125",
     "bildDatei": "ACH_UPS_125.png",
@@ -1475,7 +1400,7 @@
     "reihe_pt": "Bricolagem"
   },
   {
-    "nr": 60,
+    "nr": 57,
     "stickerId": "faehig-1",
     "steamName": "ACH_FAEHIG_1",
     "bildDatei": "ACH_FAEHIG_1.png",
@@ -1500,7 +1425,7 @@
     "reihe_pt": "Truques de Mágica"
   },
   {
-    "nr": 61,
+    "nr": 58,
     "stickerId": "faehig-10",
     "steamName": "ACH_FAEHIG_10",
     "bildDatei": "ACH_FAEHIG_10.png",
@@ -1525,7 +1450,7 @@
     "reihe_pt": "Truques de Mágica"
   },
   {
-    "nr": 62,
+    "nr": 59,
     "stickerId": "faehig-25",
     "steamName": "ACH_FAEHIG_25",
     "bildDatei": "ACH_FAEHIG_25.png",
@@ -1550,7 +1475,7 @@
     "reihe_pt": "Truques de Mágica"
   },
   {
-    "nr": 63,
+    "nr": 60,
     "stickerId": "faehig-50",
     "steamName": "ACH_FAEHIG_50",
     "bildDatei": "ACH_FAEHIG_50.png",
@@ -1575,7 +1500,7 @@
     "reihe_pt": "Truques de Mágica"
   },
   {
-    "nr": 64,
+    "nr": 61,
     "stickerId": "faehig-75",
     "steamName": "ACH_FAEHIG_75",
     "bildDatei": "ACH_FAEHIG_75.png",
@@ -1600,7 +1525,7 @@
     "reihe_pt": "Truques de Mágica"
   },
   {
-    "nr": 65,
+    "nr": 62,
     "stickerId": "faehig-100",
     "steamName": "ACH_FAEHIG_100",
     "bildDatei": "ACH_FAEHIG_100.png",
@@ -1625,7 +1550,7 @@
     "reihe_pt": "Truques de Mágica"
   },
   {
-    "nr": 66,
+    "nr": 63,
     "stickerId": "begleiter-1",
     "steamName": "ACH_BEGLEITER_1",
     "bildDatei": "ACH_BEGLEITER_1.png",
@@ -1650,7 +1575,7 @@
     "reihe_pt": "Amigos Animais"
   },
   {
-    "nr": 67,
+    "nr": 64,
     "stickerId": "begleiter-3",
     "steamName": "ACH_BEGLEITER_3",
     "bildDatei": "ACH_BEGLEITER_3.png",
@@ -1675,7 +1600,7 @@
     "reihe_pt": "Amigos Animais"
   },
   {
-    "nr": 68,
+    "nr": 65,
     "stickerId": "begleiter-6",
     "steamName": "ACH_BEGLEITER_6",
     "bildDatei": "ACH_BEGLEITER_6.png",
@@ -1700,7 +1625,7 @@
     "reihe_pt": "Amigos Animais"
   },
   {
-    "nr": 69,
+    "nr": 66,
     "stickerId": "begleiter-9",
     "steamName": "ACH_BEGLEITER_9",
     "bildDatei": "ACH_BEGLEITER_9.png",
@@ -1725,7 +1650,7 @@
     "reihe_pt": "Amigos Animais"
   },
   {
-    "nr": 70,
+    "nr": 67,
     "stickerId": "begleiter-12",
     "steamName": "ACH_BEGLEITER_12",
     "bildDatei": "ACH_BEGLEITER_12.png",
@@ -1750,7 +1675,7 @@
     "reihe_pt": "Amigos Animais"
   },
   {
-    "nr": 71,
+    "nr": 68,
     "stickerId": "gold-1000",
     "steamName": "ACH_GOLD_1000",
     "bildDatei": "ACH_GOLD_1000.png",
@@ -1775,32 +1700,7 @@
     "reihe_pt": "Cofrinho"
   },
   {
-    "nr": 72,
-    "stickerId": "gold-100000",
-    "steamName": "ACH_GOLD_100000",
-    "bildDatei": "ACH_GOLD_100000.png",
-    "bildGrauDatei": "ACH_GOLD_100000_grau.png",
-    "name_en": "Piggy Bank",
-    "text_en": "Collect 100,000 gold in total",
-    "reihe_en": "Piggy Bank",
-    "name_de": "Sparschwein",
-    "text_de": "Sammle insgesamt 100.000 Gold",
-    "reihe_de": "Sparschwein",
-    "name_zh": "小猪存钱罐",
-    "text_zh": "总共收集 100,000 金币",
-    "reihe_zh": "小猪存钱罐",
-    "name_ru": "Копилка",
-    "text_ru": "Собери всего золота: 100 000",
-    "reihe_ru": "Копилка",
-    "name_es": "Hucha",
-    "text_es": "Reúne 100.000 de oro en total",
-    "reihe_es": "Hucha",
-    "name_pt": "Cofrinho",
-    "text_pt": "Junte 100.000 de ouro no total",
-    "reihe_pt": "Cofrinho"
-  },
-  {
-    "nr": 73,
+    "nr": 69,
     "stickerId": "gold-1000000",
     "steamName": "ACH_GOLD_1000000",
     "bildDatei": "ACH_GOLD_1000000.png",
@@ -1825,7 +1725,7 @@
     "reihe_pt": "Cofrinho"
   },
   {
-    "nr": 74,
+    "nr": 70,
     "stickerId": "gold-100000000",
     "steamName": "ACH_GOLD_100000000",
     "bildDatei": "ACH_GOLD_100000000.png",
@@ -1850,7 +1750,7 @@
     "reihe_pt": "Cofrinho"
   },
   {
-    "nr": 75,
+    "nr": 71,
     "stickerId": "gold-1000000000",
     "steamName": "ACH_GOLD_1000000000",
     "bildDatei": "ACH_GOLD_1000000000.png",
@@ -1875,7 +1775,7 @@
     "reihe_pt": "Cofrinho"
   },
   {
-    "nr": 76,
+    "nr": 72,
     "stickerId": "gold-100000000000",
     "steamName": "ACH_GOLD_100000000000",
     "bildDatei": "ACH_GOLD_100000000000.png",
@@ -1900,7 +1800,7 @@
     "reihe_pt": "Cofrinho"
   },
   {
-    "nr": 77,
+    "nr": 73,
     "stickerId": "reise-1",
     "steamName": "ACH_REISE_1",
     "bildDatei": "ACH_REISE_1.png",
@@ -1925,7 +1825,7 @@
     "reihe_pt": "Viajante Estelar"
   },
   {
-    "nr": 78,
+    "nr": 74,
     "stickerId": "reise-2",
     "steamName": "ACH_REISE_2",
     "bildDatei": "ACH_REISE_2.png",
@@ -1950,7 +1850,7 @@
     "reihe_pt": "Viajante Estelar"
   },
   {
-    "nr": 79,
+    "nr": 75,
     "stickerId": "reise-3",
     "steamName": "ACH_REISE_3",
     "bildDatei": "ACH_REISE_3.png",
@@ -1975,7 +1875,7 @@
     "reihe_pt": "Viajante Estelar"
   },
   {
-    "nr": 80,
+    "nr": 76,
     "stickerId": "reise-4",
     "steamName": "ACH_REISE_4",
     "bildDatei": "ACH_REISE_4.png",
@@ -2000,7 +1900,7 @@
     "reihe_pt": "Viajante Estelar"
   },
   {
-    "nr": 81,
+    "nr": 77,
     "stickerId": "reise-5",
     "steamName": "ACH_REISE_5",
     "bildDatei": "ACH_REISE_5.png",
@@ -2025,7 +1925,7 @@
     "reihe_pt": "Viajante Estelar"
   },
   {
-    "nr": 82,
+    "nr": 78,
     "stickerId": "reise-6",
     "steamName": "ACH_REISE_6",
     "bildDatei": "ACH_REISE_6.png",
@@ -2050,7 +1950,7 @@
     "reihe_pt": "Viajante Estelar"
   },
   {
-    "nr": 83,
+    "nr": 79,
     "stickerId": "blueten-10",
     "steamName": "ACH_BLUETEN_10",
     "bildDatei": "ACH_BLUETEN_10.png",
@@ -2075,7 +1975,7 @@
     "reihe_pt": "Jardim de Flores"
   },
   {
-    "nr": 84,
+    "nr": 80,
     "stickerId": "blueten-50",
     "steamName": "ACH_BLUETEN_50",
     "bildDatei": "ACH_BLUETEN_50.png",
@@ -2100,7 +2000,7 @@
     "reihe_pt": "Jardim de Flores"
   },
   {
-    "nr": 85,
+    "nr": 81,
     "stickerId": "blueten-250",
     "steamName": "ACH_BLUETEN_250",
     "bildDatei": "ACH_BLUETEN_250.png",
@@ -2125,7 +2025,7 @@
     "reihe_pt": "Jardim de Flores"
   },
   {
-    "nr": 86,
+    "nr": 82,
     "stickerId": "blueten-1000",
     "steamName": "ACH_BLUETEN_1000",
     "bildDatei": "ACH_BLUETEN_1000.png",
@@ -2150,7 +2050,7 @@
     "reihe_pt": "Jardim de Flores"
   },
   {
-    "nr": 87,
+    "nr": 83,
     "stickerId": "blueten-2500",
     "steamName": "ACH_BLUETEN_2500",
     "bildDatei": "ACH_BLUETEN_2500.png",
@@ -2175,7 +2075,7 @@
     "reihe_pt": "Jardim de Flores"
   },
   {
-    "nr": 88,
+    "nr": 84,
     "stickerId": "auftraege-1",
     "steamName": "ACH_AUFTRAEGE_1",
     "bildDatei": "ACH_AUFTRAEGE_1.png",
@@ -2200,7 +2100,7 @@
     "reihe_pt": "Ajudante da Pippa"
   },
   {
-    "nr": 89,
+    "nr": 85,
     "stickerId": "auftraege-10",
     "steamName": "ACH_AUFTRAEGE_10",
     "bildDatei": "ACH_AUFTRAEGE_10.png",
@@ -2225,7 +2125,7 @@
     "reihe_pt": "Ajudante da Pippa"
   },
   {
-    "nr": 90,
+    "nr": 86,
     "stickerId": "auftraege-40",
     "steamName": "ACH_AUFTRAEGE_40",
     "bildDatei": "ACH_AUFTRAEGE_40.png",
@@ -2250,7 +2150,7 @@
     "reihe_pt": "Ajudante da Pippa"
   },
   {
-    "nr": 91,
+    "nr": 87,
     "stickerId": "auftraege-100",
     "steamName": "ACH_AUFTRAEGE_100",
     "bildDatei": "ACH_AUFTRAEGE_100.png",
@@ -2273,6 +2173,106 @@
     "name_pt": "O Melhor da Pippa",
     "text_pt": "Conclua 100 tarefas para a Pippa",
     "reihe_pt": "Ajudante da Pippa"
+  },
+  {
+    "nr": 88,
+    "stickerId": "kleider-1",
+    "steamName": "ACH_KLEIDER_1",
+    "bildDatei": "ACH_KLEIDER_1.png",
+    "bildGrauDatei": "ACH_KLEIDER_1_grau.png",
+    "name_en": "New Look",
+    "text_en": "Unlock an outfit for Pippa",
+    "reihe_en": "Fashion Show",
+    "name_de": "Neuer Look",
+    "text_de": "Schalte ein Outfit für Pippa frei",
+    "reihe_de": "Modenschau",
+    "name_zh": "新造型",
+    "text_zh": "为Pippa解锁一套装扮",
+    "reihe_zh": "时装秀",
+    "name_ru": "Новый образ",
+    "text_ru": "Открой наряд для Пиппы",
+    "reihe_ru": "Показ мод",
+    "name_es": "Nuevo look",
+    "text_es": "Desbloquea un atuendo para Pippa",
+    "reihe_es": "Desfile de moda",
+    "name_pt": "Visual novo",
+    "text_pt": "Desbloqueie uma roupa para a Pippa",
+    "reihe_pt": "Desfile de moda"
+  },
+  {
+    "nr": 89,
+    "stickerId": "kleider-4",
+    "steamName": "ACH_KLEIDER_4",
+    "bildDatei": "ACH_KLEIDER_4.png",
+    "bildGrauDatei": "ACH_KLEIDER_4_grau.png",
+    "name_en": "Hat Rack",
+    "text_en": "Unlock 4 outfits for Pippa",
+    "reihe_en": "Fashion Show",
+    "name_de": "Hutständer",
+    "text_de": "Schalte 4 Outfits für Pippa frei",
+    "reihe_de": "Modenschau",
+    "name_zh": "帽架",
+    "text_zh": "为Pippa解锁4套装扮",
+    "reihe_zh": "时装秀",
+    "name_ru": "Вешалка для шляп",
+    "text_ru": "Открой 4 нарядов для Пиппы",
+    "reihe_ru": "Показ мод",
+    "name_es": "Perchero",
+    "text_es": "Desbloquea 4 atuendos para Pippa",
+    "reihe_es": "Desfile de moda",
+    "name_pt": "Cabideiro",
+    "text_pt": "Desbloqueie 4 roupas para a Pippa",
+    "reihe_pt": "Desfile de moda"
+  },
+  {
+    "nr": 90,
+    "stickerId": "kleider-8",
+    "steamName": "ACH_KLEIDER_8",
+    "bildDatei": "ACH_KLEIDER_8.png",
+    "bildGrauDatei": "ACH_KLEIDER_8_grau.png",
+    "name_en": "Catwalk",
+    "text_en": "Unlock 8 outfits for Pippa",
+    "reihe_en": "Fashion Show",
+    "name_de": "Laufsteg",
+    "text_de": "Schalte 8 Outfits für Pippa frei",
+    "reihe_de": "Modenschau",
+    "name_zh": "T台",
+    "text_zh": "为Pippa解锁8套装扮",
+    "reihe_zh": "时装秀",
+    "name_ru": "Подиум",
+    "text_ru": "Открой 8 нарядов для Пиппы",
+    "reihe_ru": "Показ мод",
+    "name_es": "Pasarela",
+    "text_es": "Desbloquea 8 atuendos para Pippa",
+    "reihe_es": "Desfile de moda",
+    "name_pt": "Passarela",
+    "text_pt": "Desbloqueie 8 roupas para a Pippa",
+    "reihe_pt": "Desfile de moda"
+  },
+  {
+    "nr": 91,
+    "stickerId": "kleider-11",
+    "steamName": "ACH_KLEIDER_11",
+    "bildDatei": "ACH_KLEIDER_11.png",
+    "bildGrauDatei": "ACH_KLEIDER_11_grau.png",
+    "name_en": "Style Icon",
+    "text_en": "Unlock 11 outfits for Pippa",
+    "reihe_en": "Fashion Show",
+    "name_de": "Stilikone",
+    "text_de": "Schalte 11 Outfits für Pippa frei",
+    "reihe_de": "Modenschau",
+    "name_zh": "时尚偶像",
+    "text_zh": "为Pippa解锁11套装扮",
+    "reihe_zh": "时装秀",
+    "name_ru": "Икона стиля",
+    "text_ru": "Открой 11 нарядов для Пиппы",
+    "reihe_ru": "Показ мод",
+    "name_es": "Icono de estilo",
+    "text_es": "Desbloquea 11 atuendos para Pippa",
+    "reihe_es": "Desfile de moda",
+    "name_pt": "Ícone de estilo",
+    "text_pt": "Desbloqueie 11 roupas para a Pippa",
+    "reihe_pt": "Desfile de moda"
   },
   {
     "nr": 92,

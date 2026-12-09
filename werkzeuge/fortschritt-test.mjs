@@ -8,7 +8,7 @@ const MITTE = `(() => { S.einf = Object.fromEntries(EINFUEHRUNG.map(s => [s.id, 
   S.stat.buch = { "0-0": 3, "0-1": 2, "0-2": 1, "0-wache": 1, "1-0": 4, "2-3": 1 }; Object.assign(S.stat, { kills: 900, klicks: 3000, bosse: 14 }); album.pruefen();
   document.querySelectorAll("#meldungen > *").forEach(m => m.remove()); return true; })()`;
 const VOLL = `(() => { S.rekord = 150; S.hoechste = 150; S.stat.ende = { zeit: 1, datum: 1 };
-  STICKER.forEach(s => S.sticker[s.id] = 1); BEGLEITER.forEach(t => S.begleiter.tiere[t.id] = 1); STERNENBAUM.forEach(k => S.baum[k.id] = k.max); baumAuffrischen();
+  STICKER.forEach(s => S.sticker[s.id] = 1); BEGLEITER.forEach(t => S.begleiter.tiere[t.id] = 1); STERNENBAUM.forEach(k => S.baum[k.id] = k.max); baumAuffrischen(); KLEIDER.forEach(x => kleiderStand().frei[x.id] = 1);
   LANDSCHAFTEN.forEach((L, li) => [...L.monster.map((_, a) => a), "wache", "boss"].forEach(a => S.stat.buch[buchSchluessel(li, a)] = 1)); return true; })()`;
 
 for (const [breite, hoehe] of [[1600, 900], [390, 844]]) {
@@ -23,7 +23,7 @@ for (const [breite, hoehe] of [[1600, 900], [390, 844]]) {
   await bild(`werkzeuge/bilder/fortschritt-kopf-${breite}.png`);
   await ev(`$("knopfFortschritt").click(); true`); await schlaf(400);
   const anzahl = await ev(`document.querySelectorAll(".fortschrittFenster .fsBereich").length`);
-  pruef(anzahl === 6, `Fenster mit ${anzahl} Bereichen`);
+  pruef(anzahl === 7, `Fenster mit ${anzahl} Bereichen`);
   pruef(await ev(`document.querySelectorAll(".fortschrittFenster .fsFehlt li").length >= 6`), "Hinweise, was fehlt");
   await bild(`werkzeuge/bilder/fortschritt-${breite}.png`);
   await ev(`document.querySelector('.fortschrittFenster [data-oeffnen="sticker"]').click(); true`); await schlaf(300);
@@ -32,7 +32,7 @@ for (const [breite, hoehe] of [[1600, 900], [390, 844]]) {
   const voll = await ev("fortschritt.prozent()");
   pruef(voll === 100, `alles gesammelt: ${voll} %`);
   await ev(`fortschritt.oeffnen(); true`); await schlaf(300);
-  pruef(await ev(`document.querySelectorAll(".fortschrittFenster .fsBereich.fertig").length === 6`), "alle Bereiche „Geschafft!“");
+  pruef(await ev(`document.querySelectorAll(".fortschrittFenster .fsBereich.fertig").length === 7`), "alle Bereiche „Geschafft!“");
   if (breite > 700) await bild(`werkzeuge/bilder/fortschritt-voll.png`);
   pruef(!fehler.length, "keine JS-Fehler " + (fehler.length ? JSON.stringify(fehler) : ""));
   await ende();

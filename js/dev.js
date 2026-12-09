@@ -57,6 +57,8 @@ const dev = (() => {
     ["Helden", "Alle Verbesserungen", () => alleUps()],
     ["Helden", "Helden zurücksetzen", () => { S.stufen = HELDEN.map(() => 0); S.ups = {}; }],
     ["Helden", "Fähigkeiten bereit", () => { S.faehig = {}; ui.faehigkeiten(); }],
+    ["Kleider", "Alle Outfits frei", () => { KLEIDER.forEach(x => { kleiderStand().frei[x.id] = kleiderStand().frei[x.id] || Date.now(); }); kleider.oeffnen(); }],
+    ["Kleider", "Outfits zurücksetzen", () => { S.kleider = null; kleiderStand(); kleider.anziehen("koch"); }],
     ["Begleiter", "Ei bekommen", () => { if (begleiterStand().ei) return "Es liegt schon ein Ei im Nest"; begleiter.eiGeben(landschaftVon(S.zone) % LANDSCHAFTEN.length); }],
     ["Begleiter", "Ei sofort schlüpfen", () => { if (!begleiterStand().ei) return "Kein Ei im Nest"; ui.fensterZu(); begleiter.schluepfen(); }],
     ["Begleiter", "Alle Begleiter", () => { const st = begleiterStand(); BEGLEITER.forEach(t => { st.tiere[t.id] = st.tiere[t.id] || Date.now(); }); st.aktiv = st.aktiv || BEGLEITER[0].id; st.ei = null; begleiter.zeigen(); }],

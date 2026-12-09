@@ -3,7 +3,7 @@
 //  STARBLOOM CLICKER – Weg zu 100 %
 //  Ein Knopf oben (Ring zeigt den Gesamtfortschritt) öffnet eine Übersicht: wo man steht und was noch fehlt.
 //  Es zählt nur, was dauerhaft bleibt (Sternenreisen setzen es nicht zurück):
-//  Sticker, Monsterbuch, Begleiter, Sternenbaum, höchstes Gebiet und das Finale.
+//  Sticker, Monsterbuch, Begleiter, Sternenbaum, Pippas Outfits, höchstes Gebiet und das Finale.
 // =====================================================
 const fortschritt = (() => {
   const ZIEL_GEBIET = 150;
@@ -18,7 +18,7 @@ const fortschritt = (() => {
     const b = buch.gesamt();
     const rekord = Math.min(S.rekord || 1, ZIEL_GEBIET);
     return [
-      { id: "sticker", icon: "album", gewicht: 30, hat: stickerAnzahl(), alle: STICKER.length,
+      { id: "sticker", icon: "album", gewicht: 25, hat: stickerAnzahl(), alle: STICKER.length,
         name: T("Sticker-Album", "Sticker Album"), oeffnen: () => album.oeffnen(), fehlt: stickerFehlt },
       { id: "buch", icon: "buch", gewicht: 20, hat: b.hat, alle: b.alle,
         name: T("Monster-Sammelbuch", "Monster Book"), oeffnen: () => buch.oeffnen(), fehlt: () => buchFehlt(buchZahlen, buchArten) },
@@ -26,6 +26,8 @@ const fortschritt = (() => {
         name: T("Begleiter", "Companions"), oeffnen: () => begleiter.oeffnen(), fehlt: () => begleiterFehlt(st) },
       { id: "baum", icon: "bluete", gewicht: 15, hat: baumHat, alle: baumMax,
         name: T("Sternenbaum", "Star Tree"), oeffnen: () => sternenbaum.oeffnen(), fehlt: baumFehlt },
+      { id: "kleider", icon: "buegel", gewicht: 5, hat: kleiderAnzahl() + 1, alle: KLEIDER.length,
+        name: T("Pippas Kleiderschrank", "Pippa's Wardrobe"), oeffnen: () => kleider.oeffnen(), fehlt: kleiderFehlt },
       { id: "gebiet", icon: "flagge", gewicht: 15, hat: rekord, alle: ZIEL_GEBIET,
         name: T("Gebiete", "Zones"), fehlt: () => gebietFehlt(rekord) },
       { id: "finale", icon: "regenbogen", gewicht: 5, hat: S.stat.ende ? 1 : 0, alle: 1,
@@ -74,6 +76,14 @@ const fortschritt = (() => {
     if (!S.stat.reisen) zeilen.push(T(`Sternblüten gibt es bei der Sternenreise (ab Gebiet ${REGEL.staubAb + 1}).`, E`You get Starblooms on a star journey (from zone ${REGEL.staubAb + 1}).`));
     return zeilen;
   }
+  function kleiderFehlt() {
+    const k = kleiderStand();
+    return KLEIDER.filter(x => x.bed && !k.frei[x.id]).slice(0, 3).map(x => {
+      const r = x.bed.reihe && STICKER_REIHEN.find(y => y.id === x.bed.reihe);
+      const w = Math.min(r ? r.wert() : x.bed.wert(), x.bed.ziel);
+      return `${r ? T(r.textDe(x.bed.ziel), r.textEn(x.bed.ziel)) : T(x.bed.textDe(x.bed.ziel), x.bed.textEn(x.bed.ziel))} <small>${zahl(w)} / ${zahl(x.bed.ziel)}</small>`;
+    });
+  }
   function gebietFehlt(rekord) {
     if (rekord >= ZIEL_GEBIET) return [];
     const L = LANDSCHAFTEN[liVonGebiet(rekord)];
@@ -94,7 +104,7 @@ const fortschritt = (() => {
         ${hinweise.length ? `<ul class="fsFehlt">${hinweise.map(h => `<li>${h}</li>`).join("")}</ul>` : `<p class="fsGeschafft">${T("Geschafft!", "Done!")}</p>`}</div>`;
     }).join("");
     const kopf = `<div class="fsGesamt">${ring(p, 92)}<div><b>${p >= 100 ? T("Alles geschafft – du bist ein echter Starbloom-Held!", "All done – you are a true Starbloom hero!") : T("Dein Weg zu 100 %", "Your path to 100 %")}</b>
-      <small>${T("Zählt nur, was bei der Sternenreise bleibt: Sticker, Monsterbuch, Begleiter, Sternenbaum, Gebiete und das Finale.", "Only things that stay after a star journey count: stickers, monster book, companions, Star Tree, zones and the finale.")}</small></div></div>`;
+      <small>${T("Zählt nur, was bei der Sternenreise bleibt: Sticker, Monsterbuch, Begleiter, Sternenbaum, Pippas Outfits, Gebiete und das Finale.", "Only things that stay after a star journey count: stickers, monster book, companions, Star Tree, Pippa's outfits, zones and the finale.")}</small></div></div>`;
     const f = ui.fenster(`${ICON("flagge")} ${T("Fortschritt", "Progress")}`, kopf + zeilen);
     f.classList.add("fortschrittFenster");
     f.querySelectorAll("[data-oeffnen]").forEach(k => k.onclick = () => liste.find(x => x.id === k.dataset.oeffnen).oeffnen());

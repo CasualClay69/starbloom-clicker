@@ -1,7 +1,7 @@
 {
   "name": "starbloom-clicker",
   "productName": "Starbloom Clicker",
-  "version": "1.8.0",
+  "version": "2.0.0",
   "description": "Starbloom Clicker – a cosy fantasy clicker. Desktop version for Steam.",
   "main": "desktop/main.js",
   "private": true,

@@ -19,6 +19,7 @@ function neuerStand(alt) {
     faehig: alt ? alt.faehig : {},           // id → {aktivBis, bereitAb} (Zeit in ms)
     kaufMenge: alt ? alt.kaufMenge : 1,
     name: alt ? alt.name : "",
+    kleider: alt ? alt.kleider : null,        // Pippas Kleiderschrank (bleibt)
     auftraege: alt ? alt.auftraege : null,    // Pippas Aufträge (bleiben bei der Sternenreise)               // Name für die Urkunde
     ton: alt ? alt.ton : true,
     einf: alt ? alt.einf : {},                // erledigte Schritte der Einführung

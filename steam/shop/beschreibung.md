@@ -33,6 +33,7 @@ Pippa the baker, Grandpa Rustbeard, a wizard cat, a pirate parrot and many more 
 [*] Level up heroes and unlock upgrades and skills
 [*] [b]Next[/b] button: buys exactly what you need for the next goal
 [*] 5 magic skills like Gold Shower and Star Strike
+[*] Pippa's wardrobe: 12 cute hats and outfits to unlock
 [/list]
 [img]{STEAM_APP_IMAGE}/extras/en-2-helden.gif[/img]
 
@@ -87,6 +88,7 @@ Bäckerin Pippa, Opa Rostbart, eine Zauberkatze, ein Piratenpapagei und viele me
 [*] Helden aufleveln, Verbesserungen und Fähigkeiten freischalten
 [*] [b]Next[/b]-Knopf: kauft genau so viel, wie bis zum nächsten Ziel fehlt
 [*] 5 Zauber-Fähigkeiten wie Goldregen und Sternenschlag
+[*] Pippas Kleiderschrank: 12 süße Hüte und Outfits zum Freischalten
 [/list]
 [img]{STEAM_APP_IMAGE}/extras/de-2-helden.gif[/img]
 
@@ -141,6 +143,7 @@ In Gebiet 150 wartet Nimmerbunt. Besiege ihn, bring die Farben zurück – und d
 [*] 升级英雄，解锁强化和技能
 [*] [b]下一个[/b]按钮：刚好买到下一个目标所需的等级
 [*] 5 种魔法技能，例如黄金雨和星之一击
+[*] Pippa的衣柜：12 顶可爱的帽子和套装等你解锁
 [/list]
 [img]{STEAM_APP_IMAGE}/extras/zh-2-helden.gif[/img]
 
@@ -195,6 +198,7 @@ In Gebiet 150 wartet Nimmerbunt. Besiege ihn, bring die Farben zurück – und d
 [*] Повышай уровни героев, открывай улучшения и умения
 [*] Кнопка [b]Далее[/b]: покупает ровно столько, сколько нужно до следующей цели
 [*] 5 волшебных умений, например Золотой дождь и Звёздный удар
+[*] Гардероб Пиппы: 12 милых шляпок и нарядов
 [/list]
 [img]{STEAM_APP_IMAGE}/extras/ru-2-helden.gif[/img]
 
@@ -249,6 +253,7 @@ La panadera Pippa, el Abuelo Barbaóxido, una gata hechicera, un loro pirata y m
 [*] Sube de nivel a tus héroes y desbloquea mejoras y habilidades
 [*] Botón [b]Sig.[/b]: compra justo lo necesario para la siguiente meta
 [*] 5 habilidades mágicas como Lluvia de Oro y Golpe Estelar
+[*] El armario de Pippa: 12 sombreros y atuendos adorables para desbloquear
 [/list]
 [img]{STEAM_APP_IMAGE}/extras/es-2-helden.gif[/img]
 
@@ -303,6 +308,7 @@ A padeira Pippa, o Vovô Barbaferrugem, uma gata feiticeira, um papagaio pirata 
 [*] Suba o nível dos heróis e desbloqueie melhorias e habilidades
 [*] Botão [b]Próx.[/b]: compra exatamente o que falta para a próxima meta
 [*] 5 habilidades mágicas como Chuva de Ouro e Golpe Estelar
+[*] O guarda-roupa da Pippa: 12 chapéus e roupas fofas para desbloquear
 [/list]
 [img]{STEAM_APP_IMAGE}/extras/pt-2-helden.gif[/img]
 

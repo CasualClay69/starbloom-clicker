@@ -855,3 +855,38 @@ input[type="number"], input[type="text"], textarea { cursor: text; }
   #knopfFortschritt .fsRing { width: 36px !important; height: 36px !important; }
   #knopfFortschritt .fsRing b { font-size: 0.6rem; }
 }
+
+/* ----- Pippas Kleiderschrank (Etappe 5) ----- */
+.heldPortrait.kleidOeffner { cursor: pointer; position: relative; overflow: visible; }
+.heldPortrait.kleidOeffner:hover { filter: brightness(1.06); }
+.kleidMarke { position: absolute; right: -6px; bottom: -6px; display: flex; align-items: center; gap: 1px; background: #fff; border: 2px solid var(--tinte); border-radius: 999px; padding: 1px 3px; box-shadow: 0 2px 0 rgba(0,0,0,.18); pointer-events: none; }
+.kleidMarke .ic { width: 15px; height: 15px; }
+.kleidMarke b { font-size: 0.68rem; line-height: 1; padding-right: 2px; }
+.kleidMarke.neu { background: #ffd6ec; animation: kleidHuepf 1.4s ease-in-out infinite; }
+@keyframes kleidHuepf { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+.meldung.kleidMeldung { white-space: nowrap; background: linear-gradient(#fff4fa, #ffd6ec); padding: 4px 18px 4px 6px; gap: 10px; line-height: 1.25; }
+.kleidMeldungBild { width: 46px; height: 46px; flex: none; }
+.kleidMeldungBild svg { width: 100%; height: 100%; }
+.kleidFenster { max-width: min(760px, 96vw); }
+.kleidKopf { margin: 0 0 10px; }
+.kleidListe { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.kleidKarte { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; padding: 10px 8px; border: 2.5px solid var(--tinte); border-radius: 16px; background: linear-gradient(#fff, var(--papier)); }
+.kleidKarte.an { background: linear-gradient(#fff8fc, #ffd6ec); box-shadow: 0 0 0 3px #ff9fcf; }
+.kleidKarte.zu { background: #efe9f6; }
+.kleidKarte small { line-height: 1.2; }
+.kleidBild { position: relative; width: 84px; height: 84px; }
+.kleidBild svg { width: 100%; height: 100%; }
+.kleidSchatten { display: block; width: 100%; height: 100%; filter: brightness(0); opacity: 0.22; }
+.kleidSchloss { position: absolute; inset: 0; display: grid; place-items: center; }
+.kleidSchloss .ic { width: 30px; height: 30px; }
+.kleidAn { display: inline-flex; align-items: center; gap: 4px; font-weight: 800; color: #b0306f; }
+.kleidAn .ic { width: 18px; height: 18px; }
+.kleidBalken { width: 100%; height: 9px; border: 2px solid var(--tinte); border-radius: 999px; background: #fff; overflow: hidden; }
+.kleidBalken i { display: block; height: 100%; background: linear-gradient(90deg, #ff9fcf, #ffd27a); }
+.kleidStand { opacity: 0.75; }
+@media (max-width: 700px) {
+  .kleidListe { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 7px; }
+  .kleidBild { width: 64px; height: 64px; }
+  .meldung.kleidMeldung { white-space: normal; border-radius: 22px; max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .kleidMarke.neu { animation: none; } }

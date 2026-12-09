@@ -282,8 +282,10 @@ function nimmerbuntSvg(bunt) {
 // =====================================================
 //  HELDEN
 // =====================================================
-function heldSvg(held, gross) {
-  const b = held.bild, id = "h" + (++grafikNr), st = `stroke="${TINTE}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
+// Pippas Zöpfe (wie unter der Kochmütze) für alle ihre Outfits
+const pippaZoepfe = (haar, st) => `<path d="M26,52 C20,62 22,74 30,78 L34,58Z" fill="${haar}" ${st}/><path d="M74,52 C80,62 78,74 70,78 L66,58Z" fill="${haar}" ${st}/>`;
+function heldSvg(held, gross, outfit) {   // outfit: Pippas Outfit für eine Vorschau (js/kleider.js), sonst das angezogene
+  const b = held.id === "pippa" && typeof pippaBild === "function" ? pippaBild(held.bild, outfit) : held.bild, id = "h" + (++grafikNr), st = `stroke="${TINTE}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
   const haut = b.haut, haar = b.haar, kleid = b.farbe;
   const defs = `<radialGradient id="${id}g" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="${heller(kleid, 0.65)}"/><stop offset="1" stop-color="${kleid}"/></radialGradient>
     <radialGradient id="${id}h" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="${heller(haut, 0.35)}"/><stop offset="1" stop-color="${dunkler(haut, 0.08)}"/></radialGradient>
@@ -298,6 +300,67 @@ function heldSvg(held, gross) {
       koerper += `<path d="M40,74 L50,90 L60,74" fill="#fff" ${st}/><circle cx="50" cy="84" r="2" fill="${TINTE}"/>`;
       kopfDeko = `<path d="M30,34 C22,30 22,16 34,16 C34,6 48,4 52,12 C58,4 72,8 68,18 C80,18 80,32 70,34Z" fill="#fff" ${st}/><rect x="30" y="30" width="40" height="9" rx="3" fill="#f4eef8" ${st}/><path d="M36,20 Q40,14 46,15" stroke="#e8e0f0" stroke-width="3" fill="none"/>`;
       hinten = `<path d="M26,52 C20,62 22,74 30,78 L34,58Z" fill="${haar}" ${st}/><path d="M74,52 C80,62 78,74 70,78 L66,58Z" fill="${haar}" ${st}/>`;
+      break;
+    // ----- Pippas Outfits (js/kleider.js): Zöpfe wie bei der Kochmütze, Hut über den Haaren -----
+    case "blumen":
+      hinten = pippaZoepfe(haar, st);
+      kopfDeko = [[28, 37, "#ff8fb8"], [38, 29, "#fff"], [50, 26, "#ffd23d"], [62, 29, "#b9a2ff"], [72, 37, "#ff8fb8"]].map(([x, y, f], i) =>
+        `<path d="M${x - 7},${y + 3} q3,-6 7,-2" fill="#6fd16a" stroke="${TINTE}" stroke-width="1.8"/>` +
+        [0, 72, 144, 216, 288].map(w => `<circle cx="${(x + Math.cos((w + i * 20) * Math.PI / 180) * 4.2).toFixed(1)}" cy="${(y + Math.sin((w + i * 20) * Math.PI / 180) * 4.2).toFixed(1)}" r="3.4" fill="${f}" stroke="${TINTE}" stroke-width="1.6"/>`).join("") +
+        `<circle cx="${x}" cy="${y}" r="2.6" fill="#ffb02e" stroke="${TINTE}" stroke-width="1.4"/>`).join("");
+      break;
+    case "pilzhut":
+      hinten = pippaZoepfe(haar, st);
+      kopfDeko = `<path d="M16,40 C14,10 86,10 84,40 Q50,48 16,40Z" fill="#ff5d5d" ${st}/><circle cx="32" cy="27" r="6" fill="#fff"/><circle cx="54" cy="18" r="7" fill="#fff"/><circle cx="72" cy="30" r="5" fill="#fff"/><circle cx="44" cy="34" r="3" fill="#fff"/><path d="M24,30 Q28,18 40,14" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>`;
+      break;
+    case "zucker":
+      hinten = pippaZoepfe(haar, st);
+      kopfDeko = `<g fill="#ffc2e0" ${st}><circle cx="30" cy="33" r="10"/><circle cx="70" cy="33" r="10"/><circle cx="40" cy="24" r="12"/><circle cx="60" cy="24" r="12"/><circle cx="50" cy="18" r="11"/></g>
+        <path d="M34,24 Q38,16 46,15" stroke="#fff" stroke-width="3" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="52" cy="7" r="5" fill="#ff5d6e" ${st} stroke-width="2"/><path d="M52,2 q3,-4 7,-3" stroke="${TINTE}" stroke-width="2" fill="none"/>`;
+      break;
+    case "piratin":
+      hinten = pippaZoepfe(haar, st);
+      kopfDeko = `<path d="M14,38 C30,10 70,10 86,38 C70,30 30,30 14,38Z" fill="#3b2a4a" ${st}/><path d="M30,28 C40,16 60,16 70,28" fill="#3b2a4a"/><circle cx="50" cy="23" r="4.5" fill="#fff"/><path d="M47,28 h6" stroke="#fff" stroke-width="2"/>
+        <path d="M14,38 Q50,32 86,38" stroke="#ffd23d" stroke-width="2.5" fill="none"/><path d="M70,22 C80,8 92,10 94,14 C86,14 80,18 74,26Z" fill="#ff7eb6" ${st} stroke-width="2"/>`;
+      koerper += `<path d="M26,86 Q50,78 74,86 M22,96 Q50,88 78,96" stroke="#fff" stroke-width="3" fill="none"/>`;
+      break;
+    case "hase":
+      hinten = pippaZoepfe(haar, st);
+      kopfDeko = `<ellipse cx="38" cy="16" rx="7" ry="17" transform="rotate(-12 38 16)" fill="#fff" ${st}/><ellipse cx="62" cy="16" rx="7" ry="17" transform="rotate(12 62 16)" fill="#fff" ${st}/>
+        <ellipse cx="38" cy="17" rx="3.2" ry="11" transform="rotate(-12 38 17)" fill="#ffb3c7"/><ellipse cx="62" cy="17" rx="3.2" ry="11" transform="rotate(12 62 17)" fill="#ffb3c7"/>
+        <path d="M27,36 Q50,26 73,36" stroke="#b9a2ff" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+      break;
+    case "zauber":
+      hinten = pippaZoepfe(haar, st);
+      kopfDeko = `<path d="M14,38 C30,30 70,30 86,38 C70,44 30,44 14,38Z" fill="#7a5cd6" ${st}/><path d="M30,36 C34,22 42,8 64,0 C58,12 62,24 70,36Z" fill="#7a5cd6" ${st}/><path d="M32,30 Q50,26 68,30" stroke="#ffe14d" stroke-width="4" fill="none"/>
+        <path d="${stern5(54, 16, 4)}" fill="#ffe14d"/><path d="${stern5(44, 24, 2.6)}" fill="#fff6c0"/>`;
+      break;
+    case "biene":
+      hinten = pippaZoepfe(haar, st);
+      kopfDeko = `<path d="M40,30 Q36,14 30,8 M60,30 Q64,14 70,8" stroke="${TINTE}" stroke-width="2.5" fill="none"/><circle cx="30" cy="8" r="5" fill="#ffd23d" ${st} stroke-width="2"/><circle cx="70" cy="8" r="5" fill="#ffd23d" ${st} stroke-width="2"/>
+        <path d="M26,38 Q50,24 74,38" stroke="${TINTE}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M26,38 Q50,24 74,38" stroke="#ffd23d" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="6 5"/>`;
+      koerper += `<path d="M24,88 Q50,80 76,88 M20,98 Q50,90 80,98" stroke="${TINTE}" stroke-width="4" fill="none"/>`;
+      break;
+    case "sternreif":
+      hinten = pippaZoepfe(haar, st);
+      kopfDeko = `<path d="M27,38 Q50,24 73,38" stroke="${TINTE}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M27,38 Q50,24 74,38" stroke="#fff3a0" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="${stern5(50, 24, 9)}" fill="#ffe14d" ${st} stroke-width="2" class="leucht"/><path d="${stern5(34, 31, 3.5)}" fill="#fff3a0" ${st} stroke-width="1.4"/><path d="${stern5(66, 31, 3.5)}" fill="#fff3a0" ${st} stroke-width="1.4"/>`;
+      koerper += `<path d="${stern5(32, 92, 3)}" fill="#fff3a0"/><path d="${stern5(68, 88, 3.5)}" fill="#fff3a0"/>`;
+      break;
+    case "schleife":
+      hinten = pippaZoepfe(haar, st);
+      kopfDeko = `<path d="M58,26 L44,12 C40,20 40,30 46,34Z" fill="#ff7eb6" ${st}/><path d="M58,26 L76,16 C80,24 78,34 70,36Z" fill="#ff7eb6" ${st}/><circle cx="58" cy="28" r="5.5" fill="#ff4f9a" ${st} stroke-width="2"/>
+        <path d="M48,18 L50,24 M72,22 L70,28" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/><path d="${stern5(38, 12, 3.4)}" fill="#fff3a0" class="leucht"/><path d="${stern5(82, 12, 2.8)}" fill="#fff3a0" class="leucht"/>`;
+      break;
+    case "kroenchen":
+      hinten = pippaZoepfe(haar, st);
+      kopfDeko = `<path d="M36,32 L34,16 L42,24 L50,10 L58,24 L66,16 L64,32Z" fill="#ffd23d" ${st}/><circle cx="50" cy="24" r="3" fill="#ff5d8f"/><circle cx="40" cy="28" r="2" fill="#7fd3f0"/><circle cx="60" cy="28" r="2" fill="#7fd3f0"/><path d="M38,20 L39,26" stroke="#fff6c0" stroke-width="2" stroke-linecap="round"/>`;
+      break;
+    case "regenbogen":
+      hinten = pippaZoepfe(haar, st);
+      kopfDeko = `<clipPath id="${id}r"><path d="M22,40 C20,8 80,8 78,40Z"/></clipPath>
+        <g clip-path="url(#${id}r)">${["#ff6b6b", "#ffb347", "#ffe14d", "#74d66c", "#6fb7ff", "#b9a2ff"].map((f, i) => `<rect x="10" y="${6 + i * 6}" width="80" height="6.5" fill="${f}"/>`).join("")}</g>
+        <path d="M22,40 C20,8 80,8 78,40Z" fill="none" ${st}/><rect x="20" y="35" width="60" height="8" rx="4" fill="#fff" ${st}/><circle cx="50" cy="8" r="6" fill="#fff" ${st}/>`;
       break;
     case "helm":
       koerper = `<path d="M14,104 C14,80 30,72 50,72 C70,72 86,80 86,104Z" fill="#c9d2e0" ${st}/><path d="M24,86 Q50,78 76,86" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>`;

@@ -95,6 +95,10 @@ ICONS.auftrag = id => `<path d="M8 5h13l4 4v18H8z" fill="#fffaf0" stroke="${ICON
     <path d="M11.5 13h9M11.5 17h7" stroke="#9a7aa8" stroke-width="1.8" stroke-linecap="round"/>
     <path d="M12 22l2.6 2.6L20.5 19" fill="none" stroke="#3fae4a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
     <circle cx="16.5" cy="5" r="2.6" fill="#ff5d8f" stroke="${ICON_TINTE}" stroke-width="1.5"/>`;
+// Kleiderbügel (Pippas Kleiderschrank)
+ICONS.buegel = id => `<path d="M16 9.5c0-2.6 4-2.6 4-5.2C20 2.4 18.2 1 16 1s-3.6 1.2-3.8 3" fill="none" stroke="${ICON_TINTE}" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M16 10 L3 22.5c-1.2 1.2-.4 3 1.2 3h23.6c1.6 0 2.4-1.8 1.2-3Z" fill="#ffb3c7" stroke="${ICON_TINTE}" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M8 21.5h16" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".75"/>`;
 function ICON(name, klasse = "") {
   const f = ICONS[name]; if (!f) return "";
   return `<svg class="ic ${klasse}" viewBox="0 0 32 32" aria-hidden="true">${f("ic" + (++iconNr))}</svg>`;
