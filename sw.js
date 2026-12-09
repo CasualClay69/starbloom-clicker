@@ -28,6 +28,7 @@ const DATEIEN = [
   "js/buch.js",
   "js/begleiter.js",
   "js/baum.js",
+  "js/ende.js",
   "js/dev.js",
   "js/editor.js",
   "js/main.js",

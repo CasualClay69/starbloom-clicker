@@ -18,6 +18,7 @@ function neuerStand(alt) {
     ups: {},
     faehig: alt ? alt.faehig : {},           // id → {aktivBis, bereitAb} (Zeit in ms)
     kaufMenge: alt ? alt.kaufMenge : 1,
+    name: alt ? alt.name : "",               // Name für die Urkunde
     ton: alt ? alt.ton : true,
     einf: alt ? alt.einf : {},                // erledigte Schritte der Einführung
     einfBasis: alt ? alt.einfBasis : {},      // Zählerstände beim Neustart der Einführung
@@ -99,6 +100,10 @@ function besiegt() {
   S.stat.buch = S.stat.buch || {}; S.stat.buch[sb] = (S.stat.buch[sb] || 0) + 1;
   ui.monsterBesiegt(g);
   begleiter.besiegt(M);
+  if (M.ober && LANDSCHAFTEN[M.li].finale) {   // Nimmerbunt, der Endgegner (Gebiet 150, 300, …)
+    S.stat.nimmerbunt = (S.stat.nimmerbunt || 0) + 1;
+    if (!S.stat.ende) { S.stat.ende = { zeit: S.stat.spielzeit || 0, datum: Date.now() }; speichern(); setTimeout(() => ende.abspann(), 900); }
+  }
   if (S.zone === S.hoechste) {
     S.kills = M.boss ? REGEL.monsterProGebiet : S.kills + 1;
     if (S.kills >= REGEL.monsterProGebiet) {
@@ -243,6 +248,7 @@ function laden() {
       while (S.stufen.length < HELDEN.length) S.stufen.push(0);
       S.baum = S.baum || {};
       S.begleiter = S.begleiter || { tiere: {}, aktiv: null, ei: null, ohneEi: 0 };
+      if (S.stat.nimmerbunt === undefined) S.stat.nimmerbunt = (S.stat.buch && S.stat.buch["14-boss"]) || 0;   // vor Version 1.5
       if (S.stat.bluetenGesamt === undefined) S.stat.bluetenGesamt = S.blueten;   // ältere Stände
       baumAuffrischen();
       return true;

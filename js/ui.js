@@ -201,7 +201,7 @@ const ui = (() => {
   function fortschritt() {
     const p = $("fortschritt");
     if (S.zone < S.hoechste) p.innerHTML = ICON("haken") + T(" Gebiet geschafft", " Zone cleared");
-    else if (istBoss(S.zone)) p.textContent = T("Besiege den Wächter!", "Defeat the guardian!");
+    else if (istBoss(S.zone)) p.textContent = M && M.ober && LANDSCHAFTEN[M.li].finale ? T("Hol die Farben zurück!", "Bring back the colors!") : T("Besiege den Wächter!", "Defeat the guardian!");
     else p.textContent = `${S.kills} / ${REGEL.monsterProGebiet} ${T("Monster", "monsters")}`;
   }
   function monsterBesiegt(gold) {
@@ -341,6 +341,7 @@ const ui = (() => {
         <button class="knopf klein ${SPRACHE === "en" ? "haupt" : ""}" onclick="setzeSprache('en')">English</button></span></div>
       <div class="optZeile"><span>${T("Töne", "Sound")}</span><button class="knopf klein rund" id="tonKnopf">${ICON(S.ton ? "ton" : "stumm")}</button></div>
       <div class="optZeile"><span>${T("Einführung", "Tutorial")}</span><button class="knopf klein" id="einfKnopf">${T("Neu starten", "Restart")}</button></div>
+      ${S.stat.ende ? `<div class="optZeile"><span>${T("Urkunde", "Certificate")}</span><button class="knopf klein" id="urkKnopf">${ICON("regenbogen")} ${T("Ansehen", "View")}</button></div>` : ""}
       <div class="optZeile"><span>${T("Version", "Version")}</span><span>${APP_VERSION} <button class="knopf klein" onclick="app.updatePruefen()">${T("Nach Update suchen", "Check for update")}</button></span></div>
       <h3>${T("Statistik", "Statistics")}</h3>
       <div class="statListe">
@@ -357,6 +358,7 @@ const ui = (() => {
       [T("Spielstand löschen", "Delete save"), () => { if (confirm(T("Wirklich alles löschen?", "Really delete everything?"))) { localStorage.removeItem(SPEICHER); geloescht = true; location.reload(); } }, "gefahr"],
       [T("Schließen", "Close"), fensterZu, "haupt"],
     ]);
+    if (S.stat.ende) fo.querySelector("#urkKnopf").onclick = () => ende.urkunde();
     fo.querySelector("#einfKnopf").onclick = () => { fensterZu(); einfuehrung.neuStarten(); };
     fo.querySelector("#tonKnopf").onclick = e => { S.ton = !S.ton; e.currentTarget.innerHTML = ICON(S.ton ? "ton" : "stumm"); };
   }

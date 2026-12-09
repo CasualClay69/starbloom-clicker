@@ -86,6 +86,10 @@ ICONS.pfote = id => `<ellipse cx="16" cy="21" rx="7.5" ry="6.5" fill="#ffb3c7" s
 ICONS.ei = id => `<path d="M16 3.5c5.2 0 9.5 8.2 9.5 14.8 0 5.6-4.3 10.2-9.5 10.2S6.5 23.9 6.5 18.3C6.5 11.7 10.8 3.5 16 3.5z" fill="#fff6e0" stroke="${ICON_TINTE}" stroke-width="2"/>
     <circle cx="12.5" cy="15" r="2.2" fill="#ff9fcf"/><circle cx="19.5" cy="20" r="2.6" fill="#8fe0ff"/><circle cx="18" cy="11" r="1.6" fill="#b6f27a"/>
     <ellipse cx="12" cy="10.5" rx="1.6" ry="2.6" fill="#fff" transform="rotate(25 12 10.5)"/>`;
+ICONS.regenbogen = id => `${["#ff6b6b", "#ffd23d", "#69db7c", "#4dabf7"].map((f, i) => `<path d="M${4 + i * 3} 24 A${12 - i * 3} ${12 - i * 3} 0 0 1 ${28 - i * 3} 24" fill="none" stroke="${f}" stroke-width="3"/>`).join("")}
+    <path d="M2.5 24 A13.5 13.5 0 0 1 29.5 24" fill="none" stroke="${ICON_TINTE}" stroke-width="1.6"/>
+    <path d="M3 27.5c-1.8 0-2.6-2.6-.6-3.6.2-2.2 3-3 4.2-1.4 1.4-1.4 4-.6 4 1.6 1.8.2 1.8 3.4-.2 3.4z" fill="#fff" stroke="${ICON_TINTE}" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M21.6 27.5c-1.8 0-2.6-2.6-.6-3.6.2-2.2 3-3 4.2-1.4 1.4-1.4 4-.6 4 1.6 1.8.2 1.8 3.4-.2 3.4z" fill="#fff" stroke="${ICON_TINTE}" stroke-width="1.6" stroke-linejoin="round"/>`;
 function ICON(name, klasse = "") {
   const f = ICONS[name]; if (!f) return "";
   return `<svg class="ic ${klasse}" viewBox="0 0 32 32" aria-hidden="true">${f("ic" + (++iconNr))}</svg>`;

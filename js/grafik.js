@@ -39,6 +39,7 @@ const stern5 = (x, y, r, innen = 0.45) => {
 const sechseck = (x, y, g) => `M${x},${y - g} L${x + g * 0.87},${y - g / 2} L${x + g * 0.87},${y + g / 2} L${x},${y + g} L${x - g * 0.87},${y + g / 2} L${x - g * 0.87},${y - g / 2}Z`;
 const AUGENFARBEN = ["#5aa9ff", "#6fd16a", "#b07aff", "#ff8a3d", "#ff5d8f", "#2fc4b2"];
 function monsterSvg(seed, landschaft, art) {   // art: "normal" | "wache" | "boss" (Oberwächter) | "schatz"
+  if (art === "boss" && LANDSCHAFTEN[landschaft % LANDSCHAFTEN.length].finale) return nimmerbuntSvg(false);
   const r = zufall(seed * 7919 + 17), id = "m" + (++grafikNr);
   const li = landschaft % LANDSCHAFTEN.length, L = LANDSCHAFTEN[li];
   let farbe = L.farben[Math.floor(r() * L.farben.length)];
@@ -202,6 +203,73 @@ function monsterSvg(seed, landschaft, art) {   // art: "normal" | "wache" | "bos
     for (let i = 0; i < 5; i++) vorne += `<path class="funkel" style="animation-delay:${(i * 0.23).toFixed(2)}s" d="M0,-10 C1,-3 3,-1 10,0 C3,1 1,3 0,10 C-1,3 -3,1 -10,0 C-3,-1 -1,-3 0,-10Z" fill="#fffbd0" transform="translate(${(20 + r() * 160).toFixed(0)} ${(20 + r() * 90).toFixed(0)}) scale(${(0.7 + r() * 0.6).toFixed(2)})"/>`;
   }
   return `<svg viewBox="-30 -40 260 260" class="monsterBild"><defs>${defs}</defs>${hinten}${s}${vorne}</svg>`;
+}
+
+// =====================================================
+//  NIMMERBUNT – der Endgegner im Regenbogenland (Gebiet 150).
+//  Eine grummelige Gewitterwolke, die alle Farben gemopst hat. bunt = true: nach dem Sieg, fröhlich und farbig.
+// =====================================================
+function nimmerbuntSvg(bunt) {
+  const id = "n" + (++grafikNr), kontur = bunt ? TINTE : "#3d3f52";
+  const puffs = [[100, 128, 60], [50, 140, 38], [150, 140, 38], [64, 100, 36], [136, 96, 40], [100, 74, 40], [30, 114, 24], [170, 114, 24]];
+  let defs = bunt
+    ? `<linearGradient id="${id}k" gradientUnits="userSpaceOnUse" x1="10" y1="30" x2="190" y2="190"><stop offset="0" stop-color="#ffb3d9"/><stop offset=".3" stop-color="#ffe38a"/><stop offset=".55" stop-color="#b4f0b0"/><stop offset=".8" stop-color="#9fd8ff"/><stop offset="1" stop-color="#d4b8ff"/></linearGradient>
+       <radialGradient id="${id}a"><stop offset="0" stop-color="#fff6b0" stop-opacity=".9"/><stop offset="1" stop-color="#fff6b0" stop-opacity="0"/></radialGradient>`
+    : `<radialGradient id="${id}k" gradientUnits="userSpaceOnUse" cx="86" cy="62" r="150"><stop offset="0" stop-color="#e2e5ee"/><stop offset=".5" stop-color="#9ea5b8"/><stop offset="1" stop-color="#6b7287"/></radialGradient>
+       <radialGradient id="${id}a"><stop offset="0" stop-color="#8f7fd1" stop-opacity=".7"/><stop offset=".65" stop-color="#5b4f8f" stop-opacity=".25"/><stop offset="1" stop-color="#5b4f8f" stop-opacity="0"/></radialGradient>`;
+  defs += `<radialGradient id="${id}l" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`;
+  let hinten = `<circle cx="100" cy="112" r="122" fill="url(#${id}a)" class="aura"/>`, s = "", vorne = "";
+  const st = w => `stroke="${kontur}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+
+  if (bunt) {   // Regenbogen hinter der Wolke
+    ["#ff6b6b", "#ffa94d", "#ffe066", "#69db7c", "#4dabf7", "#b197fc"].forEach((f, i) => {
+      const r = 128 - i * 12;
+      hinten += `<path d="M${100 - r},170 A${r},${r} 0 0 1 ${100 + r},170" fill="none" stroke="${f}" stroke-width="12"/>`;
+    });
+    hinten += `<path d="M-28,170 A128,128 0 0 1 228,170 M38,170 A62,62 0 0 1 162,170" fill="none" ${st(4)} opacity=".35"/>`;
+  } else {      // Blitze unter der Wolke
+    [[58, 168, -8], [142, 172, 10]].forEach(([x, y, w]) => {
+      hinten += `<path class="blitz" d="M0,0 L-9,20 L1,20 L-7,40 L13,12 L3,12 L9,0Z" transform="translate(${x} ${y}) rotate(${w})" fill="#ffe066" ${st(3.5)}/>`;
+    });
+  }
+
+  // Arme (kleine Wolkenbälle) und – solange grau – der Sack mit den gemopsten Farben
+  const arme = bunt ? [[22, 78, 15], [178, 78, 15]] : [[34, 156, 14], [182, 150, 14]];
+  if (!bunt) {
+    s += `<g transform="translate(196 160) rotate(12) scale(.85)">
+      ${["#ff6b6b", "#ffe066", "#69db7c", "#4dabf7", "#b197fc"].map((f, i) => `<path d="M${-14 + i * 7},-14 Q${-18 + i * 8},-34 ${-8 + i * 7},-38" stroke="${f}" stroke-width="7" fill="none" stroke-linecap="round"/>`).join("")}
+      <path d="M-20,-10 C-36,6 -30,34 0,34 C30,34 34,6 18,-10Z" fill="#b98a5a" ${st(4)}/>
+      <path d="M-18,-12 Q0,-4 18,-12" stroke="${kontur}" stroke-width="4" fill="none"/>
+      <path d="M-10,4 Q-14,18 -6,26" stroke="#fff" stroke-width="3" fill="none" opacity=".35" stroke-linecap="round"/></g>`;
+  }
+  // Körper: erst dicke Umrisse aller Wolkenbälle, dann die Füllung darüber (ergibt eine gemeinsame Kontur)
+  const alle = [...puffs, ...arme];
+  s += alle.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${kontur}" stroke="${kontur}" stroke-width="10"/>`).join("");
+  s += alle.map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id}k)"/>`).join("");
+  s += `<ellipse cx="86" cy="62" rx="22" ry="12" fill="url(#${id}l)"/><ellipse cx="128" cy="80" rx="14" ry="8" fill="url(#${id}l)" opacity=".7"/>`;
+  s += `<path d="M30,150 Q48,168 70,160 M120,166 Q146,170 164,152" stroke="${kontur}" stroke-width="3" fill="none" opacity=".25" stroke-linecap="round"/>`;
+
+  // Gesicht
+  if (bunt) {
+    vorne += `<path d="M68,114 Q80,100 92,114 M108,114 Q120,100 132,114" ${st(5.5)} fill="none"/>
+      <path d="M80,130 Q100,160 120,130Z" fill="#7a2a4a" ${st(4.5)}/><path d="M90,143 Q100,138 110,143 Q106,152 100,152 Q94,152 90,143Z" fill="#ff8fb8"/>
+      <circle cx="64" cy="128" r="10" fill="#ff8fb8" opacity=".65"/><circle cx="136" cy="128" r="10" fill="#ff8fb8" opacity=".65"/>`;
+    for (let i = 0; i < 6; i++) {
+      const x = [6, 196, 40, 168, 100, 14][i], y = [40, 36, -4, 2, -24, 150][i];
+      vorne += `<path class="funkel" style="animation-delay:${(i * 0.21).toFixed(2)}s" d="M0,-10 C1,-3 3,-1 10,0 C3,1 1,3 0,10 C-1,3 -3,1 -10,0 C-3,-1 -1,-3 0,-10Z" fill="#fffbd0" stroke="${kontur}" stroke-width="1.2" transform="translate(${x} ${y})"/>`;
+    }
+  } else {
+    vorne += `${[[80, 114], [120, 114]].map(([x, y], i) => `<ellipse cx="${x}" cy="${y}" rx="13" ry="14" fill="#fff" ${st(4)}/><circle cx="${x + (i ? -3 : 3)}" cy="${y + 4}" r="6.5" fill="#2a2438"/><circle cx="${x + (i ? -5 : 1)}" cy="${y + 1}" r="2.2" fill="#fff"/>`).join("")}
+      <path d="M66,112 Q80,96 94,110 L94,96 L66,96Z M106,110 Q120,96 134,112 L134,96 L106,96Z" fill="#a9afc0"/>
+      <path d="M66,111 Q80,99 94,109 M106,109 Q120,99 134,111" ${st(4)} fill="none"/>
+      <path d="M62,92 L94,102 M138,92 L106,102" ${st(7)}/>
+      <path d="M84,146 Q100,134 116,146" ${st(5.5)} fill="none"/><path d="M110,142 l3,-6" ${st(3)}/>`;
+  }
+  // Krone: grau und schief – bunt und gerade
+  vorne += `<g transform="translate(${bunt ? 100 : 108} 38) rotate(${bunt ? 0 : 14}) scale(.8)"><path d="M-30,6 L-36,-26 L-16,-10 L0,-34 L16,-10 L36,-26 L30,6Z" fill="${bunt ? "#ffd23d" : "#c9b984"}" ${st(4.5)}/>
+    <path d="M-30,6 L30,6 L30,0 L-30,0Z" fill="${bunt ? "#f0a818" : "#a8986a"}"/><circle cx="0" cy="-6" r="5.5" fill="${bunt ? "#ff5d8f" : "#8a8f9f"}" ${st(2)}/>
+    <circle cx="-18" cy="-2" r="3.5" fill="${bunt ? "#5aa9ff" : "#8a8f9f"}" ${st(1.5)}/><circle cx="18" cy="-2" r="3.5" fill="${bunt ? "#6fd16a" : "#8a8f9f"}" ${st(1.5)}/></g>`;
+  return `<svg viewBox="-30 -40 260 260" class="monsterBild${bunt ? " nimmerbunt bunt" : " nimmerbunt"}"><defs>${defs}</defs>${hinten}${s}${vorne}</svg>`;
 }
 
 // =====================================================

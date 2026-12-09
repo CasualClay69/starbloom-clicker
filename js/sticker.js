@@ -1,7 +1,7 @@
 "use strict";
 // =====================================================
 //  STARBLOOM CLICKER – Sticker-Album (Erfolge)
-//  100 Sticker in 14 Reihen, jede Reihe mit mehreren Stufen. Jeder Sticker gibt dauerhaft +REGEL.stickerBonus Schaden
+//  100 Sticker in 15 Reihen, jede Reihe mit mehreren Stufen. Jeder Sticker gibt dauerhaft +REGEL.stickerBonus Schaden
 //  und bleibt bei der Sternenreise erhalten.
 // =====================================================
 const STICKER_REIHEN = [
@@ -9,7 +9,7 @@ const STICKER_REIHEN = [
     de: "Monsterjagd", en: "Monster Hunt", textDe: n => `Besiege ${zahl(n)} Monster`, textEn: n => `Defeat ${zahl(n)} monsters`,
     stufen: [[10, "Erster Pieks", "First Poke"], [50, "Kitzelkönig", "Tickle King"], [100, "Monsterschreck", "Monster Scarer"], [250, "Plüschpuster", "Fluff Buster"],
       [500, "Wirbelwind", "Whirlwind"], [1000, "Tausendsassa", "Jack of All Trades"], [2500, "Monstermagnet", "Monster Magnet"], [5000, "Sturmfaust", "Storm Fist"],
-      [10000, "Legende", "Legend"], [12500, "Unaufhaltsam", "Unstoppable"]] },
+      [10000, "Legende", "Legend"]] },
   { id: "klicks", icon: "faust", farbe: "#ffd9b8", wert: () => S.stat.klicks,
     de: "Fleißige Finger", en: "Busy Fingers", textDe: n => `Tippe ${zahl(n)}-mal`, textEn: n => `Tap ${zahl(n)} times`,
     stufen: [[100, "Tipp-Tapp", "Tip-Tap"], [500, "Klopfspecht", "Woodpecker"], [1000, "Trommelwirbel", "Drumroll"], [2500, "Flinke Finger", "Nimble Fingers"],
@@ -20,9 +20,9 @@ const STICKER_REIHEN = [
       [50, "Thronstürmer", "Throne Stormer"], [150, "Kaiserbezwinger", "Emperor Tamer"], [300, "Wächterschreck", "Guardian's Nightmare"]] },
   { id: "gebiet", icon: "flagge", farbe: "#c9f2c0", wert: () => S.rekord,
     de: "Weltenbummler", en: "Globetrotter", textDe: n => `Erreiche Gebiet ${n}`, textEn: n => `Reach zone ${n}`,
-    stufen: [[10, "Wanderschuhe", "Walking Boots"], [20, "Rucksack gepackt", "Backpack Ready"], [30, "Pfadfinder", "Pathfinder"], [40, "Brückenbauer", "Bridge Builder"],
-      [50, "Entdecker", "Explorer"], [60, "Gipfelstürmer", "Peak Climber"], [70, "Kartenzeichner", "Mapmaker"], [80, "Sternengucker", "Stargazer"],
-      [90, "Weit, weit weg", "Far, Far Away"], [100, "Weltreise", "World Tour"], [150, "Neuland", "New Lands"], [200, "Ans Ende der Welt", "World's End"],
+    stufen: [[10, "Wanderschuhe", "Walking Boots"], [20, "Rucksack gepackt", "Backpack Ready"], [30, "Pfadfinder", "Pathfinder"],
+      [50, "Entdecker", "Explorer"], [60, "Gipfelstürmer", "Peak Climber"], [80, "Sternengucker", "Stargazer"],
+      [90, "Weit, weit weg", "Far, Far Away"], [100, "Weltreise", "World Tour"], [200, "Ans Ende der Welt", "World's End"],
       [300, "Hinter dem Horizont", "Beyond the Horizon"], [400, "Wanderkönig", "King of the Road"]] },
   { id: "schatz", icon: "klee", farbe: "#d6f7cc", wert: () => S.stat.schaetze,
     de: "Glückspilz", en: "Lucky Duck", textDe: n => `Fange ${zahl(n)} Schatzwichtel`, textEn: n => `Catch ${zahl(n)} treasure sprites`,
@@ -58,6 +58,9 @@ const STICKER_REIHEN = [
   { id: "blueten", icon: "bluete", farbe: "#ffd6ea", wert: () => S.stat.bluetenGesamt || 0,
     de: "Blütengarten", en: "Bloom Garden", textDe: n => `Sammle insgesamt ${zahl(n)} Sternblüten`, textEn: n => `Collect ${zahl(n)} Starblooms in total`,
     stufen: [[10, "Knospe", "Bud"], [50, "Blumenstrauß", "Bouquet"], [250, "Blütenbeet", "Flower Bed"], [600, "Blütenmeer", "Sea of Blooms"], [1250, "Sternengarten", "Star Garden"]] },
+  { id: "ende", icon: "regenbogen", farbe: "#e6d8ff", wert: () => S.stat.nimmerbunt || 0,
+    de: "Farbenretter", en: "Color Rescue", textDe: n => n === 1 ? "Besiege Nimmerbunt in Gebiet 150" : `Besiege Nimmerbunt ${n}-mal`, textEn: n => n === 1 ? "Defeat Nevercolor in zone 150" : `Defeat Nevercolor ${n} times`,
+    stufen: [[1, "Starbloom-Held", "Starbloom Hero"], [3, "Farbenbringer", "Color Bringer"], [6, "Regenbogenfreund", "Rainbow Friend"], [9, "Wolkenkumpel", "Cloud Buddy"]] },
   { id: "zeit", icon: "uhr", farbe: "#e2f0d9", wert: () => Math.floor((S.stat.spielzeit || 0) / 60),
     de: "Ausdauer", en: "Stamina", textDe: n => n < 60 ? `Spiele ${n} Minuten` : `Spiele ${n / 60} Stunde${n > 60 ? "n" : ""}`, textEn: n => n < 60 ? `Play for ${n} minutes` : `Play for ${n / 60} hour${n > 60 ? "s" : ""}`,
     stufen: [[10, "Reingeschnuppert", "Just Peeking"], [60, "Stündchen", "One Hour"], [180, "Dranbleiber", "Sticking With It"], [360, "Ausdauerprofi", "Marathon Player"], [600, "Starbloom-Fan", "Starbloom Fan"]] },

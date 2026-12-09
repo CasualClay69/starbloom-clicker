@@ -673,3 +673,66 @@ input[type="number"], input[type="text"], textarea { cursor: text; }
   .begleiterRaster { grid-template-columns: repeat(2, 1fr); }
   .begleiterBild { width: 80px; height: 80px; }
 }
+
+/* ---------- Ende: Nimmerbunt, Abspann und Urkunde ---------- */
+.nimmerbunt .blitz { animation: blitzen 2.4s steps(1) infinite; }
+.nimmerbunt .blitz + .blitz { animation-delay: -1.1s; }
+@keyframes blitzen { 0%, 100% { opacity: 1; } 8% { opacity: 0.25; } 14% { opacity: 1; } 60% { opacity: 0.35; } 64% { opacity: 1; } }
+.abspann { position: fixed; inset: 0; z-index: 90; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(22px, env(safe-area-inset-bottom));
+  background: radial-gradient(circle at 50% 36%, #fffaf3 0, #ffe1ef 40%, #d9ccff 100%); animation: einblenden 0.6s ease-out; overflow: hidden; }
+.abBuehne { flex: 1; min-height: 0; width: min(100%, 720px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; }
+.abWolke { position: relative; width: min(72vw, 44dvh, 380px); aspect-ratio: 1; flex: none; }
+.abWolke > div { position: absolute; inset: 0; }
+.abWolke svg { width: 100%; height: 100%; overflow: visible; }
+.abVerwandlung .abGrau { animation: abGrauWeg 2.4s ease-in forwards; }
+.abVerwandlung .abBunt { opacity: 0; animation: abBuntDa 1.2s 1.7s cubic-bezier(.25, 1.5, .5, 1) forwards; }
+.abBunt.da { animation: abHopsen 1.8s ease-in-out infinite; }
+@keyframes abGrauWeg { 0%, 35% { opacity: 1; transform: none; } 50% { transform: rotate(-5deg) scale(1.04); } 65% { transform: rotate(5deg) scale(1.07); } 100% { opacity: 0; transform: scale(1.25); filter: brightness(1.9); } }
+@keyframes abBuntDa { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes abHopsen { 0%, 100% { transform: none; } 50% { transform: translateY(-10px) rotate(-2deg); } }
+.abText h2 { margin: 0; font-size: clamp(2rem, 7vw, 3rem); color: #fff; letter-spacing: 0.03em; -webkit-text-stroke: 7px var(--tinte); paint-order: stroke fill; }
+.abText p { margin: 6px auto 0; font-size: clamp(1.05rem, 3.4vw, 1.35rem); max-width: 30ch; line-height: 1.4; }
+.abVerwandlung .abText { opacity: 0; animation: abAuftauchen 0.6s 2.2s ease-out forwards; }
+.abRolle { width: 100%; max-height: 100%; overflow-y: auto; padding: 6px 0; }
+.abRolleInnen > * { opacity: 0; animation: abAuftauchen 0.7s ease-out forwards; }
+.abRolleInnen > :nth-child(2) { animation-delay: 0.3s; } .abRolleInnen > :nth-child(3) { animation-delay: 1.1s; } .abRolleInnen > :nth-child(4) { animation-delay: 1.4s; }
+.abRolleInnen > :nth-child(5) { animation-delay: 2.2s; } .abRolleInnen > :nth-child(6) { animation-delay: 2.5s; } .abRolleInnen > :nth-child(7) { animation-delay: 3.2s; }
+@keyframes abAuftauchen { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.abRolle h3 { margin: 14px 0 8px; font-size: 1.05rem; font-weight: 600; color: #7a5a88; }
+.abHelden { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; }
+.abHelden figure { margin: 0; width: 70px; }
+.abHelden figure > div { width: 62px; height: 62px; margin: 0 auto; }
+.abHelden svg { width: 100%; height: 100%; overflow: visible; }
+.abHelden figcaption { font-size: 0.8rem; font-weight: 600; line-height: 1.15; }
+.abName { margin: 0; font-size: 1.7rem; font-weight: 700; color: #fff; -webkit-text-stroke: 5px var(--tinte); paint-order: stroke fill; }
+.abName.klein { margin-top: 12px; font-size: 1.3rem; color: var(--gelb); }
+.abWeiter { flex: none; min-width: 210px; font-size: 1.15rem; justify-content: center; text-align: center; }
+.urkundeFenster { width: min(100%, 560px); }
+.urkunde { border: 3px solid var(--tinte); border-radius: 18px; padding: 9px; background: repeating-linear-gradient(45deg, #ffd3e7 0 9px, #fff1b8 9px 18px, #d6ecff 18px 27px); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.urkInnen { background: #fffdf6; border: 2px dashed #d3b4e0; border-radius: 12px; padding: 14px 16px 12px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.urkOben { text-transform: uppercase; letter-spacing: 0.28em; font-size: 0.78rem; font-weight: 700; color: #8f6f9d; }
+.urkInnen h3 { margin: 0; font-size: 2rem; font-weight: 700; color: var(--gelb); letter-spacing: 0.02em; -webkit-text-stroke: 6px var(--tinte); paint-order: stroke fill; }
+.urkName { width: min(100%, 340px); margin-top: 4px; border: 0; border-bottom: 3px solid var(--tinte); border-radius: 0; background: transparent; font: 700 1.6rem var(--schrift); color: var(--tinte);
+  text-align: center; padding: 2px 4px 4px; user-select: text; -webkit-user-select: text; }
+.urkName::placeholder { color: #a892b3; font-size: 1.05rem; font-weight: 500; }
+.urkName:focus { outline: none; border-bottom-color: var(--rosa-tief); background: #fff3f9; }
+.urkInnen p { margin: 6px 0 0; max-width: 34ch; line-height: 1.35; }
+.urkBild { width: 140px; height: 140px; }
+.urkBild svg { width: 100%; height: 100%; overflow: visible; }
+.urkZeilen { display: grid; grid-template-columns: auto auto; gap: 2px 14px; text-align: left; }
+.urkZeilen span { color: #7a5a88; }
+.urkUnten { margin-top: 6px; font-size: 0.78rem; color: #8f6f9d; }
+@media (max-width: 640px) and (orientation: portrait) {
+  .urkInnen h3 { font-size: 1.65rem; }
+  .urkBild { width: 104px; height: 104px; }
+  .abWolke { width: min(80vw, 40dvh); }
+}
+@media (prefers-reduced-motion: reduce) { .nimmerbunt .blitz, .abBunt.da { animation: none; } }
+@media print {
+  body * { visibility: hidden !important; }
+  .urkunde, .urkunde * { visibility: visible !important; }
+  .urkunde { position: absolute; left: 0; top: 0; width: 100%; }
+  .overlay { background: none; backdrop-filter: none; }
+  .urkName::placeholder { color: transparent; }
+}

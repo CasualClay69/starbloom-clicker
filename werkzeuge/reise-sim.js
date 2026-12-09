@@ -23,7 +23,7 @@ function baumKaufen() {
   }
   B = F.baumWerte(baum, STERNENBAUM); F.setzeKostenMal(B.kosten);
 }
-const st = { kills: 0, bosse: 0, gold: 0, ups: 0, maxStufe: 0, maxHelden: 0, klicks: 0 };
+const st = { nimmerbunt: 0, kills: 0, bosse: 0, gold: 0, ups: 0, maxStufe: 0, maxHelden: 0, klicks: 0 };
 let stufen, ups, gold, zone, hoechste, kills, letzterFortschritt;
 function neu() { stufen = HELDEN.map(() => 0); ups = new Set(); gold = 0; zone = 1; hoechste = 1; kills = 0; letzterFortschritt = t; }
 neu();
@@ -71,13 +71,13 @@ const marken = [50, 100, 125, 150, 175, 200], gemeldet = new Set();
 let naechsteStunde = 1;
 function bericht(titel) {
   console.log(`${titel}: Rekord ${rekord}, Reisen ${reisen}, Blüten ges. ${gesamt}, Baum ${STERNENBAUM.map(k => baum[k.id] || 0).join("/")}, Monster ${Math.round(st.kills)}, Wächter ${st.bosse}, Gold ${st.gold.toExponential(1)}, ` +
-    `Ups ${st.ups}, max. Stufe ${st.maxStufe}, Helden ${st.maxHelden}, Begleiter ${tiere}${alleTiereZeit ? " (alle nach " + zeit(alleTiereZeit) + ")" : ""}, Klicks ${Math.round(st.klicks)}, Schätze ~${Math.round(st.kills * (R.schatzChance + B.schatz))}`);
+    `Ups ${st.ups}, max. Stufe ${st.maxStufe}, Helden ${st.maxHelden}, Begleiter ${tiere}${alleTiereZeit ? " (alle nach " + zeit(alleTiereZeit) + ")" : ""}, Nimmerbunt ${st.nimmerbunt}, Klicks ${Math.round(st.klicks)}, Schätze ~${Math.round(st.kills * (R.schatzChance + B.schatz))}`);
 }
 while (t < stundenMax * 3600) {
   const d = schaden();
   if (F.istBoss(zone)) {
     if (F.monsterLeben(zone) / d <= R.bossZeit + B.bossZeit) {
-      const g = F.monsterGold(zone) * B.gold; gold += g; st.gold += g; st.bosse++; st.kills++; wächterBesiegt(zone); monsterBesiegt(1);
+      const g = F.monsterGold(zone) * B.gold; gold += g; st.gold += g; st.bosse++; st.kills++; if (zone % 150 === 0) st.nimmerbunt++; wächterBesiegt(zone); monsterBesiegt(1);
       t += F.monsterLeben(zone) / d + 0.26; weiter(zone + 1); kaufen(); continue;
     }
     zone--;

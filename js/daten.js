@@ -97,7 +97,7 @@ const LANDSCHAFTEN = [
     wache: ["Förster Fuchsbart", "Ranger Foxbeard"], boss: ["Der Alte Eichenkönig", "The Old Oak King"], farben: ["#ff9a3d", "#e0603d", "#ffd23d", "#c99a5f"] },
   { de: "Regenbogenland", en: "Rainbow Land", himmel: ["#d8c8ff", "#fff0fb"], huegel: ["#a8f0c8", "#7fdcae"], deko: "regenbogen",
     monster: [["Farbklecks", "Color Splat"], ["Prismapuschel", "Prism Fluff"], ["Einhörnchen", "Unisquirrel"], ["Glitzerglucke", "Glitter Hen"], ["Wattewolf", "Cotton Wolf"], ["Schillerschnecke", "Shimmer Snail"]],
-    wache: ["Wolkenwächterin Weiß", "Warden Cloudwhite"], boss: ["Kaiserin Kunterfarb", "Empress Spectra"], farben: ["#ff9fcf", "#9fd6ff", "#fff3a0", "#b6f2a8"] },
+    wache: ["Wolkenwächterin Weiß", "Warden Cloudwhite"], boss: ["Nimmerbunt", "Nevercolor"], finale: true, farben: ["#ff9fcf", "#9fd6ff", "#fff3a0", "#b6f2a8"] },
 ];
 
 // Fähigkeiten: freigeschaltet durch eine Heldenstufe
