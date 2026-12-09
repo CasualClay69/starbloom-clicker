@@ -56,6 +56,10 @@ const dev = (() => {
     ["Helden", "Alle Verbesserungen", () => alleUps()],
     ["Helden", "Helden zurücksetzen", () => { S.stufen = HELDEN.map(() => 0); S.ups = {}; }],
     ["Helden", "Fähigkeiten bereit", () => { S.faehig = {}; ui.faehigkeiten(); }],
+    ["Begleiter", "Ei bekommen", () => { if (begleiterStand().ei) return "Es liegt schon ein Ei im Nest"; begleiter.eiGeben(landschaftVon(S.zone) % LANDSCHAFTEN.length); }],
+    ["Begleiter", "Ei sofort schlüpfen", () => { if (!begleiterStand().ei) return "Kein Ei im Nest"; ui.fensterZu(); begleiter.schluepfen(); }],
+    ["Begleiter", "Alle Begleiter", () => { const st = begleiterStand(); BEGLEITER.forEach(t => { st.tiere[t.id] = st.tiere[t.id] || Date.now(); }); st.aktiv = st.aktiv || BEGLEITER[0].id; st.ei = null; begleiter.zeigen(); }],
+    ["Begleiter", "Begleiter löschen", () => { S.begleiter = { tiere: {}, aktiv: null, ei: null, ohneEi: 0 }; begleiter.zeigen(); }],
     ["Sternenbaum", "Baum zurücksetzen (Blüten zurück)", () => "+" + zahl(baumZurueck()) + " Blüten zurück"],
     ["Sternenbaum", "Baum ganz ausbauen", () => baumVoll()],
     ["Sammeln", "Alle Sticker", () => { STICKER.forEach(st => { S.sticker[st.id] = S.sticker[st.id] || Date.now(); }); }],
@@ -88,6 +92,7 @@ const dev = (() => {
       <span>Sternblüten</span><b>${zahl(S.blueten)} (gesamt ${zahl(S.stat.bluetenGesamt || 0)}) · Reise gibt ${zahl(reiseBlueten())}</b>
       <span>Sternenbaum</span><b>Schaden ×${(BAUM.alle * BAUM.held).toFixed(2)} · Klick ×${BAUM.klick.toFixed(2)} · Gold ×${BAUM.gold.toFixed(2)} · Preise ×${BAUM.kosten.toFixed(2)} · Wächter +${BAUM.bossZeit} s</b>
       <span>Sticker</span><b>${stickerAnzahl()} / ${STICKER.length} (×${stickerFaktor().toFixed(2)}) · Buch ${buch.gesamt().hat} / ${buch.gesamt().alle}</b>
+      <span>Begleiter</span><b>${begleiterAnzahl()} / ${BEGLEITER.length} · aktiv ${begleiterAktiv() ? N(begleiterAktiv()) : "–"} · Ei ${begleiterStand().ei ? "noch " + begleiterStand().ei.noch : "–"} · Wächter ohne Ei ${begleiterStand().ohneEi}</b>
       <span>Spielzeit</span><b>${dauer(S.stat.spielzeit || 0)} · Reisen ${S.stat.reisen}</b>`;
     f.querySelectorAll(".devSchalter").forEach((b, i) => { b.querySelector("b").textContent = SCHALTER[i][1](); });
   }

@@ -624,3 +624,52 @@ input[type="number"], input[type="text"], textarea { cursor: text; }
   .iosBrowser #kopf { padding-top: calc(env(safe-area-inset-top, 0px) + 30px); }
   .iosApp #kopf { padding-top: calc(env(safe-area-inset-top, 20px) + 22px); }   /* als App vom Home-Bildschirm: unter Uhr und Akku */
 }
+
+/* ---------- Begleiter ---------- */
+#begleiterTier, #nest { position: absolute; z-index: 4; bottom: 4%; padding: 0; border: 0; background: none; aspect-ratio: 1; touch-action: manipulation; }
+#begleiterTier { left: 5%; width: clamp(66px, 13vh, 112px); animation: hopsen 1.8s ease-in-out infinite; transform-origin: 50% 90%; }
+#nest { right: 5%; width: clamp(54px, 10vh, 84px); }
+#begleiterTier svg, #nest svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 4px 4px rgba(59, 35, 64, 0.2)); }
+#begleiterTier:hover, #nest:hover { filter: brightness(1.05); }
+#begleiterTier.hieb { animation: hieb 0.32s cubic-bezier(.3, 1.6, .5, 1), hopsen 1.8s 0.32s ease-in-out infinite; }
+#nest.wackelt svg { animation: wackeln 0.7s ease-in-out infinite; transform-origin: 50% 90%; }
+.nestZahl { position: absolute; top: -6px; right: -6px; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 999px; display: grid; place-items: center;
+  background: #fff; border: 2.5px solid var(--tinte); font-weight: 700; font-size: 0.85rem; font-variant-numeric: tabular-nums; box-shadow: var(--schatten-klein); }
+.begleiterSvg .fluegel { animation: flattern 0.45s ease-in-out infinite alternate; transform-box: fill-box; }
+.begleiterSvg .fluegel.l { transform-origin: right center; }
+.begleiterSvg .fluegel.r { transform-origin: left center; }
+.begleiterSvg .auge { animation: blinzeln 5s infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes hopsen { 50% { transform: translateY(-6px) scale(1.02, 0.98); } }
+@keyframes hieb { 40% { transform: translate(18%, -14%) rotate(10deg) scale(1.08); } }
+@keyframes wackeln { 0%, 100% { rotate: 0deg; } 25% { rotate: -9deg; } 75% { rotate: 9deg; } }
+
+.begleiterFenster { width: min(100%, 880px); }
+.begleiterKopf { background: #fff; border: 2px solid #ecdbe8; border-radius: 14px; padding: 8px 14px; }
+.nestBox { display: flex; align-items: center; gap: 14px; background: linear-gradient(#fff8e6, #fff); border: 2.5px solid var(--tinte); border-radius: 18px; padding: 10px 16px; margin-bottom: 12px; }
+.nestBox.leer { border-style: dashed; border-color: #d9c3e6; color: var(--tinte-weich); }
+.nestBild { width: 64px; height: 64px; flex: none; display: grid; place-items: center; }
+.nestBild svg { width: 100%; height: 100%; }
+.nestBox.leer .nestBild .ic { width: 40px; height: 40px; opacity: 0.5; }
+.nestBalken { margin-top: 6px; height: 14px; border: 2px solid var(--tinte); border-radius: 999px; background: #f1e6f3; overflow: hidden; width: min(260px, 100%); }
+.nestBalken span { display: block; height: 100%; background: linear-gradient(#fff3a8, var(--gelb)); border-radius: 999px; }
+.begleiterRaster { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+.begleiterKarte { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; padding: 8px 8px 12px; background: #fff; border: 2px solid #ecdbe8; border-radius: 18px; }
+.begleiterKarte.dabei { border: 3px solid var(--gelb-tief); background: linear-gradient(#fffbe6, #fff); }
+.begleiterBild { width: 96px; height: 96px; }
+.begleiterBild svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.begleiterKarte.unbekannt .begleiterBild svg { filter: brightness(0) opacity(0.16); }
+.begleiterKarte.unbekannt .begleiterBild .fluegel, .begleiterKarte.unbekannt .begleiterBild .auge { animation: none; }
+.begleiterKarte b { font-size: 1.02rem; }
+.begleiterKarte small { color: var(--tinte-weich); font-size: 0.8rem; line-height: 1.25; min-height: 2.5em; }
+.dabeiMarke { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: 0.85rem; background: #ffe98a; border: 2px solid var(--tinte); border-radius: 999px; padding: 2px 10px; }
+.schluepfBild { width: 180px; height: 180px; margin: 0 auto; animation: hopsen 1.4s ease-in-out infinite; }
+.schluepfBild svg { width: 100%; height: 100%; overflow: visible; }
+.schluepfText { text-align: center; font-size: 1.2rem; }
+.schluepfBonus { text-align: center; color: var(--tinte-weich); display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+@media (prefers-reduced-motion: reduce) { #begleiterTier, #nest.wackelt svg, .schluepfBild { animation: none; } }
+@media (max-width: 640px) and (orientation: portrait) {
+  #begleiterTier { width: clamp(56px, 16vw, 76px); left: 3%; }
+  #nest { width: clamp(46px, 13vw, 60px); right: 3%; }
+  .begleiterRaster { grid-template-columns: repeat(2, 1fr); }
+  .begleiterBild { width: 80px; height: 80px; }
+}

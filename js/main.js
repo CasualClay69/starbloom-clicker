@@ -11,6 +11,7 @@ let geloescht = false;
   album.aufbauen();
   buch.aufbauen();
   sternenbaum.aufbauen();
+  begleiter.aufbauen();
   dev.aufbauen();
   ui.alles();
   neuesMonster();

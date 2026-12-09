@@ -30,7 +30,16 @@ neu();
 function mult(i) { let m = 1; HELDEN[i].ups.forEach(([s, art, w], j) => { if (ups.has(i + "-" + j) && art === "held") m *= w; }); return m; }
 function wert(art) { let m = art === "klick" || art === "gold" || art === "alle" ? 1 : 0; HELDEN.forEach((h, i) => h.ups.forEach(([s, a, w], j) => { if (ups.has(i + "-" + j) && a === art) m = art === "klick" || art === "gold" || art === "alle" ? m * w : m + w; })); return m; }
 function stickerZahl() { return 0; }   // vorsichtig: Sticker-Bonus nicht mitgerechnet
-function faktor() { return B.alle * (1 + stickerZahl() * R.stickerBonus); }
+// Begleiter (wie js/begleiter.js): Eier von Wächtern, Schlüpfen nach 60 Monstern, Pfotenhieb 1/s, +3 % je Tier
+let tiere = 0, ei = null, ohneEi = 0, eier = 0, alleTiereZeit = 0;
+function wächterBesiegt(z) {
+  if (ei || tiere >= 12) return;
+  ohneEi++;
+  const ober = z % 10 === 0;
+  if ((ober && !eier) || ohneEi >= 40 || Math.random() < (ober ? 0.04 : 0.02)) { ei = 60; ohneEi = 0; eier++; }
+}
+function monsterBesiegt(k) { if (ei === null) return; ei -= k; if (ei <= 0) { ei = null; tiere++; if (tiere === 12) alleTiereZeit = t; } }
+function faktor() { return B.alle * (1 + stickerZahl() * R.stickerBonus) * (1 + 0.03 * tiere); }
 function dps() { let s = 0; HELDEN.forEach((h, i) => { if (!h.klick) s += F.heldSchaden(h, stufen[i]) * mult(i); }); return s * wert("alle") * faktor() * B.held; }
 function klickSchaden() {
   const L = stufen[0];
@@ -38,7 +47,7 @@ function klickSchaden() {
   const krit = Math.min(1, R.kritChance + wert("krit") + B.krit);
   return (basis + dps() * wert("klickDps")) * (1 + krit * (R.kritMal - 1));
 }
-function schaden() { return dps() + Math.min(klicks, R.maxKlicksProSek) * klickSchaden(); }
+function schaden() { return dps() + (Math.min(klicks, R.maxKlicksProSek) + (tiere ? 1 : 0)) * klickSchaden(); }
 function kaufen() {
   for (let runde = 0; runde < 200; runde++) {
     const vorher = schaden(); let best = null;
@@ -62,19 +71,19 @@ const marken = [50, 100, 125, 150, 175, 200], gemeldet = new Set();
 let naechsteStunde = 1;
 function bericht(titel) {
   console.log(`${titel}: Rekord ${rekord}, Reisen ${reisen}, Blüten ges. ${gesamt}, Baum ${STERNENBAUM.map(k => baum[k.id] || 0).join("/")}, Monster ${Math.round(st.kills)}, Wächter ${st.bosse}, Gold ${st.gold.toExponential(1)}, ` +
-    `Ups ${st.ups}, max. Stufe ${st.maxStufe}, Helden ${st.maxHelden}, Klicks ${Math.round(st.klicks)}, Schätze ~${Math.round(st.kills * (R.schatzChance + B.schatz))}`);
+    `Ups ${st.ups}, max. Stufe ${st.maxStufe}, Helden ${st.maxHelden}, Begleiter ${tiere}${alleTiereZeit ? " (alle nach " + zeit(alleTiereZeit) + ")" : ""}, Klicks ${Math.round(st.klicks)}, Schätze ~${Math.round(st.kills * (R.schatzChance + B.schatz))}`);
 }
 while (t < stundenMax * 3600) {
   const d = schaden();
   if (F.istBoss(zone)) {
     if (F.monsterLeben(zone) / d <= R.bossZeit + B.bossZeit) {
-      const g = F.monsterGold(zone) * B.gold; gold += g; st.gold += g; st.bosse++; st.kills++;
+      const g = F.monsterGold(zone) * B.gold; gold += g; st.gold += g; st.bosse++; st.kills++; wächterBesiegt(zone); monsterBesiegt(1);
       t += F.monsterLeben(zone) / d + 0.26; weiter(zone + 1); kaufen(); continue;
     }
     zone--;
   }
   const k = 1 / (F.monsterLeben(zone) / d + 0.26), g = k * F.monsterGold(zone) * (1 + (R.schatzChance + B.schatz) * (R.schatzGold - 1)) * wert("gold") * B.gold;
-  kills += k; st.kills += k; gold += g; st.gold += g; st.klicks += klicks;
+  kills += k; st.kills += k; monsterBesiegt(k); gold += g; st.gold += g; st.klicks += klicks;
   if (kills >= R.monsterProGebiet) { const z2 = zone + 1; if (!F.istBoss(z2) || F.monsterLeben(z2) / schaden() <= R.bossZeit + B.bossZeit) weiter(z2); }
   t += 1; kaufen();
   // Sternenreise, wenn es länger nicht weitergeht und sie sich lohnt

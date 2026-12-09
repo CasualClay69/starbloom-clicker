@@ -78,6 +78,14 @@ const ICONS = {
 ICONS.baum = id => `<path d="M14 30v-9.5c0-1 .5-1.8 1.2-2.4L16 17l.8 1.1c.7.6 1.2 1.4 1.2 2.4V30z" fill="#c98a55" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
     <path d="M16 3.5c3.4 0 5.6 2.3 5.8 4.6 2.8.4 4.7 2.8 4.4 5.6-.3 2.7-2.7 4.5-5.3 4.3-1 1.6-3 2.5-4.9 2.5s-3.9-.9-4.9-2.5c-2.6.2-5-1.6-5.3-4.3-.3-2.8 1.6-5.2 4.4-5.6.2-2.3 2.4-4.6 5.8-4.6z" fill="#b6eaa3" stroke="${ICON_TINTE}" stroke-width="2" stroke-linejoin="round"/>
     <circle cx="11" cy="12" r="2.1" fill="#ff9fcf" stroke="${ICON_TINTE}" stroke-width="1.3"/><circle cx="20.5" cy="9.5" r="2.1" fill="#fff3a0" stroke="${ICON_TINTE}" stroke-width="1.3"/><circle cx="21" cy="15.5" r="2.1" fill="#ff9fcf" stroke="${ICON_TINTE}" stroke-width="1.3"/><circle cx="15" cy="15.5" r="1.6" fill="#fff" stroke="${ICON_TINTE}" stroke-width="1.2"/>`;
+// Pfote (Begleiter) und Ei
+ICONS.pfote = id => `<ellipse cx="16" cy="21" rx="7.5" ry="6.5" fill="#ffb3c7" stroke="${ICON_TINTE}" stroke-width="2"/>
+    <ellipse cx="8" cy="13.5" rx="3" ry="3.6" fill="#ffb3c7" stroke="${ICON_TINTE}" stroke-width="1.8"/><ellipse cx="13" cy="8.5" rx="3" ry="3.6" fill="#ffb3c7" stroke="${ICON_TINTE}" stroke-width="1.8"/>
+    <ellipse cx="19" cy="8.5" rx="3" ry="3.6" fill="#ffb3c7" stroke="${ICON_TINTE}" stroke-width="1.8"/><ellipse cx="24" cy="13.5" rx="3" ry="3.6" fill="#ffb3c7" stroke="${ICON_TINTE}" stroke-width="1.8"/>
+    <ellipse cx="14" cy="19" rx="2.6" ry="1.6" fill="#fff" opacity=".7"/>`;
+ICONS.ei = id => `<path d="M16 3.5c5.2 0 9.5 8.2 9.5 14.8 0 5.6-4.3 10.2-9.5 10.2S6.5 23.9 6.5 18.3C6.5 11.7 10.8 3.5 16 3.5z" fill="#fff6e0" stroke="${ICON_TINTE}" stroke-width="2"/>
+    <circle cx="12.5" cy="15" r="2.2" fill="#ff9fcf"/><circle cx="19.5" cy="20" r="2.6" fill="#8fe0ff"/><circle cx="18" cy="11" r="1.6" fill="#b6f27a"/>
+    <ellipse cx="12" cy="10.5" rx="1.6" ry="2.6" fill="#fff" transform="rotate(25 12 10.5)"/>`;
 function ICON(name, klasse = "") {
   const f = ICONS[name]; if (!f) return "";
   return `<svg class="ic ${klasse}" viewBox="0 0 32 32" aria-hidden="true">${f("ic" + (++iconNr))}</svg>`;
