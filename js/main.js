@@ -13,7 +13,7 @@ let geloescht = false;
   sternenbaum.aufbauen();
   begleiter.aufbauen();
   auftraege.aufbauen();
-  dev.aufbauen();
+  if (typeof dev !== "undefined") dev.aufbauen();
   ui.alles();
   neuesMonster();
   if (hatStand) offlineFortschritt();

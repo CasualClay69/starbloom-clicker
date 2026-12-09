@@ -82,7 +82,7 @@ function neuesMonster() {
   const art = ober ? "boss" : boss ? "wache" : Math.floor(Math.random() * L.monster.length);
   const glitzer = !boss && !schatz && Math.random() < REGEL.glitzerChance;   // seltene funkelnde Farbvariante
   let name = schatz ? T("Schatzwichtel", "Treasure Sprite") : N(art === "boss" ? { de: L.boss[0], en: L.boss[1] } : art === "wache" ? { de: L.wache[0], en: L.wache[1] } : { de: L.monster[art][0], en: L.monster[art][1] });
-  if (glitzer) name = T("Glitzer-", "Glitter ") + name;
+  if (glitzer) name = T(`Glitzer-${name}`, E`Glitter ${name}`);
   const bild = schatz ? Math.floor(Math.random() * 1e9) : artBild(li, art);
   const leben = monsterLeben(z);
   M = { z, boss, ober, schatz, glitzer, li, art, bild, name, leben, max: leben, bossEnde: boss ? Date.now() + bossZeit() * 1000 : 0, tot: false };
@@ -184,12 +184,12 @@ function upKaufen(i, j) {
 function upText(i, j) {
   const [s, art, w] = HELDEN[i].ups[j], name = N(HELDEN[i]).split(" ")[0];
   switch (art) {
-    case "held": return T(`${name}: Schaden +${Math.round((w - 1) * 100)} %`, `${name}: damage +${Math.round((w - 1) * 100)}%`);
-    case "alle": return T(`Alle Helden: Schaden +${Math.round((w - 1) * 100)} %`, `All heroes: damage +${Math.round((w - 1) * 100)}%`);
-    case "klick": return T(`Klickschaden +${Math.round((w - 1) * 100)} %`, `Click damage +${Math.round((w - 1) * 100)}%`);
-    case "klickDps": return T(`Klicks: +${w * 100} % des Heldenschadens`, `Clicks: +${w * 100}% of hero damage`);
-    case "krit": return T(`+${Math.round(w * 100)} % Chance auf kritische Klicks`, `+${Math.round(w * 100)}% critical click chance`);
-    case "gold": return T(`Gold +${Math.round((w - 1) * 100)} %`, `Gold +${Math.round((w - 1) * 100)}%`);
+    case "held": return T(`${name}: Schaden +${Math.round((w - 1) * 100)} %`, E`${name}: damage +${Math.round((w - 1) * 100)}%`);
+    case "alle": return T(`Alle Helden: Schaden +${Math.round((w - 1) * 100)} %`, E`All heroes: damage +${Math.round((w - 1) * 100)}%`);
+    case "klick": return T(`Klickschaden +${Math.round((w - 1) * 100)} %`, E`Click damage +${Math.round((w - 1) * 100)}%`);
+    case "klickDps": return T(`Klicks: +${w * 100} % des Heldenschadens`, E`Clicks: +${w * 100}% of hero damage`);
+    case "krit": return T(`+${Math.round(w * 100)} % Chance auf kritische Klicks`, E`+${Math.round(w * 100)}% critical click chance`);
+    case "gold": return T(`Gold +${Math.round((w - 1) * 100)} %`, E`Gold +${Math.round((w - 1) * 100)}%`);
   }
 }
 
@@ -215,7 +215,7 @@ function sternenreise() {
   S = neuerStand(alt);
   S.faehig = {};
   speichern(); ui.alles(); neuesMonster();
-  ui.meldung(T(`Sternenreise! +${zahl(neu)} Sternblüten`, `Star journey! +${zahl(neu)} Starblooms`), "gut");
+  ui.meldung(T(`Sternenreise! +${zahl(neu)} Sternblüten`, E`Star journey! +${zahl(neu)} Starblooms`), "gut");
 }
 
 // ---------- Ablauf ----------
@@ -243,10 +243,29 @@ function anzeige() { ui.tick(); requestAnimationFrame(anzeige); }
 function starteAblauf() { letzteLogik = Date.now(); setInterval(logik, 50); requestAnimationFrame(anzeige); }
 
 // ---------- Speichern ----------
-function speichern() { S.zeit = Date.now(); localStorage.setItem(SPEICHER, JSON.stringify(S)); }
+function speichern() {
+  S.zeit = Date.now();
+  const text = JSON.stringify(S);
+  localStorage.setItem(SPEICHER, text);
+  if (DESKTOP) try { window.desktop.speichereSpielstand(text); } catch (e) { /* egal */ }   // Datei für Steam Cloud
+}
+// Desktop: der Stand aus der Datei (Steam Cloud) gewinnt, wenn er neuer ist als der im Browser-Speicher
+function spielstandText() {
+  const lokal = localStorage.getItem(SPEICHER);
+  if (!DESKTOP) return lokal;
+  let datei = null; try { datei = window.desktop.ladeSpielstand(); } catch (e) { /* egal */ }
+  if (!datei) return lokal;
+  if (!lokal) return datei;
+  const zeit = t => { try { return JSON.parse(t).zeit || 0; } catch (e) { return 0; } };
+  return zeit(datei) >= zeit(lokal) ? datei : lokal;
+}
+function spielstandLoeschen() {
+  localStorage.removeItem(SPEICHER);
+  if (DESKTOP) try { window.desktop.loescheSpielstand(); } catch (e) { /* egal */ }
+}
 function laden() {
   try {
-    const x = JSON.parse(localStorage.getItem(SPEICHER));
+    const x = JSON.parse(spielstandText());
     if (x && x.version === 2) {   // Version 1 = alte große Zahlen, wird verworfen
       S = Object.assign(neuerStand(), x);
       while (S.stufen.length < HELDEN.length) S.stufen.push(0);

@@ -26,12 +26,12 @@ const buch = (() => {
     const n = zahlen()[buchSchluessel(li, e.art)] || 0, art = e.art === "boss" ? "boss" : e.art === "wache" ? "wache" : "normal";
     const titel = e.art === "boss" ? T("Oberwächter", "Head Guardian") : e.art === "wache" ? T("Wächter", "Guardian") : "";
     const g = typeof e.art === "number" ? zahlen()[buchSchluessel(li, e.art) + "-g"] || 0 : 0;   // Glitzer-Variante gefangen?
-    const stempel = g ? `<div class="glitzerStempel" title="${T(`Glitzer-Variante ${g}× gefangen`, `Glitter variant caught ${g}×`)}"><div class="glitzerMini">${monsterSvg(artBild(li, e.art), li, "normal")}</div>${ICON("funkel")}</div>` : "";
+    const stempel = g ? `<div class="glitzerStempel" title="${T(`Glitzer-Variante ${g}× gefangen`, E`Glitter variant caught ${g}×`)}"><div class="glitzerMini">${monsterSvg(artBild(li, e.art), li, "normal")}</div>${ICON("funkel")}</div>` : "";
     return `<div class="buchKarte${n ? "" : " unbekannt"}${e.art === "boss" ? " ober" : ""}">
       <div class="buchBild">${monsterSvg(artBild(li, e.art), li, art)}</div>${stempel}
       ${titel ? `<span class="buchTitel">${titel}</span>` : ""}
       <b>${n ? N(e) : "???"}</b>
-      <small>${n ? T(`${zahl(n)}× besiegt`, `defeated ${zahl(n)}×`) : T("noch nicht getroffen", "not met yet")}</small></div>`;
+      <small>${n ? T(`${zahl(n)}× besiegt`, E`defeated ${zahl(n)}×`) : T("noch nicht getroffen", "not met yet")}</small></div>`;
   }
   function zeichnen(f) {
     const offen = offeneSeiten(), li = Math.min(seite, offen - 1), L = LANDSCHAFTEN[li], g = gesamt();

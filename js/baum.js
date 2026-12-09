@@ -45,7 +45,7 @@ const sternenbaum = (() => {
         <div class="baumInfoKopf">${ICON(k.icon)}<b>${N(k)}</b><span>${T("Stufe", "Level")} ${L} / ${k.max}</span></div>
         <p>${L > 0 ? `${T("Jetzt", "Now")}: <b>${text(k, L)}</b>` : T("Noch nicht gelernt.", "Not learned yet.")}
           ${L < k.max ? `<br>${T("Nächste Stufe", "Next level")}: <b>${text(k, L + 1)}</b>` : `<br><b>${T("Ganz ausgebaut!", "Fully grown!")}</b>`}</p>
-        ${z === "zu" ? `<p class="baumHinweis">${ICON("schloss")} ${T(`Lerne zuerst „${N(vor)}“.`, `Learn “${N(vor)}” first.`)}</p>`
+        ${z === "zu" ? `<p class="baumHinweis">${ICON("schloss")} ${T(`Lerne zuerst „${N(vor)}“.`, E`Learn “${N(vor)}” first.`)}</p>`
           : L < k.max ? `<button class="knopf haupt" id="baumKauf" ${z === "kaufbar" ? "" : "disabled"}>${T("Lernen für", "Learn for")} ${ICON("bluete")} ${zahl(baumPreis(k))}</button>` : ""}
       </div>`;
     inhalt.innerHTML = `<div class="baumKopf"><span>${ICON("bluete")} <b>${zahl(S.blueten)}</b> ${T("Sternblüten", "Starblooms")}</span>

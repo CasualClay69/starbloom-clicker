@@ -129,7 +129,7 @@ const begleiter = (() => {
     const st = begleiterStand();
     st.ei = { li, noch: EI_SCHLUEPFEN }; st.ohneEi = 0;
     S.stat.eier = (S.stat.eier || 0) + 1;
-    ui.meldung(`${ICON("ei")}<span>${T(`<b>Ein Ei!</b> Es schlüpft nach ${EI_SCHLUEPFEN} Monstern.`, `<b>An egg!</b> It hatches after ${EI_SCHLUEPFEN} monsters.`)}</span>`, "gut stickerMeldung");
+    ui.meldung(`${ICON("ei")}<span>${T(`<b>Ein Ei!</b> Es schlüpft nach ${EI_SCHLUEPFEN} Monstern.`, E`<b>An egg!</b> It hatches after ${EI_SCHLUEPFEN} monsters.`)}</span>`, "gut stickerMeldung");
     ton.frei(); zeigen();
   }
   // nach jedem besiegten Monster (aus besiegt() in spiel.js)
@@ -158,7 +158,7 @@ const begleiter = (() => {
     if (!$("overlay")) {
       ui.fenster(`${ICON("ei")} ${T("Geschlüpft!", "Hatched!")}`,
         `<div class="schluepfBild">${begleiterSvg(t)}</div>
-         <p class="schluepfText">${T(`Juhu! <b>${N(t)}</b> ist geschlüpft!`, `Hooray! <b>${N(t)}</b> has hatched!`)}</p>
+         <p class="schluepfText">${T(`Juhu! <b>${N(t)}</b> ist geschlüpft!`, E`Hooray! <b>${N(t)}</b> has hatched!`)}</p>
          <p class="schluepfBonus">${ICON("pfote")} ${T(t.textDe, t.textEn)} · ${T("haut mit der Pfote mit zu", "joins in with paw swipes")}</p>`,
         st.aktiv === t.id ? undefined : [[T("Später", "Later"), ui.fensterZu], [T("Mitnehmen!", "Take along!"), () => { waehlen(t.id); ui.fensterZu(); }, "haupt"]]);
     }
@@ -197,7 +197,7 @@ const begleiter = (() => {
       nest.querySelector(".nestZahl").textContent = st.ei.noch;
       nest.style.setProperty("--anteil", 1 - st.ei.noch / EI_SCHLUEPFEN);
       nest.classList.toggle("wackelt", st.ei.noch <= 10);
-      nest.title = T(`Noch ${st.ei.noch} Monster bis zum Schlüpfen`, `${st.ei.noch} more monsters until it hatches`);
+      nest.title = T(`Noch ${st.ei.noch} Monster bis zum Schlüpfen`, E`${st.ei.noch} more monsters until it hatches`);
       nest.setAttribute("aria-label", nest.title);
     } else if (nest) nest.remove();
     knopf();
@@ -211,7 +211,7 @@ const begleiter = (() => {
   function oeffnen() {
     const st = begleiterStand(), n = begleiterAnzahl();
     const nest = st.ei
-      ? `<div class="nestBox"><div class="nestBild">${eiSvg(st.ei.li)}</div><div><b>${T("Ein Ei im Nest!", "An egg in the nest!")}</b><br>${T(`Noch <b>${st.ei.noch}</b> Monster, dann schlüpft es.`, `<b>${st.ei.noch}</b> more monsters, then it hatches.`)}
+      ? `<div class="nestBox"><div class="nestBild">${eiSvg(st.ei.li)}</div><div><b>${T("Ein Ei im Nest!", "An egg in the nest!")}</b><br>${T(`Noch <b>${st.ei.noch}</b> Monster, dann schlüpft es.`, E`<b>${st.ei.noch}</b> more monsters, then it hatches.`)}
           <div class="nestBalken"><span style="width:${(1 - st.ei.noch / EI_SCHLUEPFEN) * 100}%"></span></div></div></div>`
       : `<div class="nestBox leer"><div class="nestBild">${ICON("ei")}</div><div>${n >= BEGLEITER.length ? T("Du hast alle Begleiter gefunden!", "You found all companions!") : T("Kein Ei im Nest. Wächter lassen manchmal eins fallen.", "No egg in the nest. Guardians sometimes drop one.")}</div></div>`;
     const karten = BEGLEITER.map(t => {
@@ -219,7 +219,7 @@ const begleiter = (() => {
       return `<div class="begleiterKarte${hat ? "" : " unbekannt"}${dabei ? " dabei" : ""}">
         <div class="begleiterBild">${begleiterSvg(t)}</div>
         <b>${hat ? N(t) : "???"}</b>
-        <small>${hat ? T(t.textDe, t.textEn) : T(`Zu Hause: ${N(LANDSCHAFTEN[t.li])}`, `Home: ${N(LANDSCHAFTEN[t.li])}`)}</small>
+        <small>${hat ? T(t.textDe, t.textEn) : T(`Zu Hause: ${N(LANDSCHAFTEN[t.li])}`, E`Home: ${N(LANDSCHAFTEN[t.li])}`)}</small>
         ${hat ? (dabei ? `<span class="dabeiMarke">${ICON("haken")} ${T("Dabei!", "With you!")}</span>` : `<button class="knopf klein" data-id="${t.id}">${T("Mitnehmen", "Take along")}</button>`) : ""}
       </div>`;
     }).join("");

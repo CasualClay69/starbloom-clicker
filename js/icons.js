@@ -99,3 +99,17 @@ function ICON(name, klasse = "") {
   const f = ICONS[name]; if (!f) return "";
   return `<svg class="ic ${klasse}" viewBox="0 0 32 32" aria-hidden="true">${f("ic" + (++iconNr))}</svg>`;
 }
+
+// Landesfahnen für die Sprachwahl (gezeichnet, weil Windows keine Flaggen-Emojis kann)
+const FLAGGEN = {
+  de: `<svg viewBox="0 0 5 3" aria-hidden="true"><path d="M0 0h5v1H0z" fill="#000"/><path d="M0 1h5v1H0z" fill="#DD0000"/><path d="M0 2h5v1H0z" fill="#FFCE00"/></svg>`,
+  en: `<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fUk"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="fUk2"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath>
+    <g clip-path="url(#fUk)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/>
+    <path d="M0 0l60 30m0-30L0 30" clip-path="url(#fUk2)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/>
+    <path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg>`,
+  zh: `<svg viewBox="0 0 30 20" aria-hidden="true"><path d="M0 0h30v20H0z" fill="#EE1C25"/><path fill="#FFFF00" d="M5.00 2.00L5.67 4.07L7.85 4.07L6.09 5.35L6.76 7.43L5.00 6.15L3.24 7.43L3.91 5.35L2.15 4.07L4.33 4.07ZM9.14 2.51L9.62 1.97L9.25 1.34L9.91 1.63L10.39 1.08L10.33 1.80L11.00 2.09L10.29 2.25L10.22 2.97L9.85 2.35ZM11.01 4.14L11.66 3.82L11.56 3.10L12.07 3.62L12.72 3.30L12.38 3.95L12.88 4.47L12.17 4.34L11.83 4.99L11.73 4.27ZM11.04 6.73L11.76 6.70L11.96 6.00L12.21 6.68L12.94 6.66L12.37 7.10L12.62 7.79L12.01 7.38L11.44 7.83L11.64 7.13ZM9.22 8.38L9.90 8.63L10.35 8.06L10.32 8.79L11.00 9.05L10.30 9.24L10.26 9.96L9.87 9.36L9.16 9.55L9.62 8.98Z"/></svg>`,
+  ru: `<svg viewBox="0 0 3 2" aria-hidden="true"><path d="M0 0h3v2H0z" fill="#fff"/><path d="M0 .667h3v1.333H0z" fill="#0039A6"/><path d="M0 1.333h3V2H0z" fill="#D52B1E"/></svg>`,
+  es: `<svg viewBox="0 0 3 2" aria-hidden="true"><path d="M0 0h3v2H0z" fill="#AA151B"/><path d="M0 .5h3v1H0z" fill="#F1BF00"/></svg>`,
+  pt: `<svg viewBox="0 0 100 70" aria-hidden="true"><path d="M0 0h100v70H0z" fill="#009C3B"/><path d="M50 7L92 35L50 63L8 35z" fill="#FFDF00"/><circle cx="50" cy="35" r="17.5" fill="#002776"/>
+    <path d="M33.2 31.5c11-2.6 23.6-.6 33.4 5.6l-.6 2.8c-9.6-6-21.6-8-32.6-5.4z" fill="#fff"/></svg>`,
+};

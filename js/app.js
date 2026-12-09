@@ -20,7 +20,7 @@ const app = (() => {
       const v = (t.match(/APP_VERSION\s*=\s*"([^"]+)"/) || [])[1];
       const neu = (t.match(SPRACHE === "de" ? /APP_NEU\s*=\s*"([^"]*)"/ : /APP_NEU_EN\s*=\s*"([^"]*)"/) || [])[1] || "";
       if (!v || !neuer(v, APP_VERSION)) {
-        if (automatisch === "hand") ui.meldung(ICON("haken") + T(` Du hast die neueste Version (${APP_VERSION}).`, ` You have the latest version (${APP_VERSION}).`), "gut");
+        if (automatisch === "hand") ui.meldung(ICON("haken") + T(` Du hast die neueste Version (${APP_VERSION}).`, E` You have the latest version (${APP_VERSION}).`), "gut");
         return;
       }
       if (automatisch === "hand") ui.fensterZu();
@@ -30,7 +30,7 @@ const app = (() => {
       }
       if ($("overlay")) return;
       ui.fenster(`${ICON("funkel")} ${T("Neue Version!", "New version!")}`,
-        `<p>${T(`Du spielst Version ${APP_VERSION} – neu ist Version <b>${v}</b>.`, `You are playing version ${APP_VERSION} – version <b>${v}</b> is out.`)}</p>${neu ? `<p>${neu}</p>` : ""}
+        `<p>${T(`Du spielst Version ${APP_VERSION} – neu ist Version <b>${v}</b>.`, E`You are playing version ${APP_VERSION} – version <b>${v}</b> is out.`)}</p>${neu ? `<p>${neu}</p>` : ""}
          <p>${T("Dein Spielstand bleibt erhalten.", "Your progress is kept.")}</p>`,
         [[T("Später", "Later"), ui.fensterZu], [T("Jetzt aktualisieren", "Update now"), aktualisieren, "haupt"]]);
     } catch (e) { if (automatisch === "hand") ui.meldung(T("Keine Verbindung – später noch mal versuchen.", "No connection – try again later."), "schlecht"); }
@@ -38,7 +38,7 @@ const app = (() => {
   // Ladebild während des automatischen Updates
   function updateBild(v) {
     const b = el("div", "", `<div class="startMitte"><span>${ICON("bluete")}</span><b>Starbloom<small>Clicker</small></b></div>
-      <div class="startFuss">${T(`Neue Version ${v} wird geladen …`, `Loading new version ${v} …`)}</div>`);
+      <div class="startFuss">${T(`Neue Version ${v} wird geladen …`, E`Loading new version ${v} …`)}</div>`);
     b.id = "updateBild"; document.body.appendChild(b);
   }
   async function aktualisieren() {
@@ -65,9 +65,9 @@ const app = (() => {
     const liste = VERSIONEN.filter(x => !seit || neuer(x.v, seit));
     const html = liste.map((x, i) => `<div class="versionEintrag${i === 0 && seit ? " neu" : ""}">
         <h3>${T("Version", "Version")} ${x.v}<small>${new Date(x.datum + "T12:00").toLocaleDateString(ORT())}</small></h3>
-        <ul>${(SPRACHE === "de" ? x.de : x.en).map(p => `<li>${p}</li>`).join("")}</ul></div>`).join("");
+        <ul>${(SPRACHE === "de" ? x.de : x.en.map(tr)).map(p => `<li>${p}</li>`).join("")}</ul></div>`).join("");
     const f = ui.fenster(`${ICON("funkel")} ${seit ? T("Das ist neu!", "What's new!") : T("Neuigkeiten", "News")}`,
-      `${seit ? `<p>${T(`Starbloom wurde auf Version <b>${APP_VERSION}</b> aktualisiert. Dein Spielstand ist sicher.`, `Starbloom was updated to version <b>${APP_VERSION}</b>. Your progress is safe.`)}</p>` : ""}${html}`,
+      `${seit ? `<p>${T(`Starbloom wurde auf Version <b>${APP_VERSION}</b> aktualisiert. Dein Spielstand ist sicher.`, E`Starbloom was updated to version <b>${APP_VERSION}</b>. Your progress is safe.`)}</p>` : ""}${html}`,
       seit ? [[T("Alle Neuigkeiten", "All news"), () => neuigkeiten()], [T("Los geht's!", "Let's go!"), ui.fensterZu, "haupt"]] : undefined);
     f.classList.add("neuFenster");
     localStorage.setItem(GESEHEN, APP_VERSION);

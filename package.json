@@ -1,0 +1,66 @@
+{
+  "name": "starbloom-clicker",
+  "productName": "Starbloom Clicker",
+  "version": "1.8.0",
+  "description": "Starbloom Clicker – a cosy fantasy clicker. Desktop version for Steam.",
+  "main": "desktop/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "erfolge-liste": "electron . --erfolge-liste",
+    "dist": "electron-builder --win dir",
+    "steam-upload": "node steam/hochladen.mjs",
+    "sprachen": "node werkzeuge/sprachen.mjs pruefen"
+  },
+  "dependencies": {
+    "steamworks.js": "^0.4.0"
+  },
+  "devDependencies": {
+    "acorn": "^8.14.0",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0"
+  },
+  "author": "Stefan R.",
+  "build": {
+    "appId": "com.starbloomclicker.game",
+    "productName": "Starbloom Clicker",
+    "directories": {
+      "output": "../../starbloom-clicker-steam"
+    },
+    "files": [
+      "index.html",
+      "manifest.webmanifest",
+      "css/**",
+      "js/**",
+      "!js/dev.js",
+      "!js/editor.js",
+      "assets/**",
+      "icons/**",
+      "desktop/**",
+      "package.json",
+      "!node_modules/steamworks.js/dist/linux64/**",
+      "!node_modules/steamworks.js/dist/osx/**"
+    ],
+    "asarUnpack": [
+      "node_modules/steamworks.js/**"
+    ],
+    "win": {
+      "target": "dir",
+      "icon": "steam/shop/icon/starbloom-clicker.ico"
+    },
+    "electronLanguages": [
+      "en-US",
+      "de",
+      "zh-CN",
+      "ru",
+      "es",
+      "pt-BR"
+    ],
+    "extraFiles": [
+      {
+        "from": "node_modules/steamworks.js/dist/win64/steam_api64.dll",
+        "to": "steam_api64.dll"
+      }
+    ]
+  }
+}

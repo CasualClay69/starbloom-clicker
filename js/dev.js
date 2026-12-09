@@ -50,7 +50,7 @@ const dev = (() => {
     ["Gebiet", "Nächster Wächter", () => gebiet(Math.ceil((S.zone + 1) / REGEL.bossAlle) * REGEL.bossAlle)],
     ["Gebiet", "Monster besiegen", () => { if (M && !M.tot) { M.leben = 0; besiegt(); } }],
     ["Gebiet", "Schatzwichtel holen", () => { neuesMonster(); M.schatz = true; M.name = T("Schatzwichtel", "Treasure Sprite"); ui.monsterNeu(); }],
-    ["Gebiet", "Glitzer-Monster holen", () => { neuesMonster(); if (M.boss) return "Hier steht ein Wächter – erst ein anderes Gebiet wählen"; M.glitzer = true; M.schatz = false; M.name = T("Glitzer-", "Glitter ") + N(LANDSCHAFTEN[M.li].monster[M.art] ? { de: LANDSCHAFTEN[M.li].monster[M.art][0], en: LANDSCHAFTEN[M.li].monster[M.art][1] } : { de: "?", en: "?" }); M.bild = artBild(M.li, M.art); ui.monsterNeu(); }],
+    ["Gebiet", "Glitzer-Monster holen", () => { neuesMonster(); if (M.boss) return "Hier steht ein Wächter – erst ein anderes Gebiet wählen"; M.glitzer = true; M.schatz = false; M.name = "✦ " + N(LANDSCHAFTEN[M.li].monster[M.art] ? { de: LANDSCHAFTEN[M.li].monster[M.art][0], en: LANDSCHAFTEN[M.li].monster[M.art][1] } : { de: "?", en: "?" }); M.bild = artBild(M.li, M.art); ui.monsterNeu(); }],
     ["Gebiet", "Sternenreise jetzt", () => { if (reiseBlueten() > 0) sternenreise(); else return "Noch keine Blüten (erst ab Gebiet " + (REGEL.staubAb + 1) + ")"; }],
     ["Helden", "Alle Helden + 10", () => heldenPlus(10)],
     ["Helden", "Alle Helden + 100", () => heldenPlus(100)],

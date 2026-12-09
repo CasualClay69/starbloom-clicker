@@ -3,6 +3,8 @@
 const fs = require("fs"), path = require("path");
 global.S = { stat: {}, stufen: [0] };
 global.zahl = n => n.toLocaleString("de-DE");
+global.tr = x => x;
+global.E = (teile, ...werte) => teile.reduce((s, t, i) => s + t + (i < werte.length ? werte[i] : ""), "");   // englische Vorlage (js/basis.js)
 const code = fs.readFileSync(path.join(__dirname, "..", "js", "sticker.js"), "utf8").split("function stickerAnzahl")[0];
 const { STICKER } = new Function(code + "; return { STICKER };")();
 const feld = t => `"${String(t).replace(/"/g, '""')}"`;

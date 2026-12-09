@@ -14,17 +14,17 @@ const AUFTRAG_EI = 20;           // „Ei wärmen“: so viele Monster weniger b
 
 // wert: Zähler, der steigen soll · n: Grundmenge (wächst mit der Zahl erledigter Aufträge) · geht: nur anbieten, wenn möglich
 const AUFTRAG_ARTEN = [
-  { id: "kills", icon: "schwert", n: 40, wert: () => S.stat.kills, de: n => `Besiege ${zahl(n)} Monster`, en: n => `Defeat ${zahl(n)} monsters` },
-  { id: "klicks", icon: "faust", n: 150, wert: () => S.stat.klicks, de: n => `Tippe ${zahl(n)}-mal aufs Monster`, en: n => `Tap the monster ${zahl(n)} times` },
-  { id: "waechter", icon: "krone", n: 2, max: 4, wert: () => S.stat.bosse, de: n => `Besiege ${n} Wächter`, en: n => `Defeat ${n} guardians` },
+  { id: "kills", icon: "schwert", n: 40, wert: () => S.stat.kills, de: n => `Besiege ${zahl(n)} Monster`, en: n => E`Defeat ${zahl(n)} monsters` },
+  { id: "klicks", icon: "faust", n: 150, wert: () => S.stat.klicks, de: n => `Tippe ${zahl(n)}-mal aufs Monster`, en: n => E`Tap the monster ${zahl(n)} times` },
+  { id: "waechter", icon: "krone", n: 2, max: 4, wert: () => S.stat.bosse, de: n => `Besiege ${n} Wächter`, en: n => E`Defeat ${n} guardians` },
   { id: "schatz", icon: "klee", n: 1, max: 2, wert: () => S.stat.schaetze,
-    de: n => n === 1 ? "Fange einen Schatzwichtel" : `Fange ${n} Schatzwichtel`, en: n => n === 1 ? "Catch a treasure sprite" : `Catch ${n} treasure sprites` },
+    de: n => n === 1 ? "Fange einen Schatzwichtel" : `Fange ${n} Schatzwichtel`, en: n => n === 1 ? tr("Catch a treasure sprite") : E`Catch ${n} treasure sprites` },
   { id: "faehig", icon: "sternschnuppe", n: 2, max: 4, wert: () => S.stat.faehigGenutzt || 0, geht: () => FAEHIGKEITEN.some(faehigFrei),
-    de: n => `Setze ${n}-mal eine Fähigkeit ein`, en: n => `Use a skill ${n} times` },
-  { id: "stufen", icon: "schild", n: 20, wert: () => S.stat.stufenGekauft || 0, de: n => `Kaufe ${zahl(n)} Heldenstufen`, en: n => `Buy ${zahl(n)} hero levels` },
+    de: n => `Setze ${n}-mal eine Fähigkeit ein`, en: n => E`Use a skill ${n} times` },
+  { id: "stufen", icon: "schild", n: 20, wert: () => S.stat.stufenGekauft || 0, de: n => `Kaufe ${zahl(n)} Heldenstufen`, en: n => E`Buy ${zahl(n)} hero levels` },
   { id: "ups", icon: "funkel", n: 2, max: 3, wert: () => S.stat.upsGekauft || 0, geht: () => HELDEN.some((h, i) => h.ups.some((u, j) => !upAktiv(i, j))),
-    de: n => `Kaufe ${n} Verbesserungen`, en: n => `Buy ${n} upgrades` },
-  { id: "gebiete", icon: "flagge", n: 4, max: 8, wert: () => S.stat.gebieteFrei || 0, de: n => `Schalte ${n} neue Gebiete frei`, en: n => `Unlock ${n} new zones` },
+    de: n => `Kaufe ${n} Verbesserungen`, en: n => E`Buy ${n} upgrades` },
+  { id: "gebiete", icon: "flagge", n: 4, max: 8, wert: () => S.stat.gebieteFrei || 0, de: n => `Schalte ${n} neue Gebiete frei`, en: n => E`Unlock ${n} new zones` },
 ];
 
 function auftragStand() {
@@ -87,13 +87,13 @@ const auftraege = (() => {
     let text;
     if (a.lohn === "blueten") {
       const b = bluetenLohn(); S.blueten += b; S.stat.bluetenGesamt = (S.stat.bluetenGesamt || 0) + b;
-      text = T(`+${zahl(b)} Sternblüten`, `+${zahl(b)} Starblooms`);
+      text = T(`+${zahl(b)} Sternblüten`, E`+${zahl(b)} Starblooms`);
     } else if (a.lohn === "ei" && begleiterStand().ei) {
       const ei = begleiterStand().ei; ei.noch = Math.max(1, ei.noch - AUFTRAG_EI); begleiter.zeigen();
-      text = T(`Das Ei ist schön warm – noch ${ei.noch} Monster!`, `The egg is nice and warm – ${ei.noch} more monsters!`);
+      text = T(`Das Ei ist schön warm – noch ${ei.noch} Monster!`, E`The egg is nice and warm – ${ei.noch} more monsters!`);
     } else {
       const g = goldLohn(); S.gold += g; S.stat.gold += g;
-      text = T(`+${zahl(g)} Gold`, `+${zahl(g)} gold`);
+      text = T(`+${zahl(g)} Gold`, E`+${zahl(g)} gold`);
     }
     st.erledigt++; S.stat.auftraege = (S.stat.auftraege || 0) + 1;
     st.liste[i] = { pause: Date.now() + AUFTRAG_PAUSE * 1000 };
@@ -137,7 +137,7 @@ const auftraege = (() => {
     f.querySelector(".fensterInhalt").innerHTML = `<div class="auftragKopf"><div class="auftragPippa">${heldSvg(HELDEN[0])}</div>
         <p>${T("Hilfst du mir? Für jeden Auftrag gibt es eine Belohnung!", "Will you help me? Every task has a reward!")}</p></div>
       <div class="auftragListe">${st.liste.map(karte).join("")}</div>
-      <p class="hinweis">${st.erledigt === 1 ? T("Schon 1 Auftrag erledigt.", "1 task done so far.") : T(`Schon ${zahl(st.erledigt)} Aufträge erledigt.`, `${zahl(st.erledigt)} tasks done so far.`)}</p>`;
+      <p class="hinweis">${st.erledigt === 1 ? T("Schon 1 Auftrag erledigt.", "1 task done so far.") : T(`Schon ${zahl(st.erledigt)} Aufträge erledigt.`, E`${zahl(st.erledigt)} tasks done so far.`)}</p>`;
   }
   function tippen(e) {
     const b = e.target.closest("[data-abholen], [data-tauschen]"); if (!b) return;

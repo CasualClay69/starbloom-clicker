@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Starbloom Clicker – Steam-Bilder</title>
+<!-- Baut die Steam-Shop-Bilder aus den Zeichnungen des Spiels (Landschaft, Helden, Monster, Begleiter).
+     Fotografiert werden sie mit: node steam/shop/fotografiere.mjs   (Format wählen: baue("header") usw., siehe FORMATE) -->
+<link rel="stylesheet" href="../../css/stil.css">
+<style>
+  html, body { margin: 0; background: transparent !important; overflow: hidden; }
+  body::before, body::after { display: none !important; }
+  #k { position: relative; overflow: hidden; font-family: "Fredoka", system-ui, sans-serif; }
+  #k > * { position: absolute; }
+  .bg { inset: 0; }
+  .bg svg { width: 100%; height: 100%; display: block; }
+  .bg .wolke { animation: none !important; }
+  .schleier { inset: 0; background: radial-gradient(ellipse at var(--lx, 30%) var(--ly, 45%), rgba(255, 246, 252, .78) 0%, rgba(255, 246, 252, .35) 32%, rgba(255, 246, 252, 0) 60%); }
+  .ding { transform: translate(-50%, -100%); }
+  .ding svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .held { filter: drop-shadow(0 .6vmin 0 rgba(59, 35, 64, .25)); }
+  .rund { border-radius: 50%; background: #fff; border: .5vmin solid #3b2340; overflow: hidden; box-shadow: 0 .8vmin 0 rgba(59, 35, 64, .25); }
+  .rund svg { transform: scale(1.06); }
+  .schatten { transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(rgba(59, 35, 64, .28), rgba(59, 35, 64, 0) 70%); }
+  .logo2 { transform: translate(-50%, -50%); display: flex; align-items: center; gap: .25em; white-space: nowrap; }
+  .logo2 .bl { width: 1.55em; height: 1.55em; filter: drop-shadow(0 .06em .06em rgba(217, 70, 138, .4)); flex: none; }
+  .logo2 .bl svg { width: 100%; height: 100%; }
+  .logo2 .tx { display: flex; flex-direction: column; line-height: .84; font-weight: 700; color: #ff7eb6; -webkit-text-stroke: .16em #3b2340; paint-order: stroke fill; letter-spacing: .02em; filter: drop-shadow(0 .07em 0 rgba(59, 35, 64, .35)); }
+  .logo2 .tx b { font-size: .52em; color: #ffd23f; letter-spacing: .2em; margin-left: .12em; margin-top: .08em; }
+  .muenze { transform: translate(-50%, -50%); }
+  .muenze svg { width: 100%; height: 100%; filter: drop-shadow(0 .4vmin 0 rgba(59, 35, 64, .2)); }
+  .zahl2 { transform: translate(-50%, -50%) rotate(-6deg); font-weight: 700; color: #fff; -webkit-text-stroke: .14em #3b2340; paint-order: stroke fill; filter: drop-shadow(0 .06em 0 rgba(59, 35, 64, .35)); display: flex; align-items: center; gap: .15em; }
+  .zahl2.gold { color: #ffd23f; }
+  .zahl2 svg { width: 1em; height: 1em; }
+  .funkel { transform: translate(-50%, -50%); color: #fff; }
+  .funkel svg { width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div id="k"></div>
+<script src="../../js/version.js"></script>
+<script src="../../js/basis.js"></script>
+<script src="../../js/formeln.js"></script>
+<script src="../../js/daten.js"></script>
+<script src="../../js/icons.js"></script>
+<script src="../../js/grafik.js"></script>
+<script src="../../js/begleiter.js"></script>
+<script>
+"use strict";
+// Steam-Formate. Positionen: x/y als Anteil von Breite/Höhe (y = Fußpunkt), g = Größe als Anteil der Höhe.
+// held: Index in HELDEN · monster: [seed, landschaft, art] · tier: Begleiter-Index
+const FORMATE = {
+  header:   { W: 920,  H: 430,  land: 0, logo: { x: .29, y: .36, g: .19 }, licht: ["28%", "38%"],
+    dinge: [["tier", 3, .14, .97, .22], ["monster", [3, 0, "wache"], .71, .8, .78], ["held", 0, .45, .97, .32], ["held", 1, .93, .99, .27]],
+    zahlen: [["-128", .7, .12, .085], ["-64", .92, .38, .065], ["+1.2K", .5, .58, .055, "gold"]],
+    muenzen: [[.56, .8, .05], [.97, .1, .06], [.08, .66, .05]] },
+  small:    { W: 462,  H: 174,  land: 0, logo: { x: .5, y: .5, g: .3 }, licht: ["50%", "50%"], dinge: [], muenzen: [[.07, .25, .16], [.94, .3, .15]] },
+  main:     { W: 1232, H: 706,  land: 0, logo: { x: .29, y: .27, g: .14 }, licht: ["29%", "28%"],
+    dinge: [["monster", [3, 0, "wache"], .68, .8, .7], ["tier", 3, .44, .95, .2], ["held", 0, .26, .97, .3], ["held", 1, .08, .99, .22], ["held", 2, .93, .99, .24]],
+    zahlen: [["-128", .56, .22, .08], ["-64", .84, .3, .06], ["+1.2K", .6, .5, .05, "gold"]],
+    muenzen: [[.5, .6, .05], [.95, .1, .05], [.12, .55, .045]] },
+  vertical: { W: 748,  H: 896,  land: 0, logo: { x: .5, y: .14, g: .1 }, licht: ["50%", "16%"],
+    dinge: [["monster", [3, 0, "wache"], .5, .72, .5], ["held", 0, .78, .985, .24], ["held", 1, .22, .985, .22], ["tier", 3, .5, .985, .15]],
+    zahlen: [["-128", .24, .34, .055], ["-64", .8, .4, .045], ["+1.2K", .7, .3, .04, "gold"]],
+    muenzen: [[.1, .45, .045], [.9, .52, .04]] },
+  library:  { W: 600,  H: 900,  land: 0, logo: { x: .5, y: .13, g: .082 }, licht: ["50%", "14%"],
+    dinge: [["monster", [3, 0, "wache"], .5, .74, .5], ["held", 0, .77, .985, .22], ["held", 1, .23, .985, .2], ["tier", 3, .5, .985, .14]],
+    zahlen: [["-128", .22, .34, .05], ["-64", .8, .4, .04], ["+1.2K", .7, .3, .035, "gold"]],
+    muenzen: [[.1, .46, .04], [.9, .53, .04]] },
+  hero:     { W: 3840, H: 1240, land: 0, logo: null, licht: ["50%", "50%"],
+    dinge: [["monster", [9, 0, "normal"], .2, .84, .4], ["monster", [5, 0, "normal"], .8, .84, .42], ["monster", [3, 0, "wache"], .5, .8, .64], ["tier", 3, .62, .95, .2], ["tier", 0, .38, .95, .17], ["held", 0, .7, .97, .3], ["held", 1, .3, .97, .27]],
+    muenzen: [[.4, .5, .07], [.6, .55, .06], [.72, .22, .07], [.27, .25, .06]] },
+  hintergrund: { W: 1438, H: 810, land: 0, logo: null, ruhig: true, dinge: [], muenzen: [] },
+  logo:     { W: 1280, H: 720, nurLogo: true, logo: { x: .5, y: .5, g: .3 } },
+};
+
+function baue(name) {
+  const f = FORMATE[name], k = document.getElementById("k"), { W, H } = f;
+  k.style.width = W + "px"; k.style.height = H + "px";
+  let s = "";
+  if (!f.nurLogo) {
+    s += `<div class="bg">${landschaftSvg(f.land)}</div>`;
+    if (f.ruhig) s += `<div class="schleier" style="background: rgba(255,246,252,.35)"></div>`;
+    else s += `<div class="schleier" style="--lx:${f.licht[0]};--ly:${f.licht[1]}"></div>`;
+    for (const [art, was, x, y, g] of f.dinge) {
+      const b = g * H, links = x * W, oben = y * H;
+      s += `<div class="schatten" style="left:${links}px;top:${oben - b * .04}px;width:${b * .7}px;height:${b * .14}px"></div>`;
+      const svg = art === "monster" ? monsterSvg(...was) : art === "held" ? heldSvg(HELDEN[was], true) : begleiterSvg(BEGLEITER[was]);
+      s += `<div class="ding ${art === "held" ? "held rund" : art}" style="left:${links}px;top:${oben}px;width:${b}px;height:${b}px${art === "held" ? `;transform:translate(-50%,-100%)` : ""}">${svg}</div>`;
+    }
+    for (const [t, x, y, g, art] of f.zahlen || []) s += `<div class="zahl2${art ? " " + art : ""}" style="left:${x * W}px;top:${y * H}px;font-size:${g * H}px">${art === "gold" ? ICON("muenze") : ""}${t}</div>`;
+    for (const [x, y, g] of f.muenzen) s += `<div class="muenze" style="left:${x * W}px;top:${y * H}px;width:${g * H}px;height:${g * H}px">${ICON("muenze")}</div>`;
+  }
+  if (f.logo) s += `<div class="logo2" style="left:${f.logo.x * W}px;top:${f.logo.y * H}px;font-size:${f.logo.g * H}px"><span class="bl">${ICON("bluete")}</span><span class="tx">Starbloom<b>CLICKER</b></span></div>`;
+  k.innerHTML = s;
+  return true;
+}
+baue(location.hash.slice(1) || "header");
+</script>
+</body>
+</html>

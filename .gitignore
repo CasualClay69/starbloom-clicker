@@ -4,3 +4,9 @@ werkzeuge/bild-*.png
 node_modules/
 qr-code.png
 qr-code.svg
+steam/sdk/
+steam/shop/gifs/
+steam/shop/beschreibung-bilder/
+steam/shop/screenshots/
+steam/erfolge-bilder/
+steam/import/

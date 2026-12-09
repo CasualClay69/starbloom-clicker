@@ -2,13 +2,16 @@
 //  VERSION – bei jeder Änderung hochzählen (sonst bekommen Spieler die neuen Dateien nicht).
 //  Neue Version: APP_VERSION, APP_NEU, APP_NEU_EN ändern UND oben in VERSIONEN einen Eintrag ergänzen.
 // =====================================================
-const APP_VERSION = "1.7";
+const APP_VERSION = "1.8";
 // Kurz, was neu ist (steht im Update-Fenster älterer Versionen). Keine Anführungszeichen im Text.
-const APP_NEU = "Neu: Glitzer-Monster! Ganz selten funkelt ein Monster – fang es für dein Sammelbuch.";
-const APP_NEU_EN = "New: glitter monsters! Very rarely a monster sparkles – catch it for your collection book.";
+const APP_NEU = "Neu: Starbloom spricht jetzt 6 Sprachen! In den Optionen wählst du deine Sprache per Flagge.";
+const APP_NEU_EN = "New: Starbloom now speaks 6 languages! Pick yours with a flag in the options.";
 
 // Alle Versionen, die neueste zuerst (Optionen → Neuigkeiten)
 const VERSIONEN = [
+  { v: "1.8", datum: "2026-12-09",
+    de: ["Starbloom spricht jetzt 6 Sprachen: Deutsch, Englisch, Chinesisch, Russisch, Spanisch und Portugiesisch.", "In den Optionen wählst du deine Sprache mit einer Flagge."],
+    en: ["Starbloom now speaks 6 languages: German, English, Chinese, Russian, Spanish and Portuguese.", "Pick your language in the options with a flag."] },
   { v: "1.7", datum: "2026-12-09",
     de: ["Glitzer-Monster: Ganz selten funkelt ein Monster. Es bringt viel Gold und bekommt einen Glitzer-Stempel im Sammelbuch.", "Neue Sticker-Reihe „Glitzerjagd“.", "Neuigkeiten zum Nachlesen in den Optionen.", "Updates werden beim Spielstart automatisch geladen.", "Pippas Brett hängt jetzt neben dem Gebietsnamen und verdeckt deinen Begleiter nicht mehr."],
     en: ["Glitter monsters: very rarely a monster sparkles. It drops lots of gold and gets a glitter stamp in the collection book.", "New sticker row “Glitter Hunt”.", "Read all news in the options.", "Updates now load automatically when the game starts.", "Pippa's board now hangs next to the zone name and no longer hides your companion."] },
