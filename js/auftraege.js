@@ -1,7 +1,7 @@
 "use strict";
 // =====================================================
 //  STARBLOOM CLICKER – Pippas Aufträge
-//  Auf Pippas Brett (oben links auf der Bühne) hängen drei kleine Aufträge. Geschafft → abholen → Belohnung:
+//  Auf Pippas Brett (links neben dem Gebietsnamen) hängen drei kleine Aufträge. Geschafft → abholen → Belohnung:
 //  Gold, Sternblüten (ab Gebiet staubAb + 1) oder „Ei wärmen“ (das Ei im Nest schlüpft früher).
 //  Danach überlegt sich Pippa ein paar Minuten lang einen neuen Auftrag.
 //  Balancing: reise-sim.js rechnet mit etwa 12 Aufträgen pro Stunde (AUFTRAG_ANTEIL muss dort gleich sein).
@@ -153,7 +153,7 @@ const auftraege = (() => {
     zuletzt = ""; offen = true; S.stat.auftragOffen = (S.stat.auftragOffen || 0) + 1;
     zeichnen();
   }
-  // Brett auf der Bühne (oben links), mit Zahl der fertigen Aufträge
+  // Brett auf der Bühne (links neben dem Gebietsnamen), mit Zahl der fertigen Aufträge
   function knopf() {
     let k = $("auftragBrett");
     if (!frei()) { if (k) k.remove(); return; }
@@ -161,8 +161,9 @@ const auftraege = (() => {
       k = el("button", "", brettSvg() + `<span class="brettZahl"></span>`); k.id = "auftragBrett";
       k.title = T("Pippas Aufträge", "Pippa's Tasks"); k.setAttribute("aria-label", k.title);
       k.onpointerdown = e => e.stopPropagation(); k.onclick = oeffnen;
-      $("monsterFlaeche").appendChild(k);
+      $("buehne").appendChild(k);
     }
+    k.style.top = $("gebietName").offsetTop + "px";   // neben dem Gebietsnamen, nicht über Begleiter und Monster
     const n = auftraegeFertig();
     k.querySelector(".brettZahl").textContent = n;
     k.classList.toggle("fertig", n > 0);

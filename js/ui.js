@@ -186,10 +186,11 @@ const ui = (() => {
   // ---------- Monster ----------
   function monsterNeu() {
     const m = $("monster");
-    m.className = "monster kommt" + (M.boss ? " boss" : "") + (M.ober ? " ober" : "") + (M.schatz ? " schatz" : "");
-    m.innerHTML = monsterSvg(M.bild, M.li, M.ober ? "boss" : M.boss ? "wache" : M.schatz ? "schatz" : "normal");
+    m.className = "monster kommt" + (M.boss ? " boss" : "") + (M.ober ? " ober" : "") + (M.schatz ? " schatz" : "") + (M.glitzer ? " glitzer" : "");
+    m.innerHTML = monsterSvg(M.bild, M.li, M.ober ? "boss" : M.boss ? "wache" : M.schatz ? "schatz" : "normal") + (M.glitzer ? glitzerFunken() : "");
     $("monsterName").textContent = M.name;
-    $("monsterName").className = M.boss ? "boss" : M.schatz ? "schatz" : "";
+    $("monsterName").className = M.boss ? "boss" : M.schatz ? "schatz" : M.glitzer ? "glitzer" : "";
+    if (M.glitzer) { meldung(ICON("funkel") + T(" Ein Glitzer-Monster! Schnapp es dir!", " A glitter monster! Catch it!"), "gut"); ton.frei(); }
     $("bossUhr").classList.toggle("an", M.boss);
     landschaft(); lebenZeigen(); fortschritt();
   }
@@ -206,6 +207,7 @@ const ui = (() => {
   }
   function monsterBesiegt(gold) {
     const m = $("monster"); m.classList.add("weg");
+    if (M.glitzer) meldung(`${ICON("funkel")}<span>${T(`<b>Glitzer gefangen!</b> +${zahl(gold)} Gold · neuer Stempel im Sammelbuch`, `<b>Glitter caught!</b> +${zahl(gold)} gold · new stamp in your book`)}</span>`, "gut stickerMeldung");
     wolke();
     ton.besiegt();
     muenzen(gold, M.schatz || M.boss ? 10 : 4);
@@ -342,7 +344,8 @@ const ui = (() => {
       <div class="optZeile"><span>${T("Töne", "Sound")}</span><button class="knopf klein rund" id="tonKnopf">${ICON(S.ton ? "ton" : "stumm")}</button></div>
       <div class="optZeile"><span>${T("Einführung", "Tutorial")}</span><button class="knopf klein" id="einfKnopf">${T("Neu starten", "Restart")}</button></div>
       ${S.stat.ende ? `<div class="optZeile"><span>${T("Urkunde", "Certificate")}</span><button class="knopf klein" id="urkKnopf">${ICON("regenbogen")} ${T("Ansehen", "View")}</button></div>` : ""}
-      <div class="optZeile"><span>${T("Version", "Version")}</span><span>${APP_VERSION} <button class="knopf klein" onclick="app.updatePruefen()">${T("Nach Update suchen", "Check for update")}</button></span></div>
+      <div class="optZeile"><span>${T("Neuigkeiten", "News")}</span><button class="knopf klein" onclick="app.neuigkeiten()">${ICON("funkel")} ${T("Was ist neu?", "What's new?")}</button></div>
+      <div class="optZeile"><span>${T("Version", "Version")}</span><span>${APP_VERSION} <button class="knopf klein" onclick="app.updatePruefen('hand')">${T("Nach Update suchen", "Check for update")}</button></span></div>
       <h3>${T("Statistik", "Statistics")}</h3>
       <div class="statListe">
         <span>${T("Klicks", "Clicks")}</span><b>${zahl(s.klicks)}</b>

@@ -603,7 +603,7 @@ input[type="number"], input[type="text"], textarea { cursor: text; }
 @keyframes handyDrehen { 0%, 25% { transform: rotate(-90deg); } 55%, 100% { transform: rotate(0); } }
 
 /* ---------- Startbild ---------- */
-#startBild { position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; align-items: center; justify-content: center;
+#startBild, #updateBild { position: fixed; inset: 0; z-index: 300; display: flex; flex-direction: column; align-items: center; justify-content: center;
   background: radial-gradient(ellipse at 50% 35%, #fff 0, #ffe1f0 45%, #f3dcff 100%); transition: opacity 0.45s, visibility 0.45s; }
 #startBild.weg { opacity: 0; visibility: hidden; }
 .startMitte { display: flex; flex-direction: column; align-items: center; gap: 6px; animation: startHuepf 0.7s cubic-bezier(.25, 1.6, .5, 1); }
@@ -738,7 +738,7 @@ input[type="number"], input[type="text"], textarea { cursor: text; }
 }
 
 /* ---------- Pippas Aufträge ---------- */
-#auftragBrett { position: absolute; z-index: 4; top: 2%; left: 4%; width: clamp(58px, 10vh, 86px); aspect-ratio: 1; padding: 0; border: 0; background: none; touch-action: manipulation; transform-origin: 50% 95%; }
+#auftragBrett { position: absolute; z-index: 5; top: 60px; left: 3%; width: clamp(56px, 9vh, 80px); aspect-ratio: 1; padding: 0; border: 0; background: none; touch-action: manipulation; transform-origin: 50% 95%; }
 #auftragBrett svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 4px 4px rgba(59, 35, 64, 0.2)); }
 #auftragBrett:hover { filter: brightness(1.05); }
 #auftragBrett .brettZahl { display: none; position: absolute; top: -6px; right: -6px; min-width: 28px; height: 28px; padding: 0 6px; border-radius: 999px; place-items: center;
@@ -772,7 +772,35 @@ input[type="number"], input[type="text"], textarea { cursor: text; }
 @media (max-width: 640px) and (orientation: portrait) {
   .auftragKarte { flex-wrap: wrap; }
   .auftragIcon { width: 38px; height: 38px; }
+  #auftragBrett { left: 8px; width: clamp(42px, 6.5vh, 56px); }
+  #auftragBrett .brettZahl { min-width: 22px; height: 22px; font-size: 0.75rem; top: -4px; right: -8px; }
   .auftragKarte > .knopf.haupt { width: 100%; justify-content: center; }
   .meldung.stickerMeldung { white-space: normal; border-radius: 22px; max-width: 100%; line-height: 1.25; }
 }
 @media (prefers-reduced-motion: reduce) { #auftragBrett.fertig { animation: none; } }
+
+/* ---------- Neuigkeiten ---------- */
+#updateBild { z-index: 400; }
+#updateBild .startFuss { color: var(--tinte); font-size: 1.05rem; }
+.neuFenster { width: min(100%, 560px); }
+.versionEintrag { background: #fff; border: 2px solid #ecdbe8; border-radius: 16px; padding: 10px 16px 6px; margin-top: 10px; }
+.versionEintrag.neu { border: 3px solid var(--gelb-tief); background: linear-gradient(#fffbe6, #fff); }
+.versionEintrag h3 { margin: 0; font-size: 1.1rem; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.versionEintrag h3 small { font-size: 0.8rem; font-weight: 500; color: var(--tinte-weich); }
+.versionEintrag ul { margin: 6px 0 4px; padding-left: 20px; line-height: 1.4; }
+.versionEintrag li { margin-bottom: 3px; }
+
+/* ---------- Glitzer-Monster ---------- */
+.monster.glitzer { position: relative; }
+.monster.glitzer .monsterBild { filter: hue-rotate(150deg) saturate(1.35) brightness(1.06) drop-shadow(0 0 16px rgba(255, 255, 255, 0.95)) drop-shadow(0 10px 8px rgba(59, 35, 64, 0.22));
+  animation: glitzerSchimmer 3s ease-in-out infinite; }
+@keyframes glitzerSchimmer { 50% { filter: hue-rotate(185deg) saturate(1.5) brightness(1.12) drop-shadow(0 0 22px rgba(255, 246, 176, 1)) drop-shadow(0 10px 8px rgba(59, 35, 64, 0.22)); } }
+.monster .glitzerFunken { position: absolute; inset: 0; pointer-events: none; filter: none; }
+.glitzerFunken path { transform-box: fill-box; transform-origin: center; animation: glitzerPuls 1.4s ease-in-out infinite; }
+@keyframes glitzerPuls { 0%, 100% { opacity: 0.2; scale: 0.5; } 50% { opacity: 1; scale: 1.15; } }
+#monsterName.glitzer { color: #a8ecff; }
+.glitzerStempel { position: absolute; top: 6px; right: 6px; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(#fff, #e0f4ff); border: 2.5px solid var(--tinte); box-shadow: 0 0 10px rgba(159, 230, 255, 0.9); }
+.glitzerStempel .glitzerMini { position: absolute; inset: 2px; }
+.glitzerStempel .glitzerMini svg { width: 100%; height: 100%; filter: hue-rotate(150deg) saturate(1.35) brightness(1.06); }
+.glitzerStempel > .ic { position: absolute; top: -8px; right: -8px; width: 20px; height: 20px; }
+@media (prefers-reduced-motion: reduce) { .monster.glitzer .monsterBild, .glitzerFunken path { animation: none; } }

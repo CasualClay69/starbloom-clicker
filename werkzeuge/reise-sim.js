@@ -73,7 +73,7 @@ const marken = [50, 100, 125, 150, 175, 200], gemeldet = new Set();
 let naechsteStunde = 1;
 function bericht(titel) {
   console.log(`${titel}: Rekord ${rekord}, Reisen ${reisen}, Blüten ges. ${gesamt}, Baum ${STERNENBAUM.map(k => baum[k.id] || 0).join("/")}, Monster ${Math.round(st.kills)}, Wächter ${st.bosse}, Gold ${st.gold.toExponential(1)}, ` +
-    `Ups ${st.ups}, max. Stufe ${st.maxStufe}, Helden ${st.maxHelden}, Begleiter ${tiere}${alleTiereZeit ? " (alle nach " + zeit(alleTiereZeit) + ")" : ""}, Nimmerbunt ${st.nimmerbunt}, Klicks ${Math.round(st.klicks)}, Schätze ~${Math.round(st.kills * (R.schatzChance + B.schatz))}`);
+    `Ups ${st.ups}, max. Stufe ${st.maxStufe}, Helden ${st.maxHelden}, Begleiter ${tiere}${alleTiereZeit ? " (alle nach " + zeit(alleTiereZeit) + ")" : ""}, Nimmerbunt ${st.nimmerbunt}, Klicks ${Math.round(st.klicks)}, Schätze ~${Math.round(st.kills * (R.schatzChance + B.schatz))}, Glitzer ~${Math.round((st.kills - st.bosse) * R.glitzerChance)}`);
 }
 while (t < stundenMax * 3600) {
   const d = schaden();

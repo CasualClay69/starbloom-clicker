@@ -80,10 +80,12 @@ function neuesMonster() {
   const z = S.zone, boss = istBoss(z), ober = boss && istOberwaechter(z), li = landschaftVon(z) % LANDSCHAFTEN.length, L = LANDSCHAFTEN[li];
   const schatz = !boss && Math.random() < REGEL.schatzChance + BAUM.schatz + begleiterBonus("schatz");
   const art = ober ? "boss" : boss ? "wache" : Math.floor(Math.random() * L.monster.length);
-  const name = schatz ? T("Schatzwichtel", "Treasure Sprite") : N(art === "boss" ? { de: L.boss[0], en: L.boss[1] } : art === "wache" ? { de: L.wache[0], en: L.wache[1] } : { de: L.monster[art][0], en: L.monster[art][1] });
+  const glitzer = !boss && !schatz && Math.random() < REGEL.glitzerChance;   // seltene funkelnde Farbvariante
+  let name = schatz ? T("Schatzwichtel", "Treasure Sprite") : N(art === "boss" ? { de: L.boss[0], en: L.boss[1] } : art === "wache" ? { de: L.wache[0], en: L.wache[1] } : { de: L.monster[art][0], en: L.monster[art][1] });
+  if (glitzer) name = T("Glitzer-", "Glitter ") + name;
   const bild = schatz ? Math.floor(Math.random() * 1e9) : artBild(li, art);
   const leben = monsterLeben(z);
-  M = { z, boss, ober, schatz, li, art, bild, name, leben, max: leben, bossEnde: boss ? Date.now() + bossZeit() * 1000 : 0, tot: false };
+  M = { z, boss, ober, schatz, glitzer, li, art, bild, name, leben, max: leben, bossEnde: boss ? Date.now() + bossZeit() * 1000 : 0, tot: false };
   ui.monsterNeu();
 }
 function schaden(menge, quelle) {   // quelle: "klick" | "dps" | "stern"
@@ -93,12 +95,13 @@ function schaden(menge, quelle) {   // quelle: "klick" | "dps" | "stern"
 }
 function besiegt() {
   M.tot = true;
-  const g = monsterGold(M.z, M.schatz) * goldFaktor() * (M.boss ? 1 + begleiterBonus("waechterGold") : 1);
+  const g = monsterGold(M.z, M.schatz) * goldFaktor() * (M.boss ? 1 + begleiterBonus("waechterGold") : 1) * (M.glitzer ? REGEL.glitzerGold : 1);
   S.gold += g; S.stat.gold += g; S.stat.kills++;
   if (M.boss) S.stat.bosse++;
   if (M.schatz) S.stat.schaetze++;
   const sb = M.schatz ? "schatz" : buchSchluessel(M.li, M.art);   // Sammelbuch
   S.stat.buch = S.stat.buch || {}; S.stat.buch[sb] = (S.stat.buch[sb] || 0) + 1;
+  if (M.glitzer) { S.stat.glitzer = (S.stat.glitzer || 0) + 1; S.stat.buch[sb + "-g"] = (S.stat.buch[sb + "-g"] || 0) + 1; }
   ui.monsterBesiegt(g);
   begleiter.besiegt(M);
   if (M.ober && LANDSCHAFTEN[M.li].finale) {   // Nimmerbunt, der Endgegner (Gebiet 150, 300, …)

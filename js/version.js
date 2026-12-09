@@ -1,7 +1,36 @@
 // =====================================================
 //  VERSION – bei jeder Änderung hochzählen (sonst bekommen Spieler die neuen Dateien nicht).
+//  Neue Version: APP_VERSION, APP_NEU, APP_NEU_EN ändern UND oben in VERSIONEN einen Eintrag ergänzen.
 // =====================================================
-const APP_VERSION = "1.6";
-// Kurz, was neu ist (steht im Update-Fenster). Keine Anführungszeichen im Text.
-const APP_NEU = "Neu: Pippas Aufträge! Auf ihrem Brett hängen kleine Aufgaben – mit Gold, Sternblüten und warmen Eiern als Belohnung.";
-const APP_NEU_EN = "New: Pippa's tasks! Her board has little jobs for you – with gold, Starblooms and warm eggs as rewards.";
+const APP_VERSION = "1.7";
+// Kurz, was neu ist (steht im Update-Fenster älterer Versionen). Keine Anführungszeichen im Text.
+const APP_NEU = "Neu: Glitzer-Monster! Ganz selten funkelt ein Monster – fang es für dein Sammelbuch.";
+const APP_NEU_EN = "New: glitter monsters! Very rarely a monster sparkles – catch it for your collection book.";
+
+// Alle Versionen, die neueste zuerst (Optionen → Neuigkeiten)
+const VERSIONEN = [
+  { v: "1.7", datum: "2026-12-09",
+    de: ["Glitzer-Monster: Ganz selten funkelt ein Monster. Es bringt viel Gold und bekommt einen Glitzer-Stempel im Sammelbuch.", "Neue Sticker-Reihe „Glitzerjagd“.", "Neuigkeiten zum Nachlesen in den Optionen.", "Updates werden beim Spielstart automatisch geladen.", "Pippas Brett hängt jetzt neben dem Gebietsnamen und verdeckt deinen Begleiter nicht mehr."],
+    en: ["Glitter monsters: very rarely a monster sparkles. It drops lots of gold and gets a glitter stamp in the collection book.", "New sticker row “Glitter Hunt”.", "Read all news in the options.", "Updates now load automatically when the game starts.", "Pippa's board now hangs next to the zone name and no longer hides your companion."] },
+  { v: "1.6", datum: "2026-12-09",
+    de: ["Pippas Aufträge: Auf ihrem Brett hängen drei kleine Aufgaben – mit Gold, Sternblüten oder einem warmen Ei als Belohnung.", "Neue Sticker-Reihe „Pippas Helfer“."],
+    en: ["Pippa's tasks: her board has three little jobs – with gold, Starblooms or a warm egg as a reward.", "New sticker row “Pippa's Helper”."] },
+  { v: "1.5", datum: "2026-12-09",
+    de: ["Das große Finale: Nimmerbunt wartet in Gebiet 150.", "Abspann und Urkunde „Starbloom-Held“ mit deinem Namen.", "Neue Sticker-Reihe „Farbenretter“."],
+    en: ["The grand finale: Nevercolor awaits in zone 150.", "Credits and a “Starbloom Hero” certificate with your name.", "New sticker row “Color Rescue”."] },
+  { v: "1.4", datum: "2026-12-09",
+    de: ["Begleiter: Wächter lassen manchmal ein Ei fallen. 12 Tiere zum Ausbrüten, die mit dir kämpfen."],
+    en: ["Companions: guardians sometimes drop an egg. Hatch 12 animals that fight with you."] },
+  { v: "1.3", datum: "2026-12-08",
+    de: ["iPhone-App: Die obere Leiste ist nicht mehr unscharf.", "Tippen markiert keine Texte mehr."],
+    en: ["iPhone app: the top bar is no longer blurry.", "Tapping no longer selects text."] },
+  { v: "1.2", datum: "2026-12-08",
+    de: ["Handy: Kein Hineinzoomen mehr beim schnellen Tippen."],
+    en: ["Phone: no more zooming in when tapping quickly."] },
+  { v: "1.1", datum: "2026-12-08",
+    de: ["Handy: Die obere Leiste liegt nicht mehr unter der Statusleiste."],
+    en: ["Phone: the top bar no longer sits under the status bar."] },
+  { v: "1.0", datum: "2026-12-08",
+    de: ["Starbloom Clicker ist da! 14 Helden, 15 Landschaften, Sternenbaum, Sticker-Album und Monster-Sammelbuch.", "Spielbar auf dem Handy (hochkant) und als App auf dem Startbildschirm."],
+    en: ["Starbloom Clicker is here! 14 heroes, 15 lands, the Star Tree, sticker album and monster collection book.", "Playable on phones (portrait) and as an app on the home screen."] },
+];

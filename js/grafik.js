@@ -205,6 +205,13 @@ function monsterSvg(seed, landschaft, art) {   // art: "normal" | "wache" | "bos
   return `<svg viewBox="-30 -40 260 260" class="monsterBild"><defs>${defs}</defs>${hinten}${s}${vorne}</svg>`;
 }
 
+// Funkeln über einem Glitzer-Monster (liegt als eigenes SVG über dem Monsterbild)
+function glitzerFunken() {
+  const orte = [[30, 30, 1.2], [165, 22, 0.9], [190, 120, 1.1], [12, 140, 0.8], [100, -6, 1], [150, 190, 0.7], [50, 195, 0.9]];
+  return `<svg viewBox="-30 -40 260 260" class="glitzerFunken" aria-hidden="true">${orte.map(([x, y, g], i) =>
+    `<path style="animation-delay:${(i * 0.31).toFixed(2)}s" d="M0,-12 C1.2,-3.5 3.5,-1.2 12,0 C3.5,1.2 1.2,3.5 0,12 C-1.2,3.5 -3.5,1.2 -12,0 C-3.5,-1.2 -1.2,-3.5 0,-12Z" fill="#fffbd0" stroke="#3b2340" stroke-width="1.4" transform="translate(${x} ${y}) scale(${g})"/>`).join("")}</svg>`;
+}
+
 // =====================================================
 //  NIMMERBUNT – der Endgegner im Regenbogenland (Gebiet 150).
 //  Eine grummelige Gewitterwolke, die alle Farben gemopst hat. bunt = true: nach dem Sieg, fröhlich und farbig.

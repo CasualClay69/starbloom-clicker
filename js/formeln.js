@@ -25,6 +25,8 @@ const REGEL_LISTE = [
   ["goldFaktor",       1,     "Gold", "Gold-Drop insgesamt (×)", 0.1, "All gold drops (×)"],
   ["schatzChance",     0.015, "Gold", "Chance auf einen Schatzwichtel", 0.005, "Chance of a treasure sprite"],
   ["schatzGold",       8,     "Gold", "Schatzwichtel-Gold (× normal)", 1, "Treasure sprite gold (× normal)"],
+  ["glitzerChance",    0.0033, "Gold", "Chance auf ein Glitzer-Monster", 0.001, "Chance of a glitter monster"],
+  ["glitzerGold",      10,    "Gold", "Glitzer-Monster-Gold (× normal)", 1, "Glitter monster gold (× normal)"],
   // Helden
   ["klickKostenAnfang",   5,  "Helden", "Pippa bis zur Grenze: (dieser Wert + Stufe) × Wachstum^(Stufe − 1)", 1, "Pippa up to the limit: (this value + level) × growth^(level − 1)"],
   ["klickKostenGrenze",  15,  "Helden", "Pippa: Grenze (Stufe), danach fester Grundwert", 1, "Pippa: limit (level), then a fixed base"],

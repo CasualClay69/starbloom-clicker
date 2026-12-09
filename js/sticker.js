@@ -1,14 +1,14 @@
 "use strict";
 // =====================================================
 //  STARBLOOM CLICKER – Sticker-Album (Erfolge)
-//  100 Sticker in 16 Reihen, jede Reihe mit mehreren Stufen. Jeder Sticker gibt dauerhaft +REGEL.stickerBonus Schaden
+//  100 Sticker in 17 Reihen, jede Reihe mit mehreren Stufen. Jeder Sticker gibt dauerhaft +REGEL.stickerBonus Schaden
 //  und bleibt bei der Sternenreise erhalten.
 // =====================================================
 const STICKER_REIHEN = [
   { id: "monster", icon: "schwert", farbe: "#ffb3c7", wert: () => S.stat.kills,
     de: "Monsterjagd", en: "Monster Hunt", textDe: n => `Besiege ${zahl(n)} Monster`, textEn: n => `Defeat ${zahl(n)} monsters`,
-    stufen: [[10, "Erster Pieks", "First Poke"], [50, "Kitzelkönig", "Tickle King"], [100, "Monsterschreck", "Monster Scarer"], [250, "Plüschpuster", "Fluff Buster"],
-      [500, "Wirbelwind", "Whirlwind"], [1000, "Tausendsassa", "Jack of All Trades"], [2500, "Monstermagnet", "Monster Magnet"], [5000, "Sturmfaust", "Storm Fist"],
+    stufen: [[10, "Erster Pieks", "First Poke"], [50, "Kitzelkönig", "Tickle King"], [100, "Monsterschreck", "Monster Scarer"],
+      [500, "Wirbelwind", "Whirlwind"], [1000, "Tausendsassa", "Jack of All Trades"], [5000, "Sturmfaust", "Storm Fist"],
       [10000, "Legende", "Legend"]] },
   { id: "klicks", icon: "faust", farbe: "#ffd9b8", wert: () => S.stat.klicks,
     de: "Fleißige Finger", en: "Busy Fingers", textDe: n => `Tippe ${zahl(n)}-mal`, textEn: n => `Tap ${zahl(n)} times`,
@@ -17,7 +17,7 @@ const STICKER_REIHEN = [
   { id: "waechter", icon: "krone", farbe: "#fff0a0", wert: () => S.stat.bosse,
     de: "Wächter-Bezwinger", en: "Guardian Breaker", textDe: n => `Besiege ${zahl(n)} Wächter`, textEn: n => `Defeat ${zahl(n)} guardians`,
     stufen: [[1, "Krone ab!", "Crown Off!"], [5, "Kronensammler", "Crown Collector"], [10, "Königsjäger", "Royal Hunter"], [25, "Schlossstürmer", "Castle Raider"],
-      [50, "Thronstürmer", "Throne Stormer"], [150, "Kaiserbezwinger", "Emperor Tamer"], [300, "Wächterschreck", "Guardian's Nightmare"]] },
+      [150, "Kaiserbezwinger", "Emperor Tamer"], [300, "Wächterschreck", "Guardian's Nightmare"]] },
   { id: "gebiet", icon: "flagge", farbe: "#c9f2c0", wert: () => S.rekord,
     de: "Weltenbummler", en: "Globetrotter", textDe: n => `Erreiche Gebiet ${n}`, textEn: n => `Reach zone ${n}`,
     stufen: [[10, "Wanderschuhe", "Walking Boots"], [20, "Rucksack gepackt", "Backpack Ready"], [30, "Pfadfinder", "Pathfinder"],
@@ -26,8 +26,11 @@ const STICKER_REIHEN = [
       [300, "Hinter dem Horizont", "Beyond the Horizon"], [450, "Wanderkönig", "King of the Road"]] },
   { id: "schatz", icon: "klee", farbe: "#d6f7cc", wert: () => S.stat.schaetze,
     de: "Glückspilz", en: "Lucky Duck", textDe: n => `Fange ${zahl(n)} Schatzwichtel`, textEn: n => `Catch ${zahl(n)} treasure sprites`,
-    stufen: [[1, "Glitzerfund", "Glitter Find"], [5, "Kleeblatt", "Four-Leaf Clover"], [10, "Schatzsucher", "Treasure Seeker"], [25, "Glitzernase", "Sparkle Nose"],
+    stufen: [[1, "Glitzerfund", "Glitter Find"], [5, "Kleeblatt", "Four-Leaf Clover"], [25, "Glitzernase", "Sparkle Nose"],
       [100, "Wichtelfänger", "Sprite Catcher"], [400, "Glückskind", "Child of Fortune"]] },
+  { id: "glitzer", icon: "funkel", farbe: "#e0f4ff", wert: () => S.stat.glitzer || 0,
+    de: "Glitzerjagd", en: "Glitter Hunt", textDe: n => n === 1 ? "Fange ein Glitzer-Monster" : `Fange ${n} Glitzer-Monster`, textEn: n => n === 1 ? "Catch a glitter monster" : `Catch ${n} glitter monsters`,
+    stufen: [[1, "Funkelfund", "Sparkle Find"], [5, "Glitzerauge", "Glitter Eye"], [20, "Schimmerjäger", "Shimmer Hunter"], [40, "Diamantblick", "Diamond Gaze"]] },
   { id: "helden", icon: "gruppe", farbe: "#d6e8ff", wert: () => S.stufen.filter(x => x > 0).length,
     de: "Heldentruppe", en: "Hero Squad", textDe: n => `Habe ${n} Helden gleichzeitig`, textEn: n => `Have ${n} heroes at once`,
     stufen: [[2, "Zu zweit", "Team of Two"], [3, "Kleine Bande", "Little Gang"], [5, "Fünferbande", "High Five"], [7, "Große Truppe", "Big Squad"],
