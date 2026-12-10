@@ -683,4 +683,5 @@ const SPRACHE_ES = {
   "Constellations: every head guardian (zone 10, 20, 30 …) gives you a constellation. Tap the shooting star and connect the stars in order.": "Constelaciones: cada guardián jefe (zona 10, 20, 30 …) te regala una constelación. Toca la estrella fugaz y une las estrellas en orden.",
   "12 constellations – each one makes you a little stronger forever, even after a Star Journey.": "12 constelaciones: cada una te hace un poco más fuerte para siempre, incluso después de un Viaje Estelar.",
   "New sticker row “Night Sky” and a new area in the Path to 100 %.": "Nueva fila de pegatinas «Cielo nocturno» y una nueva sección en el Camino al 100 %.",
+  "Seven-League Boots in the Star Tree: now 7 levels. At the last level 1 monster per zone is enough.": "Botas de siete leguas en el Árbol Estelar: ahora 7 niveles. En el último nivel basta con 1 monstruo por zona.",
 };

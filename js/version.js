@@ -2,13 +2,16 @@
 //  VERSION – bei jeder Änderung hochzählen (sonst bekommen Spieler die neuen Dateien nicht).
 //  Neue Version: APP_VERSION, APP_NEU, APP_NEU_EN ändern UND oben in VERSIONEN einen Eintrag ergänzen.
 // =====================================================
-const APP_VERSION = "2.6";
+const APP_VERSION = "2.7";
 // Kurz, was neu ist (steht im Update-Fenster älterer Versionen). Keine Anführungszeichen im Text.
 const APP_NEU = "Neu: Sternbilder! Jeder Oberwächter schenkt dir ein Sternbild zum Nachzeichnen.";
 const APP_NEU_EN = "New: Constellations! Every head guardian gives you a constellation to trace.";
 
 // Alle Versionen, die neueste zuerst (Optionen → Neuigkeiten)
 const VERSIONEN = [
+  { v: "2.7", datum: "2026-12-10",
+    de: ["Siebenmeilenstiefel im Sternenbaum: jetzt 7 Stufen. Auf der letzten Stufe reicht 1 Monster pro Gebiet."],
+    en: ["Seven-League Boots in the Star Tree: now 7 levels. At the last level 1 monster per zone is enough."] },
   { v: "2.6", datum: "2026-12-10",
     de: ["Sternbilder: Jeder Oberwächter (Gebiet 10, 20, 30 …) schenkt dir ein Sternbild. Tippe auf die Sternschnuppe und verbinde die Sterne der Reihe nach.", "12 Sternbilder – jedes macht dich für immer etwas stärker, auch nach der Sternenreise.", "Neue Sticker-Reihe „Sternenhimmel“ und ein neuer Bereich im Weg zu 100 %."],
     en: ["Constellations: every head guardian (zone 10, 20, 30 …) gives you a constellation. Tap the shooting star and connect the stars in order.", "12 constellations – each one makes you a little stronger forever, even after a Star Journey.", "New sticker row “Night Sky” and a new area in the Path to 100 %."] },

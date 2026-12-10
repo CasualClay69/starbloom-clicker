@@ -683,4 +683,5 @@ const SPRACHE_RU = {
   "Constellations: every head guardian (zone 10, 20, 30 …) gives you a constellation. Tap the shooting star and connect the stars in order.": "Созвездия: каждый главный страж (зона 10, 20, 30 …) дарит тебе созвездие. Нажми на падающую звезду и соедини звёзды по порядку.",
   "12 constellations – each one makes you a little stronger forever, even after a Star Journey.": "12 созвездий – каждое делает тебя чуть сильнее навсегда, даже после Звёздного путешествия.",
   "New sticker row “Night Sky” and a new area in the Path to 100 %.": "Новый ряд наклеек «Ночное небо» и новый раздел в «Пути к 100 %».",
+  "Seven-League Boots in the Star Tree: now 7 levels. At the last level 1 monster per zone is enough.": "Семимильные сапоги в Звёздном дереве: теперь 7 уровней. На последнем уровне хватит 1 монстра на зону.",
 };
