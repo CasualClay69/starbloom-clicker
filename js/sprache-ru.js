@@ -629,4 +629,8 @@ const SPRACHE_RU = {
   "<p>With <b>{0} presents</b> Pippa gets her winter outfit.</p>": "<p>За <b>{0} подарков</b> Пиппа получит зимний наряд.</p>",
   "The Winter Festival is a bonus and doesn't count towards 100%.": "Зимний праздник — это бонус, он не входит в 100 %.",
   " +1 present!": " +1 подарок!",
+  "Winter Festival in December and January: it snows, and sometimes a little snowman shows up. Each one brings a present.": "Зимний праздник в декабре и январе: идёт снег, и иногда появляется снеговичок. Каждый приносит подарок.",
+  "With 24 presents Pippa gets her winter bobble hat. The festival is a bonus and doesn't count towards 100%.": "За 24 подарка Пиппа получит зимнюю шапку с помпоном. Праздник — это бонус, он не входит в 100 %.",
+  "The Starbloom display only appears once a Star Journey is possible, and then shows how many Starblooms the next journey brings.": "Счётчик звездоцветов появляется только тогда, когда возможно Звёздное путешествие, и показывает, сколько звездоцветов принесёт следующее путешествие.",
+  "Tapping your companion or the nest no longer opens a window – use the paw button at the top for that.": "Нажатие на спутника или гнездо больше не открывает окно — для этого есть кнопка с лапкой наверху.",
 };

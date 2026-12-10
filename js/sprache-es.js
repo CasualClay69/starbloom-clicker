@@ -629,4 +629,8 @@ const SPRACHE_ES = {
   "<p>With <b>{0} presents</b> Pippa gets her winter outfit.</p>": "<p>Con <b>{0} regalos</b> Pippa consigue su atuendo de invierno.</p>",
   "The Winter Festival is a bonus and doesn't count towards 100%.": "La Fiesta de Invierno es un extra y no cuenta para el 100 %.",
   " +1 present!": " ¡+1 regalo!",
+  "Winter Festival in December and January: it snows, and sometimes a little snowman shows up. Each one brings a present.": "Fiesta de Invierno en diciembre y enero: nieva y a veces aparece un muñequito de nieve. Cada uno trae un regalo.",
+  "With 24 presents Pippa gets her winter bobble hat. The festival is a bonus and doesn't count towards 100%.": "Con 24 regalos Pippa consigue su gorro de invierno con pompón. La fiesta es un extra y no cuenta para el 100 %.",
+  "The Starbloom display only appears once a Star Journey is possible, and then shows how many Starblooms the next journey brings.": "El contador de Estrellores solo aparece cuando es posible un Viaje Estelar y muestra cuántas Estrellores traerá el próximo viaje.",
+  "Tapping your companion or the nest no longer opens a window – use the paw button at the top for that.": "Tocar a tu compañero o el nido ya no abre una ventana: para eso está el botón de la huella arriba.",
 };

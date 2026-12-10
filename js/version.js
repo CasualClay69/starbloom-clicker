@@ -2,13 +2,16 @@
 //  VERSION – bei jeder Änderung hochzählen (sonst bekommen Spieler die neuen Dateien nicht).
 //  Neue Version: APP_VERSION, APP_NEU, APP_NEU_EN ändern UND oben in VERSIONEN einen Eintrag ergänzen.
 // =====================================================
-const APP_VERSION = "2.2";
+const APP_VERSION = "2.3";
 // Kurz, was neu ist (steht im Update-Fenster älterer Versionen). Keine Anführungszeichen im Text.
-const APP_NEU = "Neu am Handy: größeres Spielfeld, Helden im eigenen Menü und zwei Kaufknöpfe direkt unter den Monstern.";
-const APP_NEU_EN = "New on phones: a bigger play area, heroes in their own menu and two buy buttons right below the monsters.";
+const APP_NEU = "Neu: Winterfest! Es schneit, Schneemännchen bringen Geschenke und Pippa bekommt eine Bommelmütze.";
+const APP_NEU_EN = "New: Winter Festival! It snows, little snowmen bring presents and Pippa gets a bobble hat.";
 
 // Alle Versionen, die neueste zuerst (Optionen → Neuigkeiten)
 const VERSIONEN = [
+  { v: "2.3", datum: "2026-12-10",
+    de: ["Winterfest im Dezember und Januar: Es schneit, und manchmal kommt ein Schneemännchen. Jedes bringt ein Geschenk.", "Bei 24 Geschenken bekommt Pippa ihre Winter-Bommelmütze. Das Fest ist ein Extra und zählt nicht zu den 100 %.", "Die Sternblüten-Anzeige erscheint erst, wenn eine Sternenreise möglich ist, und zeigt dann, wie viele Blüten die nächste Reise bringt.", "Dein Begleiter und das Nest öffnen beim Antippen kein Fenster mehr – dafür gibt es den Pfoten-Knopf oben."],
+    en: ["Winter Festival in December and January: it snows, and sometimes a little snowman shows up. Each one brings a present.", "With 24 presents Pippa gets her winter bobble hat. The festival is a bonus and doesn't count towards 100%.", "The Starbloom display only appears once a Star Journey is possible, and then shows how many Starblooms the next journey brings.", "Tapping your companion or the nest no longer opens a window – use the paw button at the top for that."] },
   { v: "2.2", datum: "2026-12-10",
     de: ["Handy: Das Spielfeld ist jetzt viel größer.", "Die Helden findest du am Handy im Menü „Helden“.", "Zwei neue Kaufknöpfe unter dem Spielfeld: einer kauft Stufen für den besten Helden (×1, ×10, ×25, Next oder Max), der andere die günstigste Verbesserung."],
     en: ["Phone: the play area is now much bigger.", "On phones you find the heroes in the “Heroes” menu.", "Two new buy buttons below the play area: one buys levels for the best hero (×1, ×10, ×25, Next or Max), the other buys the cheapest upgrade."] },

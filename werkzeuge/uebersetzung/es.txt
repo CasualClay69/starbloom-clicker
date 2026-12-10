@@ -591,35 +591,39 @@
 590	¡Genial!
 591	Mejora
 592	aún no hay ninguna
-593	Móvil: el área de juego ahora es mucho más grande.
-594	En el móvil encontrarás a los héroes en el menú «Héroes».
-595	Dos nuevos botones de compra debajo del área de juego: uno compra niveles para el mejor héroe (×1, ×10, ×25, Next o Max) y el otro la mejora más barata.
-596	Todo ordenado: el código del programa ahora es más fácil de leer. El juego sigue exactamente igual.
-597	El armario de Pippa: 12 sombreros y atuendos, desde una corona de flores hasta un gorro arcoíris. Se desbloquean al cumplir metas del juego.
-598	Toca la imagen de Pippa en la lista de héroes para cambiarle el atuendo.
-599	Nueva fila de pegatinas «Desfile de moda».
-600	Camino al 100 %: el anillo de arriba muestra tu progreso total. Tócalo para ver qué falta en pegatinas, libro de monstruos, compañeros, Árbol Estelar y zonas.
-601	Starbloom ya habla 6 idiomas: alemán, inglés, chino, ruso, español y portugués.
-602	Elige tu idioma en las opciones con una bandera.
-603	Monstruos brillantes: muy de vez en cuando un monstruo brilla. Suelta mucho oro y añade un sello brillante al libro de monstruos.
-604	Nueva fila de pegatinas «Caza Brillante».
-605	Lee todas las noticias en las opciones.
-606	Las actualizaciones ahora se cargan solas al iniciar el juego.
-607	El tablón de Pippa ahora cuelga junto al nombre de la zona y ya no tapa a tu compañero.
-608	Tareas de Pippa: su tablón tiene tres pequeños encargos, con oro, Estrellores o un huevo calentito como recompensa.
-609	Nueva fila de pegatinas «Ayudante de Pippa».
-610	El gran final: Nuncacolor te espera en la zona 150.
-611	Créditos y un diploma de «Héroe de Starbloom» con tu nombre.
-612	Nueva fila de pegatinas «Rescate de Colores».
-613	Compañeros: los guardianes a veces sueltan un huevo. Haz nacer 12 animales que luchan contigo.
-614	App para iPhone: la barra superior ya no se ve borrosa.
-615	Tocar ya no selecciona texto.
-616	Teléfono: ya no se hace zoom al tocar rápido.
-617	Teléfono: la barra superior ya no queda bajo la barra de estado.
-618	¡Ya llegó Starbloom Clicker! 14 héroes, 15 tierras, el Árbol Estelar, el álbum de pegatinas y el libro de monstruos.
-619	Se puede jugar en el teléfono (en vertical) y como app en la pantalla de inicio.
-620	<p>¡En diciembre y enero nieva en Starbloom! De vez en cuando aparece un <b>Muñequito de nieve</b>. Derrótalo y recibirás un regalo.</p>
-621	<p><b>¡Lo lograste!</b> Pippa tiene su atuendo de invierno. Lo encontrarás en su armario.</p>
-622	<p>Con <b>{0} regalos</b> Pippa consigue su atuendo de invierno.</p>
-623	La Fiesta de Invierno es un extra y no cuenta para el 100 %.
-624	 ¡+1 regalo!
+593	Fiesta de Invierno en diciembre y enero: nieva y a veces aparece un muñequito de nieve. Cada uno trae un regalo.
+594	Con 24 regalos Pippa consigue su gorro de invierno con pompón. La fiesta es un extra y no cuenta para el 100 %.
+595	El contador de Estrellores solo aparece cuando es posible un Viaje Estelar y muestra cuántas Estrellores traerá el próximo viaje.
+596	Tocar a tu compañero o el nido ya no abre una ventana: para eso está el botón de la huella arriba.
+597	Móvil: el área de juego ahora es mucho más grande.
+598	En el móvil encontrarás a los héroes en el menú «Héroes».
+599	Dos nuevos botones de compra debajo del área de juego: uno compra niveles para el mejor héroe (×1, ×10, ×25, Next o Max) y el otro la mejora más barata.
+600	Todo ordenado: el código del programa ahora es más fácil de leer. El juego sigue exactamente igual.
+601	El armario de Pippa: 12 sombreros y atuendos, desde una corona de flores hasta un gorro arcoíris. Se desbloquean al cumplir metas del juego.
+602	Toca la imagen de Pippa en la lista de héroes para cambiarle el atuendo.
+603	Nueva fila de pegatinas «Desfile de moda».
+604	Camino al 100 %: el anillo de arriba muestra tu progreso total. Tócalo para ver qué falta en pegatinas, libro de monstruos, compañeros, Árbol Estelar y zonas.
+605	Starbloom ya habla 6 idiomas: alemán, inglés, chino, ruso, español y portugués.
+606	Elige tu idioma en las opciones con una bandera.
+607	Monstruos brillantes: muy de vez en cuando un monstruo brilla. Suelta mucho oro y añade un sello brillante al libro de monstruos.
+608	Nueva fila de pegatinas «Caza Brillante».
+609	Lee todas las noticias en las opciones.
+610	Las actualizaciones ahora se cargan solas al iniciar el juego.
+611	El tablón de Pippa ahora cuelga junto al nombre de la zona y ya no tapa a tu compañero.
+612	Tareas de Pippa: su tablón tiene tres pequeños encargos, con oro, Estrellores o un huevo calentito como recompensa.
+613	Nueva fila de pegatinas «Ayudante de Pippa».
+614	El gran final: Nuncacolor te espera en la zona 150.
+615	Créditos y un diploma de «Héroe de Starbloom» con tu nombre.
+616	Nueva fila de pegatinas «Rescate de Colores».
+617	Compañeros: los guardianes a veces sueltan un huevo. Haz nacer 12 animales que luchan contigo.
+618	App para iPhone: la barra superior ya no se ve borrosa.
+619	Tocar ya no selecciona texto.
+620	Teléfono: ya no se hace zoom al tocar rápido.
+621	Teléfono: la barra superior ya no queda bajo la barra de estado.
+622	¡Ya llegó Starbloom Clicker! 14 héroes, 15 tierras, el Árbol Estelar, el álbum de pegatinas y el libro de monstruos.
+623	Se puede jugar en el teléfono (en vertical) y como app en la pantalla de inicio.
+624	<p>¡En diciembre y enero nieva en Starbloom! De vez en cuando aparece un <b>Muñequito de nieve</b>. Derrótalo y recibirás un regalo.</p>
+625	<p><b>¡Lo lograste!</b> Pippa tiene su atuendo de invierno. Lo encontrarás en su armario.</p>
+626	<p>Con <b>{0} regalos</b> Pippa consigue su atuendo de invierno.</p>
+627	La Fiesta de Invierno es un extra y no cuenta para el 100 %.
+628	 ¡+1 regalo!

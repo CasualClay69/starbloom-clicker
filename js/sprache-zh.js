@@ -629,4 +629,8 @@ const SPRACHE_ZH = {
   "<p>With <b>{0} presents</b> Pippa gets her winter outfit.</p>": "<p>集齐 <b>{0} 个礼物</b>，Pippa 就能得到她的冬季装扮。</p>",
   "The Winter Festival is a bonus and doesn't count towards 100%.": "冬日庆典是额外奖励，不计入 100%。",
   " +1 present!": " +1 礼物！",
+  "Winter Festival in December and January: it snows, and sometimes a little snowman shows up. Each one brings a present.": "十二月和一月的冬日庆典：天上下雪，有时会出现小雪人。每个小雪人都会带来一个礼物。",
+  "With 24 presents Pippa gets her winter bobble hat. The festival is a bonus and doesn't count towards 100%.": "集齐 24 个礼物，Pippa 就能得到冬季绒球帽。庆典是额外奖励，不计入 100%。",
+  "The Starbloom display only appears once a Star Journey is possible, and then shows how many Starblooms the next journey brings.": "星之花显示只会在可以进行星之旅行后出现，并会显示下一次旅行能带来多少星之花。",
+  "Tapping your companion or the nest no longer opens a window – use the paw button at the top for that.": "点击伙伴或巢穴不再打开窗口——请使用上方的爪印按钮。",
 };
