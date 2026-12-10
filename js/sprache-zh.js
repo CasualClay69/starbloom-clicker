@@ -619,4 +619,5 @@ const SPRACHE_ZH = {
   "Phone: the play area is now much bigger.": "手机：游戏区域现在大多了。",
   "On phones you find the heroes in the “Heroes” menu.": "在手机上，英雄位于“英雄”菜单中。",
   "Two new buy buttons below the play area: one buys levels for the best hero (×1, ×10, ×25, Next or Max), the other buys the cheapest upgrade.": "游戏区域下方有两个新的购买按钮：一个为最佳英雄购买等级（×1、×10、×25、Next 或 Max），另一个购买最便宜的升级。",
+  "Starblooms: learn new powers in the Star Tree. A Star Journey gives you +{0} now.": "星之花：在星之树中学习新力量。现在进行星之旅行可获得 +{0}。",
 };

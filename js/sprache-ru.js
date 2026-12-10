@@ -619,4 +619,5 @@ const SPRACHE_RU = {
   "Phone: the play area is now much bigger.": "Телефон: игровое поле теперь намного больше.",
   "On phones you find the heroes in the “Heroes” menu.": "На телефоне героев можно найти в меню «Герои».",
   "Two new buy buttons below the play area: one buys levels for the best hero (×1, ×10, ×25, Next or Max), the other buys the cheapest upgrade.": "Две новые кнопки покупки под игровым полем: одна покупает уровни лучшему герою (×1, ×10, ×25, Next или Max), другая — самое дешёвое улучшение.",
+  "Starblooms: learn new powers in the Star Tree. A Star Journey gives you +{0} now.": "Звездоцветы: изучай новые силы в Звёздном дереве. Звёздное путешествие сейчас даст тебе +{0}.",
 };

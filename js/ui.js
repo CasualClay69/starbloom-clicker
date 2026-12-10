@@ -592,14 +592,20 @@ const ui = (() => {
   // Gold, Sternblüten, Schaden und der Sternenreise-Knopf
   function werte() {
     $("goldWert").textContent = zahl(S.gold);
-    $("bluetenWert").textContent = zahl(S.blueten);
-    $("bluetenBox").title = T("Sternblüten: Lerne damit neue Kräfte im Sternenbaum", "Starblooms: learn new powers in the Star Tree");
     $("dpsWert").innerHTML = `${ICON("schwert")} ${zahl(gesamtDps())} ${T("pro Sek.", "DPS")} · ${ICON("faust")} ${zahl(klickSchaden())} ${T("pro Klick", "per click")}`;
 
-    // Sternenreise-Knopf: leuchtet, wenn eine Reise Sternblüten bringt; vorher ganz versteckt
+    // Sternenreise-Knopf: leuchtet, wenn eine Reise Sternblüten bringt; vorher ganz versteckt.
+    // Die Sternblüten-Anzeige erscheint erst zusammen mit ihm (vorher stünde dort nur "0")
+    // und zeigt dazu, wie viele Blüten die nächste Reise bringt: "12 +5".
     const neu = reiseBlueten();
+    const nochNichts = S.rekord <= REGEL.staubAb && S.blueten === 0 && neu === 0;
     $("knopfReise").classList.toggle("bereit", neu > 0);
-    $("knopfReise").classList.toggle("versteckt", S.rekord <= REGEL.staubAb && S.blueten === 0 && neu === 0);
+    $("knopfReise").classList.toggle("versteckt", nochNichts);
+    $("bluetenBox").classList.toggle("versteckt", nochNichts);
+    $("bluetenWert").innerHTML = zahl(S.blueten) + (neu > 0 ? ` <span class="bluetenNeu">+${zahl(neu)}</span>` : "");
+    $("bluetenBox").title = neu > 0
+      ? T(`Sternblüten: Lerne damit neue Kräfte im Sternenbaum. Eine Sternenreise bringt dir jetzt +${zahl(neu)}.`, E`Starblooms: learn new powers in the Star Tree. A Star Journey gives you +${zahl(neu)} now.`)
+      : T("Sternblüten: Lerne damit neue Kräfte im Sternenbaum", "Starblooms: learn new powers in the Star Tree");
   }
 
   // Fähigkeiten-Knöpfe: gesperrt, aktiv (wirkt gerade) oder wartet (lädt), mit Uhr und Ring

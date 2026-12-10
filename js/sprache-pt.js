@@ -619,4 +619,5 @@ const SPRACHE_PT = {
   "Phone: the play area is now much bigger.": "Celular: a área de jogo agora é muito maior.",
   "On phones you find the heroes in the “Heroes” menu.": "No celular, os heróis ficam no menu “Heróis”.",
   "Two new buy buttons below the play area: one buys levels for the best hero (×1, ×10, ×25, Next or Max), the other buys the cheapest upgrade.": "Dois novos botões de compra abaixo da área de jogo: um compra níveis para o melhor herói (×1, ×10, ×25, Next ou Max) e o outro a melhoria mais barata.",
+  "Starblooms: learn new powers in the Star Tree. A Star Journey gives you +{0} now.": "Estrelores: aprenda novos poderes na Árvore Estelar. Uma Viagem Estelar te dá agora +{0}.",
 };

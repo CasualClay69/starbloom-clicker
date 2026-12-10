@@ -99,6 +99,7 @@ button { font-family: inherit; color: inherit; cursor: var(--zeiger-knopf); }
 .wertBox b { font-size: 1.45rem; font-weight: 700; line-height: 1.1; }
 .wertBox.gold { width: 240px; margin-left: auto; }
 .wertBox.blueten { width: 180px; }
+.bluetenNeu { font-size: 0.72em; color: var(--rosa-tief); }
 .wertBox.plopp .symbol { animation: plopp 0.3s cubic-bezier(.3, 1.8, .5, 1); }
 @keyframes plopp { 40% { transform: scale(1.25) rotate(-10deg); } }
 .wertBox b, #lebenText, #dpsWert, .heldWerte, .kaufPreis, #bossUhrText, .fUhr, .zoneKnopf { font-variant-numeric: tabular-nums; }
