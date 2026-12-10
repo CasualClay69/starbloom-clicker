@@ -2,13 +2,16 @@
 //  VERSION – bei jeder Änderung hochzählen (sonst bekommen Spieler die neuen Dateien nicht).
 //  Neue Version: APP_VERSION, APP_NEU, APP_NEU_EN ändern UND oben in VERSIONEN einen Eintrag ergänzen.
 // =====================================================
-const APP_VERSION = "2.7";
+const APP_VERSION = "2.8";
 // Kurz, was neu ist (steht im Update-Fenster älterer Versionen). Keine Anführungszeichen im Text.
 const APP_NEU = "Neu: Sternbilder! Jeder Oberwächter schenkt dir ein Sternbild zum Nachzeichnen.";
 const APP_NEU_EN = "New: Constellations! Every head guardian gives you a constellation to trace.";
 
 // Alle Versionen, die neueste zuerst (Optionen → Neuigkeiten)
 const VERSIONEN = [
+  { v: "2.8", datum: "2026-12-10",
+    de: ["Neu in den Optionen: Mädchen-Version (rosa) oder Jungen-Version (blau). Rahmen, Knöpfe, Hintergrund und Logo bekommen die gewählte Farbe."],
+    en: ["New in the options: girl version (pink) or boy version (blue). Frames, buttons, background and logo get the chosen color."] },
   { v: "2.7", datum: "2026-12-10",
     de: ["Siebenmeilenstiefel im Sternenbaum: jetzt 7 Stufen. Auf der letzten Stufe reicht 1 Monster pro Gebiet."],
     en: ["Seven-League Boots in the Star Tree: now 7 levels. At the last level 1 monster per zone is enough."] },

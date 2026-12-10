@@ -113,6 +113,28 @@ function E(teile, ...werte) {
   return text;
 }
 
+// Farbstil: "rosa" (Mädchen-Version, Grundstil) oder "blau" (Jungen-Version).
+// Wird wie die Sprache im Browser gemerkt (nicht im Spielstand) und sofort angewendet.
+const SPEICHER_STIL = "starbloom-stil";
+function aktuellerStil() {
+  try { return localStorage.getItem(SPEICHER_STIL) === "blau" ? "blau" : "rosa"; } catch (e) { return "rosa"; }
+}
+function stilAnwenden(stil) {
+  document.documentElement.classList.toggle("stil-blau", stil === "blau");
+  const farbe = document.querySelector('meta[name="theme-color"]');
+  if (farbe) farbe.content = stil === "blau" ? "#4da3ff" : "#ff7eb6";
+}
+function setzeStil(stil) {
+  try { localStorage.setItem(SPEICHER_STIL, stil); } catch (e) { /* egal */ }
+  stilAnwenden(stil);
+  document.querySelectorAll(".stilKnopf").forEach(knopf => {
+    const an = knopf.dataset.stil === stil;
+    knopf.classList.toggle("aktiv", an);
+    knopf.setAttribute("aria-pressed", an);
+  });
+}
+stilAnwenden(aktuellerStil());
+
 // Sprache wechseln (aus den Optionen): speichern und Seite neu laden
 function setzeSprache(sprache) {
   if (!SPRACHEN.includes(sprache) || sprache === ZIELSPRACHE) return;

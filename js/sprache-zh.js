@@ -684,4 +684,8 @@ const SPRACHE_ZH = {
   "12 constellations – each one makes you a little stronger forever, even after a Star Journey.": "12 个星座——每一个都让你永久变强一点，星之旅行后也不会消失。",
   "New sticker row “Night Sky” and a new area in the Path to 100 %.": "新的贴纸系列“夜空”，以及“通往 100%”中的新区域。",
   "Seven-League Boots in the Star Tree: now 7 levels. At the last level 1 monster per zone is enough.": "星之树中的七里靴：现在有 7 级。到最后一级时，每个区域只需打败 1 个怪物。",
+  "Colors": "颜色",
+  "Girl version": "女孩版",
+  "Boy version": "男孩版",
+  "New in the options: girl version (pink) or boy version (blue). Frames, buttons, background and logo get the chosen color.": "选项中的新内容：女孩版（粉色）或男孩版（蓝色）。边框、按钮、背景和标志都会变成你选的颜色。",
 };

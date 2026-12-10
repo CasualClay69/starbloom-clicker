@@ -684,4 +684,8 @@ const SPRACHE_ES = {
   "12 constellations – each one makes you a little stronger forever, even after a Star Journey.": "12 constelaciones: cada una te hace un poco más fuerte para siempre, incluso después de un Viaje Estelar.",
   "New sticker row “Night Sky” and a new area in the Path to 100 %.": "Nueva fila de pegatinas «Cielo nocturno» y una nueva sección en el Camino al 100 %.",
   "Seven-League Boots in the Star Tree: now 7 levels. At the last level 1 monster per zone is enough.": "Botas de siete leguas en el Árbol Estelar: ahora 7 niveles. En el último nivel basta con 1 monstruo por zona.",
+  "Colors": "Colores",
+  "Girl version": "Versión para niñas",
+  "Boy version": "Versión para niños",
+  "New in the options: girl version (pink) or boy version (blue). Frames, buttons, background and logo get the chosen color.": "Nuevo en las opciones: versión para niñas (rosa) o para niños (azul). Los marcos, botones, el fondo y el logo toman el color elegido.",
 };

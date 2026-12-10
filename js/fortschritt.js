@@ -255,13 +255,13 @@ const fortschritt = (() => {
   function ring(p, groesse) {
     const radius = 15;
     const umfang = 2 * Math.PI * radius;
-    const farbe = p >= 100 ? "#74d66c" : "#ff7eb6";   // grün wenn fertig, sonst rosa
+    const farbe = p >= 100 ? "#74d66c" : "var(--rosa)";   // grün wenn fertig, sonst rosa (bzw. blau im Jungen-Stil)
     // Der Trick: ein gestrichelter Kreis, dessen erster Strich genau p Prozent vom Umfang lang ist
     const strich = (umfang * p / 100).toFixed(2);
 
     return `<span class="fsRing" style="width:${groesse}px;height:${groesse}px"><svg viewBox="0 0 36 36" aria-hidden="true">
       <circle cx="18" cy="18" r="${radius}" fill="#fff" stroke="#f1e3ee" stroke-width="5"/>
-      <circle cx="18" cy="18" r="${radius}" fill="none" stroke="${farbe}" stroke-width="5" stroke-linecap="round"
+      <circle cx="18" cy="18" r="${radius}" fill="none" style="stroke:${farbe}" stroke-width="5" stroke-linecap="round"
         stroke-dasharray="${strich} ${umfang.toFixed(2)}" transform="rotate(-90 18 18)"/></svg><b>${prozentText(p)}</b></span>`;
   }
 

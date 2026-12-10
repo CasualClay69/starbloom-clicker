@@ -1,0 +1,28 @@
+// Farbstil (Mädchen-/Jungen-Version): node werkzeuge/stil-test.mjs [de|en] [handy] → Bilder werkzeuge/bilder/stil-*.png
+import fs from "node:fs";
+import { starte, schlaf } from "./browser.mjs";
+const sprache = process.argv[2] || "de", handy = process.argv.includes("handy");
+fs.mkdirSync("werkzeuge/bilder", { recursive: true });
+const { ev, fehler, bild, ende } = await starte(handy ? { sprache, breite: 390, hoehe: 844, handy: true } : { sprache });
+const name = n => `werkzeuge/bilder/stil-${sprache}${handy ? "-handy" : ""}-${n}.png`;
+let ok = true;
+const pruefe = (text, wert) => { console.log((wert ? "✓ " : "✗ ") + text); if (!wert) ok = false; };
+await schlaf(500);
+await ev(`localStorage.removeItem(SPEICHER_STIL); stilAnwenden("rosa"); S.einf = Object.fromEntries(EINFUEHRUNG.map(s => [s.id, true])); S.stufen[1] = 10; ui.alles(); true`);
+pruefe("Grundstil rosa", await ev(`aktuellerStil() === "rosa" && !document.documentElement.classList.contains("stil-blau")`));
+await ev(`$("knopfOptionen").click(); true`); await schlaf(400);
+pruefe("zwei Stil-Knöpfe", await ev(`document.querySelectorAll(".stilKnopf").length === 2 && document.querySelector(".stilKnopf.rosa.aktiv") !== null`));
+await bild(name("1-rosa-optionen"));
+await ev(`document.querySelector(".stilKnopf.blau").click(); true`); await schlaf(300);
+pruefe("blau aktiv", await ev(`document.documentElement.classList.contains("stil-blau") && document.querySelector(".stilKnopf.blau.aktiv") !== null`));
+pruefe("gemerkt", await ev(`localStorage.getItem(SPEICHER_STIL) === "blau"`));
+pruefe("Rosa-Farbe ist jetzt blau", await ev(`getComputedStyle(document.documentElement).getPropertyValue("--rosa").trim() === "#4da3ff"`));
+await bild(name("2-blau-optionen"));
+await ev(`ui.fensterZu(); true`); await schlaf(300); await bild(name("3-blau-spiel"));
+await ev(`sternbilder.sammlung(); true`); await schlaf(300); await bild(name("4-blau-fenster"));
+await ev(`ui.fensterZu(); $("knopfOptionen").click(); document.querySelector(".stilKnopf.rosa").click(); true`); await schlaf(200);
+pruefe("zurück auf rosa", await ev(`!document.documentElement.classList.contains("stil-blau") && localStorage.getItem(SPEICHER_STIL) === "rosa"`));
+await ev(`localStorage.removeItem(SPEICHER_STIL); true`);
+pruefe("keine JS-Fehler " + fehler.join(" | "), !fehler.length);
+console.log(ok ? "ALLES OK" : "FEHLER");
+await ende();

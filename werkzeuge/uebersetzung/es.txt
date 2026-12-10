@@ -618,63 +618,67 @@
 617	Teclas: 1–5 habilidades · A avance automático · ← → zona
 618	Teclas: 1–5 habilidades · A avance automático · ← → zona · F8 editor de fórmulas
 619	Idioma
-620	Sonido
-621	Tutorial
-622	Reiniciar
-623	¿Qué hay de nuevo?
-624	Estadísticas
-625	Toques
-626	Monstruos derrotados
-627	Guardianes derrotados
-628	Duendes del tesoro
-629	Oro total
-630	Zona más alta
-631	Viajes estelares
-632	¿De verdad borrar todo?
-633	Borrar partida
-634	Salir del juego
-635	¡Bienvenido de nuevo!
-636	<p>En {0} tus héroes derrotaron a <b>{1} monstruos</b> y reunieron <b>{2} {3}</b>.</p>
-637	¡Genial!
-638	Mejora
-639	aún no hay ninguna
-640	Botas de siete leguas en el Árbol Estelar: ahora 7 niveles. En el último nivel basta con 1 monstruo por zona.
-641	Constelaciones: cada guardián jefe (zona 10, 20, 30 …) te regala una constelación. Toca la estrella fugaz y une las estrellas en orden.
-642	12 constelaciones: cada una te hace un poco más fuerte para siempre, incluso después de un Viaje Estelar.
-643	Nueva fila de pegatinas «Cielo nocturno» y una nueva sección en el Camino al 100 %.
-644	La caja de regalo de Pippa: cada 30 minutos de juego te espera una caja arriba a la derecha, con oro, un huevo, Estrellores y más.
-645	En la caja 7 hay un sombrero de regalo para Pippa.
-646	Nueva serie de pegatinas «Caja de regalo».
-647	Lluvia de flores: cada pocos minutos caen flores y monedas del cielo. Tócalas antes de que lleguen al suelo; si las atrapas todas, hay un bonus.
-648	Nueva serie de pegatinas «Lluvia de flores».
-649	Árbol Estelar: Botas de siete leguas: necesitas menos monstruos por zona.
-650	La Fiesta de Invierno ya no está: en Starbloom debes poder conseguirlo todo, juegues cuando juegues.
-651	El contador de Estrellores solo aparece cuando es posible un Viaje Estelar y muestra cuántas Estrellores traerá el próximo viaje.
-652	Tocar a tu compañero o el nido ya no abre una ventana: para eso está el botón de la huella arriba.
-653	Móvil: el área de juego ahora es mucho más grande.
-654	En el móvil encontrarás a los héroes en el menú «Héroes».
-655	Dos nuevos botones de compra debajo del área de juego: uno compra niveles para el mejor héroe (×1, ×10, ×25, Next o Max) y el otro la mejora más barata.
-656	Todo ordenado: el código del programa ahora es más fácil de leer. El juego sigue exactamente igual.
-657	El armario de Pippa: 12 sombreros y atuendos, desde una corona de flores hasta un gorro arcoíris. Se desbloquean al cumplir metas del juego.
-658	Toca la imagen de Pippa en la lista de héroes para cambiarle el atuendo.
-659	Nueva fila de pegatinas «Desfile de moda».
-660	Camino al 100 %: el anillo de arriba muestra tu progreso total. Tócalo para ver qué falta en pegatinas, libro de monstruos, compañeros, Árbol Estelar y zonas.
-661	Starbloom ya habla 6 idiomas: alemán, inglés, chino, ruso, español y portugués.
-662	Elige tu idioma en las opciones con una bandera.
-663	Monstruos brillantes: muy de vez en cuando un monstruo brilla. Suelta mucho oro y añade un sello brillante al libro de monstruos.
-664	Nueva fila de pegatinas «Caza Brillante».
-665	Lee todas las noticias en las opciones.
-666	Las actualizaciones ahora se cargan solas al iniciar el juego.
-667	El tablón de Pippa ahora cuelga junto al nombre de la zona y ya no tapa a tu compañero.
-668	Tareas de Pippa: su tablón tiene tres pequeños encargos, con oro, Estrellores o un huevo calentito como recompensa.
-669	Nueva fila de pegatinas «Ayudante de Pippa».
-670	El gran final: Nuncacolor te espera en la zona 150.
-671	Créditos y un diploma de «Héroe de Starbloom» con tu nombre.
-672	Nueva fila de pegatinas «Rescate de Colores».
-673	Compañeros: los guardianes a veces sueltan un huevo. Haz nacer 12 animales que luchan contigo.
-674	App para iPhone: la barra superior ya no se ve borrosa.
-675	Tocar ya no selecciona texto.
-676	Teléfono: ya no se hace zoom al tocar rápido.
-677	Teléfono: la barra superior ya no queda bajo la barra de estado.
-678	¡Ya llegó Starbloom Clicker! 14 héroes, 15 tierras, el Árbol Estelar, el álbum de pegatinas y el libro de monstruos.
-679	Se puede jugar en el teléfono (en vertical) y como app en la pantalla de inicio.
+620	Colores
+621	Versión para niñas
+622	Versión para niños
+623	Sonido
+624	Tutorial
+625	Reiniciar
+626	¿Qué hay de nuevo?
+627	Estadísticas
+628	Toques
+629	Monstruos derrotados
+630	Guardianes derrotados
+631	Duendes del tesoro
+632	Oro total
+633	Zona más alta
+634	Viajes estelares
+635	¿De verdad borrar todo?
+636	Borrar partida
+637	Salir del juego
+638	¡Bienvenido de nuevo!
+639	<p>En {0} tus héroes derrotaron a <b>{1} monstruos</b> y reunieron <b>{2} {3}</b>.</p>
+640	¡Genial!
+641	Mejora
+642	aún no hay ninguna
+643	Nuevo en las opciones: versión para niñas (rosa) o para niños (azul). Los marcos, botones, el fondo y el logo toman el color elegido.
+644	Botas de siete leguas en el Árbol Estelar: ahora 7 niveles. En el último nivel basta con 1 monstruo por zona.
+645	Constelaciones: cada guardián jefe (zona 10, 20, 30 …) te regala una constelación. Toca la estrella fugaz y une las estrellas en orden.
+646	12 constelaciones: cada una te hace un poco más fuerte para siempre, incluso después de un Viaje Estelar.
+647	Nueva fila de pegatinas «Cielo nocturno» y una nueva sección en el Camino al 100 %.
+648	La caja de regalo de Pippa: cada 30 minutos de juego te espera una caja arriba a la derecha, con oro, un huevo, Estrellores y más.
+649	En la caja 7 hay un sombrero de regalo para Pippa.
+650	Nueva serie de pegatinas «Caja de regalo».
+651	Lluvia de flores: cada pocos minutos caen flores y monedas del cielo. Tócalas antes de que lleguen al suelo; si las atrapas todas, hay un bonus.
+652	Nueva serie de pegatinas «Lluvia de flores».
+653	Árbol Estelar: Botas de siete leguas: necesitas menos monstruos por zona.
+654	La Fiesta de Invierno ya no está: en Starbloom debes poder conseguirlo todo, juegues cuando juegues.
+655	El contador de Estrellores solo aparece cuando es posible un Viaje Estelar y muestra cuántas Estrellores traerá el próximo viaje.
+656	Tocar a tu compañero o el nido ya no abre una ventana: para eso está el botón de la huella arriba.
+657	Móvil: el área de juego ahora es mucho más grande.
+658	En el móvil encontrarás a los héroes en el menú «Héroes».
+659	Dos nuevos botones de compra debajo del área de juego: uno compra niveles para el mejor héroe (×1, ×10, ×25, Next o Max) y el otro la mejora más barata.
+660	Todo ordenado: el código del programa ahora es más fácil de leer. El juego sigue exactamente igual.
+661	El armario de Pippa: 12 sombreros y atuendos, desde una corona de flores hasta un gorro arcoíris. Se desbloquean al cumplir metas del juego.
+662	Toca la imagen de Pippa en la lista de héroes para cambiarle el atuendo.
+663	Nueva fila de pegatinas «Desfile de moda».
+664	Camino al 100 %: el anillo de arriba muestra tu progreso total. Tócalo para ver qué falta en pegatinas, libro de monstruos, compañeros, Árbol Estelar y zonas.
+665	Starbloom ya habla 6 idiomas: alemán, inglés, chino, ruso, español y portugués.
+666	Elige tu idioma en las opciones con una bandera.
+667	Monstruos brillantes: muy de vez en cuando un monstruo brilla. Suelta mucho oro y añade un sello brillante al libro de monstruos.
+668	Nueva fila de pegatinas «Caza Brillante».
+669	Lee todas las noticias en las opciones.
+670	Las actualizaciones ahora se cargan solas al iniciar el juego.
+671	El tablón de Pippa ahora cuelga junto al nombre de la zona y ya no tapa a tu compañero.
+672	Tareas de Pippa: su tablón tiene tres pequeños encargos, con oro, Estrellores o un huevo calentito como recompensa.
+673	Nueva fila de pegatinas «Ayudante de Pippa».
+674	El gran final: Nuncacolor te espera en la zona 150.
+675	Créditos y un diploma de «Héroe de Starbloom» con tu nombre.
+676	Nueva fila de pegatinas «Rescate de Colores».
+677	Compañeros: los guardianes a veces sueltan un huevo. Haz nacer 12 animales que luchan contigo.
+678	App para iPhone: la barra superior ya no se ve borrosa.
+679	Tocar ya no selecciona texto.
+680	Teléfono: ya no se hace zoom al tocar rápido.
+681	Teléfono: la barra superior ya no queda bajo la barra de estado.
+682	¡Ya llegó Starbloom Clicker! 14 héroes, 15 tierras, el Árbol Estelar, el álbum de pegatinas y el libro de monstruos.
+683	Se puede jugar en el teléfono (en vertical) y como app en la pantalla de inicio.
