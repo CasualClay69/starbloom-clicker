@@ -1,15 +1,34 @@
 "use strict";
 // =====================================================
-//  STARBLOOM CLICKER – Begleiter
-//  Wächter lassen manchmal ein Ei fallen. Nach einigen besiegten Monstern schlüpft ein Tier.
-//  Der aktive Begleiter sitzt auf der Bühne, haut mit der Pfote mit zu und hat einen eigenen Bonus.
-//  Jedes gesammelte Tier gibt zusätzlich etwas Schaden (Sammelbonus). Bleibt bei der Sternenreise.
+//  STARBLOOM CLICKER – Begleiter (Tiere zum Ausbrüten)
+//
+//  Worum geht es?
+//    Wächter lassen manchmal ein Ei fallen. Es liegt dann im Nest neben dem Monster.
+//    Nach 60 besiegten Monstern schlüpft ein Tier. Es gibt 12 Tiere.
+//    Ein Tier kann man "mitnehmen": Es sitzt auf der Bühne, haut einmal pro Sekunde mit der Pfote
+//    mit zu (so stark wie ein Klick) und hat einen eigenen Bonus (z. B. +15 % Gold).
+//    Jedes gesammelte Tier gibt außerdem +3 % Schaden für alle (Sammelbonus).
+//    Begleiter bleiben bei der Sternenreise erhalten.
+//
+//  Gespeichert in S.begleiter = {
+//    tiere:  { hummel: Zeitpunkt, ... }   → welche Tiere man hat
+//    aktiv:  "hummel"                     → welches Tier mitkommt
+//    ei:     { li: Landschaft, noch: 42 } → Ei im Nest (oder null)
+//    ohneEi: 7                            → so viele Wächter seit dem letzten Ei
+//  }
 // =====================================================
-const EI_SCHLUEPFEN = 60;           // so viele Monster bis zum Schlüpfen
-const EI_CHANCE_WACHE = 0.02, EI_CHANCE_OBER = 0.04, EI_SPAETESTENS = 40;   // spätestens nach so vielen Wächtern ohne Ei
-const BEGLEITER_SAMMEL = 0.03;      // + Schaden je gesammeltem Tier
+const EI_SCHLUEPFEN = 60;      // so viele Monster bis zum Schlüpfen
+const EI_CHANCE_WACHE = 0.02;  // Chance auf ein Ei bei einem Wächter (2 %)
+const EI_CHANCE_OBER = 0.04;   // ... bei einem Oberwächter (4 %)
+const EI_SPAETESTENS = 40;     // spätestens nach so vielen Wächtern ohne Ei gibt es sicher eins
+const BEGLEITER_SAMMEL = 0.03; // + Schaden je gesammeltem Tier
 
-// bonus: art, wert. li = Landschaft, in der das Tier zu Hause ist (Eier von dort enthalten zuerst dieses Tier)
+// Die 12 Tiere
+//   li            – Landschaft, in der das Tier zu Hause ist (ein Ei von dort enthält zuerst dieses Tier)
+//   farbe, bauch  – Farben für die Zeichnung
+//   ohren, hinten, vorne, fuesse – welche Teile gezeichnet werden (siehe begleiterSvg)
+//   bonus         – [Art, Wert], z. B. ["gold", 0.15] = +15 % Gold
+//   textDe/textEn – der Bonus als Text
 const BEGLEITER = [
   { id: "hummel", li: 0, de: "Hummelchen", en: "Bumble Bun", farbe: "#ffd23d", bauch: "#fff3b0", hinten: ["fluegelInsekt"], vorne: ["streifen", "fuehler"],
     bonus: ["gold", 0.15], textDe: "+15 % Gold", textEn: "+15% gold" },
@@ -37,12 +56,20 @@ const BEGLEITER = [
     bonus: ["tempo", 2], textDe: "Haut doppelt so oft zu", textEn: "Swipes twice as often" },
 ];
 
-// ---------- Zeichnung (100 × 100, Chibi-Körper mit Tier-Merkmalen) ----------
+// =====================================================
+//  Zeichnung
+// =====================================================
+//  Alle Tiere haben denselben runden Körper (100 × 100). Was sie unterscheidet, sind die Teile:
+//    hinten – wird VOR dem Körper gezeichnet (liegt also dahinter): Flügel, Stacheln, Wolle, Schwanz
+//    ohren  – eine Ohrenform
+//    vorne  – wird NACH dem Gesicht gezeichnet (liegt obendrauf): Fühler, Mütze, Schnabel, ...
+//  t = das Tier, schatten = Schatten unter den Füßen zeichnen
 function begleiterSvg(t, schatten = true) {
   const K = "#3b2340", f = t.farbe, b = t.bauch, w = 'stroke="' + K + '" stroke-width="3" stroke-linejoin="round"';
   const dunkel = "rgba(59,35,64,.18)";
+  // Alle Teile, die ein Tier haben kann
   const teile = {
-    // hinten (vor dem Körper gezeichnet)
+    // ----- hinten -----
     fluegelInsekt: `<g class="fluegel l"><ellipse cx="26" cy="44" rx="17" ry="10" transform="rotate(-28 26 44)" fill="#e6f7ff" fill-opacity=".9" ${w}/></g><g class="fluegel r"><ellipse cx="74" cy="44" rx="17" ry="10" transform="rotate(28 74 44)" fill="#e6f7ff" fill-opacity=".9" ${w}/></g>`,
     fluegelFeder: `<g class="fluegel l"><path d="M28 58c-14-2-22-14-20-26 6 4 10 3 14 6-2-6 1-10 4-13 3 6 7 10 10 16z" fill="#fff" ${w}/></g><g class="fluegel r"><path d="M72 58c14-2 22-14 20-26-6 4-10 3-14 6 2-6-1-10-4-13-3 6-7 10-10 16z" fill="#fff" ${w}/></g>`,
     fluegelDrache: `<g class="fluegel l"><path d="M30 56c-12-4-20-16-18-30 5 5 9 6 13 5-1 6 2 9 6 10z" fill="#ff9a6b" ${w}/></g><g class="fluegel r"><path d="M70 56c12-4 20-16 18-30-5 5-9 6-13 5 1 6-2 9-6 10z" fill="#ff9a6b" ${w}/></g>`,
@@ -50,7 +77,7 @@ function begleiterSvg(t, schatten = true) {
     schwanzDrache: `<path d="M74 78c10 2 16-2 18-10l5 4-3-9c-4 10-12 12-20 9z" fill="${f}" ${w}/>`,
     stacheln: `<path transform="translate(50 60) scale(1.2) translate(-50 -60)" d="M22 60l-6-10 9 1-4-11 10 5 0-12 9 8 4-11 6 10 6-10 4 11 9-8 0 12 10-5-4 11 9-1-6 10z" fill="#8a5f3c" ${w}/>`,
     wolle: [[24, 56, 11], [30, 42, 12], [44, 35, 12], [58, 35, 12], [71, 42, 12], [77, 56, 11], [74, 72, 11], [26, 72, 11]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${b}" ${w}/>`).join(""),
-    // vorne (nach dem Gesicht)
+    // ----- vorne -----
     streifen: `<path d="M30 70c13 4 27 4 40 0M33 80c11 3 23 3 34 0" fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round" opacity=".8"/>`,
     fuehler: `<path d="M42 38c-3-10-8-14-12-16M58 38c3-10 8-14 12-16" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="22" r="4.5" fill="${f}" ${w}/><circle cx="70" cy="22" r="4.5" fill="${f}" ${w}/>`,
     pilzhut: `<path d="M26 42c0-14 11-22 24-22s24 8 24 22c-8-3-16-4-24-4s-16 1-24 4z" fill="#ff6b6b" ${w}/><circle cx="40" cy="30" r="3.5" fill="#fff"/><circle cx="56" cy="27" r="3" fill="#fff"/><circle cx="64" cy="35" r="2.5" fill="#fff"/>`,
@@ -66,6 +93,7 @@ function begleiterSvg(t, schatten = true) {
     schnauze: `<ellipse cx="50" cy="67" rx="9" ry="6.5" fill="${b}" ${w}/><ellipse cx="50" cy="64" rx="3.5" ry="2.5" fill="${K}"/>`,
     punkte: `<circle cx="34" cy="50" r="3" fill="#fff" opacity=".7"/><circle cx="68" cy="46" r="4" fill="#fff" opacity=".7"/><circle cx="62" cy="38" r="2.5" fill="#fff" opacity=".7"/>`,
   };
+  // Die Ohrenformen
   const ohren = {
     spitz: `<path d="M30 48l-4-24 18 14z" fill="${f}" ${w}/><path d="M70 48l4-24-18 14z" fill="${f}" ${w}/><path d="M31 42l-2-12 8 7z" fill="#ffc6e0"/><path d="M69 42l2-12-8 7z" fill="#ffc6e0"/>`,
     rund: `<circle cx="30" cy="40" r="10" fill="${f}" ${w}/><circle cx="70" cy="40" r="10" fill="${f}" ${w}/><circle cx="30" cy="40" r="5" fill="${b}"/><circle cx="70" cy="40" r="5" fill="${b}"/>`,
@@ -74,20 +102,37 @@ function begleiterSvg(t, schatten = true) {
     fledermaus: `<path d="M32 46l-8-26 20 16z" fill="${f}" ${w}/><path d="M68 46l8-26-20 16z" fill="${f}" ${w}/>`,
     froschaugen: `<circle cx="36" cy="40" r="11" fill="${f}" ${w}/><circle cx="64" cy="40" r="11" fill="${f}" ${w}/>`,
   };
+
+  // Augen: beim Frosch oben auf dem Kopf und weiter auseinander
   const froschAugen = t.ohren === "froschaugen";
-  const ay = froschAugen ? 40 : 55, ax = froschAugen ? 14 : 10;
+  const ay = froschAugen ? 40 : 55;   // Höhe der Augen
+  const ax = froschAugen ? 14 : 10;   // Abstand von der Mitte
   const augen = `<ellipse cx="${50 - ax}" cy="${ay}" rx="6" ry="7" fill="#fff" stroke="${K}" stroke-width="2.4"/><ellipse cx="${50 + ax}" cy="${ay}" rx="6" ry="7" fill="#fff" stroke="${K}" stroke-width="2.4"/>
     <g class="auge"><circle cx="${50 - ax + 0.6}" cy="${ay + 1}" r="3.6" fill="${K}"/><circle cx="${50 + ax + 0.6}" cy="${ay + 1}" r="3.6" fill="${K}"/>
     <circle cx="${50 - ax + 1.8}" cy="${ay - 0.6}" r="1.3" fill="#fff"/><circle cx="${50 + ax + 1.8}" cy="${ay - 0.6}" r="1.3" fill="#fff"/></g>`;
-  const mund = t.vorne?.includes("schnabel") ? "" : t.vorne?.includes("breitmaul")
-    ? `<path d="M36 64c8 7 20 7 28 0" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`
-    : `<path d="M45 64c2.5 3 7.5 3 10 0" fill="none" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/>`;
-  const fuesse = t.fuesse === "tentakel"
-    ? [26, 40, 60, 74].map((x, i) => `<path d="M${x} 78c${i < 2 ? -6 : 6} 6 ${i < 2 ? -2 : 2} 12 ${i < 2 ? -8 : 8} 14" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/><path d="M${x} 78c${i < 2 ? -6 : 6} 6 ${i < 2 ? -2 : 2} 12 ${i < 2 ? -8 : 8} 14" fill="none" stroke="${f}" stroke-width="4.5" stroke-linecap="round"/>`).join("")
-    : `<ellipse cx="38" cy="88" rx="9" ry="5.5" fill="${f}" ${w}/><ellipse cx="62" cy="88" rx="9" ry="5.5" fill="${f}" ${w}/>`;
+
+  // Mund: kein Mund beim Schnabel, breites Lächeln beim Frosch, sonst ein kleines Lächeln
+  const vorne = t.vorne || [];
+  let mund = `<path d="M45 64c2.5 3 7.5 3 10 0" fill="none" stroke="${K}" stroke-width="2.6" stroke-linecap="round"/>`;
+  if (vorne.includes("breitmaul")) mund = `<path d="M36 64c8 7 20 7 28 0" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`;
+  if (vorne.includes("schnabel")) mund = "";
+
+  // Füße: vier Tentakel (Krake) oder zwei runde Füße
+  let fuesse;
+  if (t.fuesse === "tentakel") {
+    fuesse = [26, 40, 60, 74].map((x, nr) => {
+      const richtung = nr < 2 ? -1 : 1;   // linke Tentakel nach links, rechte nach rechts
+      const weg = `M${x} 78c${6 * richtung} 6 ${2 * richtung} 12 ${8 * richtung} 14`;
+      return `<path d="${weg}" fill="none" stroke="${K}" stroke-width="9" stroke-linecap="round"/><path d="${weg}" fill="none" stroke="${f}" stroke-width="4.5" stroke-linecap="round"/>`;
+    }).join("");
+  } else {
+    fuesse = `<ellipse cx="38" cy="88" rx="9" ry="5.5" fill="${f}" ${w}/><ellipse cx="62" cy="88" rx="9" ry="5.5" fill="${f}" ${w}/>`;
+  }
+
+  // Alles in der richtigen Reihenfolge übereinander: Schatten, hinten, Ohren, Füße, Körper, Bauch, Glanz, Gesicht, vorne
   return `<svg viewBox="0 0 100 100" class="begleiterSvg" aria-hidden="true">
     ${schatten ? `<ellipse cx="50" cy="94" rx="30" ry="5" fill="${dunkel}"/>` : ""}
-    ${(t.hinten || []).map(x => teile[x] || "").join("")}
+    ${(t.hinten || []).map(teil => teile[teil] || "").join("")}
     ${t.ohren ? ohren[t.ohren] : ""}
     ${fuesse}
     <ellipse cx="50" cy="62" rx="29" ry="27" fill="${f}" ${w}/>
@@ -96,9 +141,11 @@ function begleiterSvg(t, schatten = true) {
     ${augen}
     <ellipse cx="33" cy="64" rx="5" ry="3" fill="#ff8fb8" opacity=".55"/><ellipse cx="67" cy="64" rx="5" ry="3" fill="#ff8fb8" opacity=".55"/>
     ${mund}
-    ${(t.vorne || []).map(x => teile[x] || "").join("")}
+    ${vorne.map(teil => teile[teil] || "").join("")}
   </svg>`;
 }
+
+// Ein Ei mit Tupfen in den Farben seiner Landschaft
 function eiSvg(li) {
   const L = LANDSCHAFTEN[(li || 0) % LANDSCHAFTEN.length], [a, b, c] = L.farben;
   return `<svg viewBox="0 0 100 100" class="eiSvg" aria-hidden="true">
@@ -109,133 +156,295 @@ function eiSvg(li) {
   </svg>`;
 }
 
-// ---------- Werte ----------
+
+// =====================================================
+//  Hilfen, die auch andere Dateien benutzen
+// =====================================================
+
+// Die Begleiter aus dem Spielstand (bei Bedarf anlegen)
 function begleiterStand() {
   S.begleiter = S.begleiter || {};
-  const st = S.begleiter; st.tiere = st.tiere || {}; st.ohneEi = st.ohneEi || 0;
-  return st;
+  const stand = S.begleiter;
+  stand.tiere = stand.tiere || {};
+  stand.ohneEi = stand.ohneEi || 0;
+  return stand;
 }
-function begleiterAnzahl() { return Object.keys(begleiterStand().tiere).filter(id => BEGLEITER.some(t => t.id === id)).length; }
-function begleiterAktiv() { const st = begleiterStand(); return st.aktiv && st.tiere[st.aktiv] ? BEGLEITER.find(t => t.id === st.aktiv) : null; }
-// Bonus des aktiven Begleiters dieser Art (sonst 0)
-function begleiterBonus(art) { const t = begleiterAktiv(); return t && t.bonus[0] === art ? t.bonus[1] : 0; }
-function begleiterSammelFaktor() { return 1 + begleiterAnzahl() * BEGLEITER_SAMMEL; }
+
+// Wie viele Tiere man hat
+function begleiterAnzahl() {
+  return Object.keys(begleiterStand().tiere).filter(id => BEGLEITER.some(tier => tier.id === id)).length;
+}
+
+// Das mitgenommene Tier (oder null)
+function begleiterAktiv() {
+  const stand = begleiterStand();
+  if (!stand.aktiv || !stand.tiere[stand.aktiv]) return null;
+  return BEGLEITER.find(tier => tier.id === stand.aktiv);
+}
+
+// Bonus des mitgenommenen Tiers, wenn er diese Art hat – sonst 0.
+// Beispiel: begleiterBonus("gold") → 0.15 beim Hummelchen
+function begleiterBonus(art) {
+  const tier = begleiterAktiv();
+  return tier && tier.bonus[0] === art ? tier.bonus[1] : 0;
+}
+
+// Sammelbonus: +3 % Schaden pro Tier
+function begleiterSammelFaktor() {
+  return 1 + begleiterAnzahl() * BEGLEITER_SAMMEL;
+}
+
 
 const begleiter = (() => {
-  let rest = 0, letzt = Date.now();
+  let hiebRest = 0;              // angesammelte Zeit bis zum nächsten Pfotenhieb
+  let letzterTakt = Date.now();
 
-  // ---------- Ei und Schlüpfen ----------
+
+  // =====================================================
+  //  Ei und Schlüpfen
+  // =====================================================
+
+  // Ein Ei ins Nest legen (li = Landschaft, aus der es kommt)
   function eiGeben(li) {
-    const st = begleiterStand();
-    st.ei = { li, noch: EI_SCHLUEPFEN }; st.ohneEi = 0;
+    const stand = begleiterStand();
+    stand.ei = { li, noch: EI_SCHLUEPFEN };
+    stand.ohneEi = 0;
     S.stat.eier = (S.stat.eier || 0) + 1;
     ui.meldung(`${ICON("ei")}<span>${T(`<b>Ein Ei!</b> Es schlüpft nach ${EI_SCHLUEPFEN} Monstern.`, E`<b>An egg!</b> It hatches after ${EI_SCHLUEPFEN} monsters.`)}</span>`, "gut stickerMeldung");
-    ton.frei(); zeigen();
+    ton.frei();
+    zeigen();
   }
-  // nach jedem besiegten Monster (aus besiegt() in spiel.js)
-  function besiegt(m) {
-    const st = begleiterStand(), alleDa = begleiterAnzahl() >= BEGLEITER.length;
-    if (st.ei) {
-      st.ei.noch--;
-      if (st.ei.noch <= 0) schluepfen(); else zeigen();
+
+  // Nach jedem besiegten Monster (wird aus besiegt() in spiel.js aufgerufen)
+  function besiegt(monster) {
+    const stand = begleiterStand();
+
+    // Liegt ein Ei im Nest? Dann einen Schritt näher ans Schlüpfen.
+    if (stand.ei) {
+      stand.ei.noch--;
+      if (stand.ei.noch <= 0) schluepfen();
+      else zeigen();
       return;
     }
-    if (!m.boss || alleDa) return;
-    st.ohneEi++;
-    const erstes = !begleiterAnzahl() && !S.stat.eier && m.ober;   // erstes Ei beim ersten Oberwächter sicher
-    if (erstes || st.ohneEi >= EI_SPAETESTENS || Math.random() < (m.ober ? EI_CHANCE_OBER : EI_CHANCE_WACHE)) eiGeben(m.li);
+
+    // Sonst: nur Wächter können ein Ei fallen lassen (und nur, solange noch Tiere fehlen)
+    const alleDa = begleiterAnzahl() >= BEGLEITER.length;
+    if (!monster.boss || alleDa) return;
+
+    stand.ohneEi++;
+    const erstesEi = !begleiterAnzahl() && !S.stat.eier && monster.ober;   // beim ersten Oberwächter gibt es sicher ein Ei
+    const zuLangeNichts = stand.ohneEi >= EI_SPAETESTENS;
+    const glueck = Math.random() < (monster.ober ? EI_CHANCE_OBER : EI_CHANCE_WACHE);
+    if (erstesEi || zuLangeNichts || glueck) eiGeben(monster.li);
   }
+
   function schluepfen() {
-    const st = begleiterStand(), li = st.ei ? st.ei.li : 0;
-    const fehlt = BEGLEITER.filter(t => !st.tiere[t.id]);
-    st.ei = null;
-    if (!fehlt.length) return zeigen();
-    const t = fehlt.find(x => x.li === li % LANDSCHAFTEN.length) || fehlt[Math.floor(Math.random() * fehlt.length)];
-    st.tiere[t.id] = Date.now();
-    if (!st.aktiv) st.aktiv = t.id;
+    const stand = begleiterStand();
+    const herkunft = stand.ei ? stand.ei.li : 0;
+    const fehlen = BEGLEITER.filter(tier => !stand.tiere[tier.id]);
+    stand.ei = null;
+    if (!fehlen.length) return zeigen();
+
+    // Zuerst das Tier aus der Landschaft des Eis, sonst ein zufälliges fehlendes
+    const tier = fehlen.find(x => x.li === herkunft % LANDSCHAFTEN.length) || fehlen[Math.floor(Math.random() * fehlen.length)];
+    stand.tiere[tier.id] = Date.now();
+    if (!stand.aktiv) stand.aktiv = tier.id;   // das erste Tier kommt gleich mit
     S.stat.geschluepft = (S.stat.geschluepft || 0) + 1;
-    speichern(); zeigen(); ton.frei(); ui.alles();
-    if (!$("overlay")) {
-      ui.fenster(`${ICON("ei")} ${T("Geschlüpft!", "Hatched!")}`,
-        `<div class="schluepfBild">${begleiterSvg(t)}</div>
-         <p class="schluepfText">${T(`Juhu! <b>${N(t)}</b> ist geschlüpft!`, E`Hooray! <b>${N(t)}</b> has hatched!`)}</p>
-         <p class="schluepfBonus">${ICON("pfote")} ${T(t.textDe, t.textEn)} · ${T("haut mit der Pfote mit zu", "joins in with paw swipes")}</p>`,
-        st.aktiv === t.id ? undefined : [[T("Später", "Later"), ui.fensterZu], [T("Mitnehmen!", "Take along!"), () => { waehlen(t.id); ui.fensterZu(); }, "haupt"]]);
-    }
-  }
-  function waehlen(id) { const st = begleiterStand(); if (!st.tiere[id]) return; st.aktiv = id; speichern(); zeigen(); ui.alles(); }
 
-  // ---------- Pfotenhieb: der aktive Begleiter haut mit zu ----------
+    speichern();
+    zeigen();
+    ton.frei();
+    ui.alles();
+
+    // Fenster "Geschlüpft!" (nicht, wenn gerade ein anderes Fenster offen ist)
+    if ($("overlay")) return;
+    const knoepfe = stand.aktiv === tier.id
+      ? undefined   // kommt sowieso schon mit
+      : [[T("Später", "Later"), ui.fensterZu], [T("Mitnehmen!", "Take along!"), () => { waehlen(tier.id); ui.fensterZu(); }, "haupt"]];
+    ui.fenster(`${ICON("ei")} ${T("Geschlüpft!", "Hatched!")}`,
+      `<div class="schluepfBild">${begleiterSvg(tier)}</div>
+         <p class="schluepfText">${T(`Juhu! <b>${N(tier)}</b> ist geschlüpft!`, E`Hooray! <b>${N(tier)}</b> has hatched!`)}</p>
+         <p class="schluepfBonus">${ICON("pfote")} ${T(tier.textDe, tier.textEn)} · ${T("haut mit der Pfote mit zu", "joins in with paw swipes")}</p>`,
+      knoepfe);
+  }
+
+  // Ein Tier mitnehmen
+  function waehlen(id) {
+    const stand = begleiterStand();
+    if (!stand.tiere[id]) return;
+    stand.aktiv = id;
+    speichern();
+    zeigen();
+    ui.alles();
+  }
+
+
+  // =====================================================
+  //  Pfotenhieb (läuft 10× pro Sekunde)
+  // =====================================================
+  //  Das mitgenommene Tier haut einmal pro Sekunde zu (Tupf: zweimal), so stark wie ein Klick.
   function takt() {
-    const jetzt = Date.now(), dt = Math.min(1, (jetzt - letzt) / 1000); letzt = jetzt;
-    const t = begleiterAktiv();
-    if (!t || !M || M.tot || $("overlay")) { rest = 0; return; }
-    rest += dt * (begleiterBonus("tempo") || 1);   // 1 Hieb pro Sekunde, Tupf: 2
-    while (rest >= 1 && M && !M.tot) {
-      rest--;
-      const krit = Math.random() < kritChance();
-      const d = klickSchaden() * (begleiterBonus("pfote") || 1) * (krit ? REGEL.kritMal : 1);
-      const b = $("buehne").getBoundingClientRect(), r = $("monster").getBoundingClientRect();
-      ui.trefferZahl(d, krit, r.left - b.left + r.width * (0.3 + Math.random() * 0.4), r.top - b.top + r.height * (0.35 + Math.random() * 0.3));
-      schaden(d, "pfote");
-      const k = $("begleiterTier"); if (k) { k.classList.remove("hieb"); void k.offsetWidth; k.classList.add("hieb"); }
+    const jetzt = Date.now();
+    const sekunden = Math.min(1, (jetzt - letzterTakt) / 1000);
+    letzterTakt = jetzt;
+
+    const tier = begleiterAktiv();
+    if (!tier || !M || M.tot || $("overlay")) { hiebRest = 0; return; }
+
+    hiebRest += sekunden * (begleiterBonus("tempo") || 1);
+    while (hiebRest >= 1 && M && !M.tot) {
+      hiebRest--;
+      pfotenhieb();
     }
   }
 
-  // ---------- Anzeige auf der Bühne ----------
-  function zeigen() {
-    const st = begleiterStand(), t = begleiterAktiv(), f = $("monsterFlaeche");
-    let tier = $("begleiterTier"), nest = $("nest");
-    if (t) {
-      if (!tier) { tier = el("button", "", ""); tier.id = "begleiterTier"; f.appendChild(tier); tier.onpointerdown = e => e.stopPropagation(); tier.onclick = oeffnen; }
-      if (tier.dataset.id !== t.id) { tier.dataset.id = t.id; tier.innerHTML = begleiterSvg(t); }
-      tier.title = N(t) + " · " + T(t.textDe, t.textEn); tier.setAttribute("aria-label", N(t));
-    } else if (tier) tier.remove();
-    if (st.ei) {
-      if (!nest) { nest = el("button", "", ""); nest.id = "nest"; f.appendChild(nest); nest.onpointerdown = e => e.stopPropagation(); nest.onclick = oeffnen; }
-      if (nest.dataset.li !== String(st.ei.li)) { nest.dataset.li = st.ei.li; nest.innerHTML = eiSvg(st.ei.li) + `<span class="nestZahl"></span>`; }
-      nest.querySelector(".nestZahl").textContent = st.ei.noch;
-      nest.style.setProperty("--anteil", 1 - st.ei.noch / EI_SCHLUEPFEN);
-      nest.classList.toggle("wackelt", st.ei.noch <= 10);
-      nest.title = T(`Noch ${st.ei.noch} Monster bis zum Schlüpfen`, E`${st.ei.noch} more monsters until it hatches`);
-      nest.setAttribute("aria-label", nest.title);
-    } else if (nest) nest.remove();
-    knopf();
-  }
-  function knopf() {
-    const k = $("knopfBegleiter"), st = begleiterStand();
-    k.classList.toggle("versteckt", !st.ei && !begleiterAnzahl());
+  function pfotenhieb() {
+    const krit = Math.random() < kritChance();
+    const schadenWert = klickSchaden() * (begleiterBonus("pfote") || 1) * (krit ? REGEL.kritMal : 1);
+
+    // Schadenszahl irgendwo auf dem Monster erscheinen lassen
+    const buehne = $("buehne").getBoundingClientRect();
+    const monster = $("monster").getBoundingClientRect();
+    const x = monster.left - buehne.left + monster.width * (0.3 + Math.random() * 0.4);
+    const y = monster.top - buehne.top + monster.height * (0.35 + Math.random() * 0.3);
+    ui.trefferZahl(schadenWert, krit, x, y);
+    schaden(schadenWert, "pfote");
+
+    // Hieb-Animation neu starten (Klasse weg, kurz warten, Klasse wieder dran)
+    const tierEl = $("begleiterTier");
+    if (tierEl) {
+      tierEl.classList.remove("hieb");
+      void tierEl.offsetWidth;
+      tierEl.classList.add("hieb");
+    }
   }
 
-  // ---------- Fenster ----------
-  function oeffnen() {
-    const st = begleiterStand(), n = begleiterAnzahl();
-    const nest = st.ei
-      ? `<div class="nestBox"><div class="nestBild">${eiSvg(st.ei.li)}</div><div><b>${T("Ein Ei im Nest!", "An egg in the nest!")}</b><br>${T(`Noch <b>${st.ei.noch}</b> Monster, dann schlüpft es.`, E`<b>${st.ei.noch}</b> more monsters, then it hatches.`)}
-          <div class="nestBalken"><span style="width:${(1 - st.ei.noch / EI_SCHLUEPFEN) * 100}%"></span></div></div></div>`
-      : `<div class="nestBox leer"><div class="nestBild">${ICON("ei")}</div><div>${n >= BEGLEITER.length ? T("Du hast alle Begleiter gefunden!", "You found all companions!") : T("Kein Ei im Nest. Wächter lassen manchmal eins fallen.", "No egg in the nest. Guardians sometimes drop one.")}</div></div>`;
-    const karten = BEGLEITER.map(t => {
-      const hat = !!st.tiere[t.id], dabei = st.aktiv === t.id;
-      return `<div class="begleiterKarte${hat ? "" : " unbekannt"}${dabei ? " dabei" : ""}">
-        <div class="begleiterBild">${begleiterSvg(t)}</div>
-        <b>${hat ? N(t) : "???"}</b>
-        <small>${hat ? T(t.textDe, t.textEn) : T(`Zu Hause: ${N(LANDSCHAFTEN[t.li])}`, E`Home: ${N(LANDSCHAFTEN[t.li])}`)}</small>
-        ${hat ? (dabei ? `<span class="dabeiMarke">${ICON("haken")} ${T("Dabei!", "With you!")}</span>` : `<button class="knopf klein" data-id="${t.id}">${T("Mitnehmen", "Take along")}</button>`) : ""}
+
+  // =====================================================
+  //  Anzeige auf der Bühne: Tier und Nest
+  // =====================================================
+  function zeigen() {
+    tierZeigen();
+    nestZeigen();
+    knopfAuffrischen();
+  }
+
+  // Ein Knopf auf der Bühne, der beim Antippen das Begleiter-Fenster öffnet
+  function buehnenKnopf(id) {
+    const knopf = el("button", "", "");
+    knopf.id = id;
+    knopf.onpointerdown = e => e.stopPropagation();   // kein Klick aufs Monster dahinter
+    knopf.onclick = oeffnen;
+    $("monsterFlaeche").appendChild(knopf);
+    return knopf;
+  }
+
+  function tierZeigen() {
+    const tier = begleiterAktiv();
+    let tierEl = $("begleiterTier");
+    if (!tier) {
+      if (tierEl) tierEl.remove();
+      return;
+    }
+    if (!tierEl) tierEl = buehnenKnopf("begleiterTier");
+    if (tierEl.dataset.id !== tier.id) {   // nur neu zeichnen, wenn ein anderes Tier dran ist
+      tierEl.dataset.id = tier.id;
+      tierEl.innerHTML = begleiterSvg(tier);
+    }
+    tierEl.title = N(tier) + " · " + T(tier.textDe, tier.textEn);
+    tierEl.setAttribute("aria-label", N(tier));
+  }
+
+  function nestZeigen() {
+    const ei = begleiterStand().ei;
+    let nest = $("nest");
+    if (!ei) {
+      if (nest) nest.remove();
+      return;
+    }
+    if (!nest) nest = buehnenKnopf("nest");
+    if (nest.dataset.li !== String(ei.li)) {
+      nest.dataset.li = ei.li;
+      nest.innerHTML = eiSvg(ei.li) + `<span class="nestZahl"></span>`;
+    }
+    nest.querySelector(".nestZahl").textContent = ei.noch;
+    nest.style.setProperty("--anteil", 1 - ei.noch / EI_SCHLUEPFEN);   // für die Fortschritts-Anzeige im CSS
+    nest.classList.toggle("wackelt", ei.noch <= 10);                    // kurz vorm Schlüpfen wackelt es
+    nest.title = T(`Noch ${ei.noch} Monster bis zum Schlüpfen`, E`${ei.noch} more monsters until it hatches`);
+    nest.setAttribute("aria-label", nest.title);
+  }
+
+  // Der Knopf oben: erst sichtbar, wenn es ein Ei oder ein Tier gibt
+  function knopfAuffrischen() {
+    const stand = begleiterStand();
+    $("knopfBegleiter").classList.toggle("versteckt", !stand.ei && !begleiterAnzahl());
+  }
+
+
+  // =====================================================
+  //  Das Fenster
+  // =====================================================
+
+  // Oben im Fenster: das Nest (mit Ei und Balken) oder ein Hinweis
+  function nestKasten(stand, anzahl) {
+    if (stand.ei) {
+      const anteil = (1 - stand.ei.noch / EI_SCHLUEPFEN) * 100;
+      return `<div class="nestBox"><div class="nestBild">${eiSvg(stand.ei.li)}</div><div><b>${T("Ein Ei im Nest!", "An egg in the nest!")}</b><br>${T(`Noch <b>${stand.ei.noch}</b> Monster, dann schlüpft es.`, E`<b>${stand.ei.noch}</b> more monsters, then it hatches.`)}
+          <div class="nestBalken"><span style="width:${anteil}%"></span></div></div></div>`;
+    }
+    const text = anzahl >= BEGLEITER.length
+      ? T("Du hast alle Begleiter gefunden!", "You found all companions!")
+      : T("Kein Ei im Nest. Wächter lassen manchmal eins fallen.", "No egg in the nest. Guardians sometimes drop one.");
+    return `<div class="nestBox leer"><div class="nestBild">${ICON("ei")}</div><div>${text}</div></div>`;
+  }
+
+  // Eine Karte pro Tier
+  function karte(tier, stand) {
+    const hat = !!stand.tiere[tier.id];
+    const dabei = stand.aktiv === tier.id;
+
+    const text = hat ? T(tier.textDe, tier.textEn) : T(`Zu Hause: ${N(LANDSCHAFTEN[tier.li])}`, E`Home: ${N(LANDSCHAFTEN[tier.li])}`);
+    let unten = "";
+    if (hat && dabei) unten = `<span class="dabeiMarke">${ICON("haken")} ${T("Dabei!", "With you!")}</span>`;
+    if (hat && !dabei) unten = `<button class="knopf klein" data-id="${tier.id}">${T("Mitnehmen", "Take along")}</button>`;
+
+    return `<div class="begleiterKarte${hat ? "" : " unbekannt"}${dabei ? " dabei" : ""}">
+        <div class="begleiterBild">${begleiterSvg(tier)}</div>
+        <b>${hat ? N(tier) : "???"}</b>
+        <small>${text}</small>
+        ${unten}
       </div>`;
-    }).join("");
-    const f = ui.fenster(`${ICON("pfote")} ${T("Begleiter", "Companions")}`,
-      `${nest}<p class="begleiterKopf"><b>${n} / ${BEGLEITER.length}</b> ${T("gefunden", "found")} · ${T("jeder Begleiter", "each companion")} <b>+${Math.round(BEGLEITER_SAMMEL * 100)}&nbsp;%</b> ${T("Schaden", "damage")} · ${T("der mitgenommene haut mit zu", "the one you take along swipes too")}</p>
+  }
+
+  function oeffnen() {
+    const stand = begleiterStand();
+    const anzahl = begleiterAnzahl();
+    const karten = BEGLEITER.map(tier => karte(tier, stand)).join("");
+
+    const fenster = ui.fenster(`${ICON("pfote")} ${T("Begleiter", "Companions")}`,
+      `${nestKasten(stand, anzahl)}<p class="begleiterKopf"><b>${anzahl} / ${BEGLEITER.length}</b> ${T("gefunden", "found")} · ${T("jeder Begleiter", "each companion")} <b>+${Math.round(BEGLEITER_SAMMEL * 100)}&nbsp;%</b> ${T("Schaden", "damage")} · ${T("der mitgenommene haut mit zu", "the one you take along swipes too")}</p>
        <div class="begleiterRaster">${karten}</div>`);
-    f.classList.add("begleiterFenster");
-    f.querySelectorAll("[data-id]").forEach(b => b.onclick = () => { waehlen(b.dataset.id); oeffnen(); });
+    fenster.classList.add("begleiterFenster");
+
+    // "Mitnehmen" → Tier wählen und Fenster neu aufbauen
+    fenster.querySelectorAll("[data-id]").forEach(knopf => {
+      knopf.onclick = () => { waehlen(knopf.dataset.id); oeffnen(); };
+    });
     S.stat.begleiterOffen = (S.stat.begleiterOffen || 0) + 1;
   }
+
+
+  // ----- Beim Spielstart -----
   function aufbauen() {
-    const k = $("knopfBegleiter");
-    k.innerHTML = ICON("pfote"); k.title = T("Begleiter", "Companions"); k.setAttribute("aria-label", T("Begleiter", "Companions"));
-    k.onclick = oeffnen;
-    begleiterStand(); zeigen();
+    const knopf = $("knopfBegleiter");
+    knopf.innerHTML = ICON("pfote");
+    knopf.title = T("Begleiter", "Companions");
+    knopf.setAttribute("aria-label", T("Begleiter", "Companions"));
+    knopf.onclick = oeffnen;
+    begleiterStand();
+    zeigen();
     setInterval(takt, 100);
   }
+
   return { aufbauen, besiegt, zeigen, oeffnen, eiGeben, schluepfen, waehlen };
 })();
