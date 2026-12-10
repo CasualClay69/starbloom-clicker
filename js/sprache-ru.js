@@ -478,7 +478,6 @@ const SPRACHE_RU = {
   "Starbloom is played upright.": "В Starbloom играют вертикально.",
   "Star Journey": "Звёздное путешествие",
   "Options": "Настройки",
-  "Formula editor (F8)": "Редактор формул (F8)",
   "Advance automatically": "Идти дальше автоматически",
   "Max": "Макс",
   "<b>Next</b><br>Levels the hero up to the next goal: upgrade, skill or damage milestone (×{0} every {1} levels).": "<b>Далее</b><br>Поднимает героя до следующей цели: улучшение, умение или веха урона (×{0} каждые {1} уровней).",
@@ -525,7 +524,6 @@ const SPRACHE_RU = {
   "Total gold": "Всего золота",
   "Highest zone": "Самая дальняя зона",
   "Star journeys": "Звёздные путешествия",
-  "Keys: 1–5 skills · A auto-advance · ← → zone · F8 formula editor": "Клавиши: 1–5 умения · A авто-вперёд · ← → зона · F8 редактор формул",
   "Delete save": "Удалить сохранение",
   "Really delete everything?": "Правда всё удалить?",
   "Welcome back!": "С возвращением!",
@@ -691,4 +689,7 @@ const SPRACHE_RU = {
   "Zone name: the first and last letter have a full outline again, and long names are no longer hidden by the board or the box.": "Название зоны: у первой и последней буквы снова полная обводка, а длинные названия больше не закрываются доской или коробкой.",
   "The language buttons look the same in both color versions.": "Кнопки выбора языка выглядят одинаково в обеих цветовых версиях.",
   "Stickers “Busy Fingers”: now 5,000 and 12,000 clicks instead of 10,000 and 50,000 – easy to reach in 10 hours.": "Наклейки «Быстрые пальчики»: теперь 5 000 и 12 000 нажатий вместо 10 000 и 50 000 – легко успеть за 10 часов.",
+  "Starbloom is made by 10 Hour Games: at the start our alarm clock rings briefly, and the studio logo sits at the bottom of the options.": "Starbloom создаёт студия 10 Hour Games: при запуске ненадолго звенит наш будильник, а внизу настроек есть логотип студии.",
+  "“Check for update”: the answer now appears right in the options window.": "«Проверить обновления»: ответ теперь появляется прямо в окне настроек.",
+  "The formula editor has been removed, and on phones the options no longer list PC keys.": "Редактор формул убран, а на телефоне в настройках больше не показываются клавиши для ПК.",
 };

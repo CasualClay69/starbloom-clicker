@@ -15,6 +15,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/stil.css">
 </head>
 <body>
@@ -28,7 +29,6 @@
       <button id="knopfBegleiter" class="knopf rund versteckt"></button>
       <button id="knopfBuch" class="knopf rund"></button>
       <button id="knopfAlbum" class="knopf rund"></button>
-      <button id="knopfEditor" class="knopf rund"></button>
       <button id="knopfFortschritt" class="knopf rund"></button>
       <button id="knopfOptionen" class="knopf rund"></button>
     </div>
@@ -78,6 +78,7 @@
     <div id="heldenSchleier"></div>
   </main>
   <div id="tipp"></div>
+  <div id="studioBild"></div>
   <div id="startBild"><div class="startMitte"><span id="startBluete"></span><b>Starbloom<small>Clicker</small></b></div>
     <div class="startFuss">Ein Spiel von Stefan R.<span id="startVersion"></span></div></div>
   <div id="drehHinweis"><span id="drehBluete"></span><div class="handy"></div><b id="drehText">Bitte dreh dein Handy</b><span id="drehText2">Starbloom spielst du hochkant.</span></div>
@@ -88,6 +89,7 @@
   <script src="js/sprache-es.js"></script>
   <script src="js/sprache-pt.js"></script>
   <script src="js/basis.js"></script>
+  <script src="js/studio.js"></script>
   <script src="js/formeln.js"></script>
   <script src="js/daten.js"></script>
   <script src="js/icons.js"></script>
@@ -108,7 +110,6 @@
   <script src="js/kleider.js"></script>
   <script src="js/fortschritt.js"></script>
   <script src="js/dev.js"></script>
-  <script src="js/editor.js"></script>
   <script src="js/app.js"></script>
   <script src="js/main.js"></script>
 </body>

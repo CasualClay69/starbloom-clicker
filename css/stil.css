@@ -302,33 +302,11 @@ button { font-family: inherit; color: inherit; cursor: var(--zeiger-knopf); }
 .statListe b { font-weight: 700; font-variant-numeric: tabular-nums; }
 .hinweis { font-size: 0.85rem; color: var(--tinte-weich); }
 
-/* ---------- Formel-Editor ---------- */
-.editor { display: grid; grid-template-columns: 1.1fr 1fr; gap: 26px; }
-.edSpalte h3 { margin: 16px 0 6px; font-size: 1.08rem; font-weight: 700; }
-.edSpalte h3:first-child { margin-top: 0; }
-.edZeile { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 10px; border-radius: 12px; font-size: 0.92rem; }
-.edZeile:nth-child(even) { background: #fff; }
-.edZeile.geaendert { background: #fff1c2; }
-.edZeile small { display: block; font-size: 0.72rem; color: var(--tinte-weich); opacity: 0.8; }
-.editor input, .editor select { font-family: inherit; font-size: 0.95rem; font-weight: 600; width: 120px; padding: 5px 9px; border: 2px solid var(--tinte); border-radius: 10px; background: #fff; color: var(--tinte); font-variant-numeric: tabular-nums; }
-.editor input:focus, .editor select:focus { outline: 3px solid #ffb8d8; outline-offset: 1px; }
-.edHelden { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-.edHelden td, .edHelden th { padding: 4px 6px; text-align: left; }
-.edHelden input { width: 130px; }
-.editor select { width: auto; }
-.edVorschau { position: sticky; top: 0; align-self: start; }
-.formelText { background: #fff; border: 2px solid var(--tinte); border-radius: 14px; padding: 10px 14px; font-size: 0.88rem; line-height: 1.75; }
-.edTabelle { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.86rem; margin-top: 10px; background: #fff; border: 2px solid var(--tinte); border-radius: 12px; overflow: hidden; font-variant-numeric: tabular-nums; }
-.edTabelle th { background: #ffe3f0; font-weight: 700; }
-.edTabelle td, .edTabelle th { padding: 4px 9px; text-align: right; border-bottom: 1px solid #f1e3ee; }
-.edTabelle tr:last-child td { border-bottom: 0; }
-.edTabelle td:first-child, .edTabelle th:first-child { text-align: left; }
 code { background: #fff; border: 1px solid #e5cfe0; border-radius: 5px; padding: 0 5px; }
 
 @media (max-width: 900px) {
   #spielfeld { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
   #buehne { order: -1; }
-  .editor { grid-template-columns: 1fr; }
   .logoText { font-size: 1.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; } }
@@ -515,7 +493,7 @@ input[type="number"], input[type="text"], textarea { cursor: text; }
 @media (max-width: 640px) and (orientation: portrait) {
   body { height: 100dvh; }
   #kopf { flex-wrap: wrap; gap: 6px 8px; padding: max(8px, env(safe-area-inset-top)) 10px 6px; }
-  .logoText, #knopfEditor { display: none; }
+  .logoText { display: none; }
   .logoBluete { width: 36px; height: 36px; }
   .wertBox { height: 44px; gap: 6px; padding: 0 12px 0 4px; flex: 1 1 0; min-width: 0; }
   .wertBox.gold, .wertBox.blueten { width: auto; margin-left: 0; }
@@ -1072,3 +1050,58 @@ html.stil-blau .kleidBalken i { background: linear-gradient(90deg, #8fc0ff, #ffd
 #gebietName, #monsterName { padding: 2px 4px; }
 #gebietName span { white-space: nowrap; }   /* umbrechen nur zwischen Name und "Gebiet 12" */
 .logoText { padding: 2px 4px; }
+
+/* =====================================================
+   STUDIO-SPLASH "10 Hour Games" (js/studio.js)
+   ===================================================== */
+#studioBild { position: fixed; inset: 0; z-index: 301; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 50% 40%, #fffdf6 0, #fff3d6 50%, #ffe6c2 100%); transition: opacity 0.45s, visibility 0.45s; }
+#studioBild.weg { opacity: 0; visibility: hidden; pointer-events: none; }
+#studioBild.laedt .studioLogo { visibility: hidden; animation: none; }
+#studioBild::before { content: ""; position: absolute; inset: 0; opacity: 0.5;
+  background: radial-gradient(circle at 1px 1px, rgba(59, 35, 64, 0.08) 1.3px, transparent 1.8px) 0 0 / 24px 24px; }
+.studioLogo { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; animation: studioRein 0.75s cubic-bezier(.25, 1.6, .5, 1) both; }
+.studioWecker { width: min(250px, 58vw, 34vh); height: auto; overflow: visible; filter: drop-shadow(0 8px 10px rgba(59, 35, 64, 0.18)); }
+.studioWecker .studioGlocke { transform-box: fill-box; animation: studioKlingeln 0.16s ease-in-out 0.8s 6 alternate; }
+.studioWecker .studioGlocke.links { transform-origin: 100% 100%; }
+.studioWecker .studioGlocke.rechts { transform-origin: 0% 100%; animation-direction: alternate-reverse; }
+.studioWecker .studioFunkel { transform-box: fill-box; transform-origin: 50% 50%; animation: studioFunkeln 1.4s ease-in-out infinite; }
+.studioWecker .studioFunkel.zwei { animation-delay: 0.6s; }
+.studioWecker .studioAugen { transform-box: fill-box; transform-origin: 50% 50%; animation: studioBlinzeln 3s ease-in-out 1.3s infinite; }
+.studioSchrift { display: flex; flex-direction: column; align-items: center; line-height: 0.9; font-family: var(--schrift); }
+.studioSchrift b { font-size: clamp(2.9rem, 12vw, 4.6rem); font-weight: 700; color: #fff; letter-spacing: 0.04em; -webkit-text-stroke: 8px var(--tinte); paint-order: stroke fill; padding: 0 6px; }
+.studioSchrift .studioZehn { color: var(--gelb); }
+.studioSchrift small { display: flex; gap: 0.06em; margin-top: 2px; font-size: clamp(1.9rem, 8vw, 3rem); font-weight: 700; letter-spacing: 0.02em;
+  -webkit-text-stroke: 7px var(--tinte); paint-order: stroke fill; padding: 0 6px; }
+.studioSchrift small i { font-style: normal; display: inline-block; animation: studioHuepf 0.5s cubic-bezier(.3, 1.8, .5, 1) both; }
+.studioSchrift small i:nth-child(1) { color: #ff7eb6; animation-delay: 0.35s; rotate: -6deg; }
+.studioSchrift small i:nth-child(2) { color: #ffd23d; animation-delay: 0.42s; rotate: 4deg; translate: 0 -3px; }
+.studioSchrift small i:nth-child(3) { color: #74d66c; animation-delay: 0.49s; rotate: -3deg; }
+.studioSchrift small i:nth-child(4) { color: #5fb0ff; animation-delay: 0.56s; rotate: 5deg; translate: 0 -3px; }
+.studioSchrift small i:nth-child(5) { color: #b9a2ff; animation-delay: 0.63s; rotate: -5deg; }
+@keyframes studioHuepf { 0% { transform: translateY(14px) scale(0.4); opacity: 0; } }
+@keyframes studioRein { 0% { transform: scale(0.55) translateY(20px); opacity: 0; } }
+@keyframes studioKlingeln { from { rotate: -9deg; } to { rotate: 9deg; } }
+@keyframes studioFunkeln { 0%, 100% { scale: 0.7; opacity: 0.6; } 50% { scale: 1.15; opacity: 1; } }
+@keyframes studioBlinzeln { 0%, 92%, 100% { scale: 1 1; } 96% { scale: 1 0.1; } }
+@media (prefers-reduced-motion: reduce) { .studioLogo, .studioWecker * { animation: none !important; } }
+
+/* Antwort auf "Nach Update suchen" im Options-Fenster */
+.updateAntwort { margin: 0; text-align: right; font-weight: 600; font-size: 0.9rem; min-height: 0; }
+.updateAntwort:empty { display: none; }
+.updateAntwort.gut { color: var(--gruen-tief); }
+.updateAntwort.schlecht { color: #c0394a; }
+
+/* Studio-Logo klein unten in den Optionen */
+.optStudio { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 14px; padding-top: 12px; border-top: 2px dashed #ecdbe8; }
+.optStudio > small { font-weight: 600; font-size: 0.82rem; color: var(--tinte-weich); }
+.optStudio .studioLogo { flex-direction: row; gap: 10px; animation: none; }
+.optStudio .studioWecker { width: 58px; filter: drop-shadow(0 3px 4px rgba(59, 35, 64, 0.18)); }
+.optStudio .studioWecker * { animation: none !important; }
+.optStudio .studioSchrift { align-items: flex-start; line-height: 1.05; gap: 3px; }
+.optStudio .studioSchrift b { font-size: 1.6rem; -webkit-text-stroke-width: 5px; padding: 0 3px; }
+.optStudio .studioSchrift small { font-size: 1.15rem; -webkit-text-stroke-width: 4.5px; margin-top: 0; padding: 0 3px; gap: 0.1em; }
+.optStudio .studioSchrift small i { animation: none; }
+
+/* Tasten-Erklärung nur zeigen, wenn es eine Tastatur/Maus gibt (nicht am Handy/Tablet) */
+@media (hover: none) and (pointer: coarse) { .tastenHinweis { display: none; } }

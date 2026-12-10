@@ -75,17 +75,8 @@ pruefe("Offline-Gold + Willkommensfenster", await ev(`S.gold > 0 && !!$("overlay
 if (bilder) await bild(`werkzeuge/bild-${sprache}-willkommen.png`);
 await ev(`ui.fensterZu(); true`);
 
-// 9) Formel-Editor
-await ev(`editor.oeffnen(); true`); await schlaf(300);
-pruefe("Editor offen mit allen Werten", await ev(`document.querySelectorAll(".editor [data-regel]").length === REGEL_LISTE.length`));
-await ev(`(() => { const i = document.querySelector('[data-regel="goldTeiler"]'); i.value = 6; i.dispatchEvent(new Event("input", { bubbles: true })); return true; })()`);
-if (bilder) await bild(`werkzeuge/bild-${sprache}-editor.png`);
-await ev(`[...document.querySelectorAll(".fensterKnoepfe .haupt")].pop().click(); true`);
-pruefe("Editor übernimmt und speichert", await ev(`REGEL.goldTeiler === 6 && JSON.parse(localStorage.getItem("starbloom-regeln")).regel.goldTeiler === 6`));
-await ev(`location.reload(); true`); await schlaf(1500);
-pruefe("Regel bleibt nach Neuladen", await ev(`REGEL.goldTeiler === 6`));
-await ev(`editor.oeffnen(); [...document.querySelectorAll(".fensterKnoepfe .gefahr")][0].click(); [...document.querySelectorAll(".fensterKnoepfe .haupt")].pop().click(); true`);
-pruefe("Standard wiederhergestellt", await ev(`REGEL.goldTeiler === REGEL_STANDARD.goldTeiler && localStorage.getItem("starbloom-regeln") === '{"regel":{},"helden":{}}'`));
+// 9) Formel-Editor ist ausgebaut
+pruefe("kein Formel-Editor im Spiel", await ev(`typeof editor === "undefined" && !$("knopfEditor")`));
 
 // 10) Optionen, alle Landschaften zeichnen
 await ev(`ui.fensterZu(); $("knopfOptionen").click(); true`);

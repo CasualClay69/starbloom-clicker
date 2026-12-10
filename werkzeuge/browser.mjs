@@ -28,7 +28,7 @@ export async function starte({ breite = 1600, hoehe = 900, sprache = "de", handy
   await cdp("Page.navigate", { url: adresse }); await schlaf(800);
   await ev(`localStorage.clear(); localStorage.setItem("starbloom-sprache", "${sprache}"); true`);
   await cdp("Page.navigate", { url: adresse }); await schlaf(1200);
-  await ev(`document.getElementById("startBild")?.remove(); true`);   // Startbild würde Klicks abfangen
+  await ev(`document.getElementById("startBild")?.remove(); document.getElementById("studioBild")?.remove(); true`);   // Start-/Studiobild würden Klicks abfangen
   const bild = async datei => { const b = await cdp("Page.captureScreenshot", { format: "png" }); fs.writeFileSync(datei, Buffer.from(b.result.data, "base64")); };
   const klickBei = async (x, y) => { for (const type of ["mousePressed", "mouseReleased"]) await cdp("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 }); };
   const ende = async () => { try { ws.close(); } catch (e) {} edge.kill(); await schlaf(300); try { fs.rmSync(profil, { recursive: true, force: true }); } catch (e) {} };

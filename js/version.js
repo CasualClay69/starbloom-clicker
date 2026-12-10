@@ -2,13 +2,16 @@
 //  VERSION – bei jeder Änderung hochzählen (sonst bekommen Spieler die neuen Dateien nicht).
 //  Neue Version: APP_VERSION, APP_NEU, APP_NEU_EN ändern UND oben in VERSIONEN einen Eintrag ergänzen.
 // =====================================================
-const APP_VERSION = "2.9";
+const APP_VERSION = "3.0";
 // Kurz, was neu ist (steht im Update-Fenster älterer Versionen). Keine Anführungszeichen im Text.
 const APP_NEU = "Neu: Sternbilder! Jeder Oberwächter schenkt dir ein Sternbild zum Nachzeichnen.";
 const APP_NEU_EN = "New: Constellations! Every head guardian gives you a constellation to trace.";
 
 // Alle Versionen, die neueste zuerst (Optionen → Neuigkeiten)
 const VERSIONEN = [
+  { v: "3.0", datum: "2026-12-10",
+    de: ["Starbloom kommt von 10 Hour Games: Beim Start klingelt kurz unser Wecker, und unten in den Optionen steht das Studio-Logo.", "„Nach Update suchen“: Die Antwort steht jetzt direkt im Options-Fenster.", "Der Formel-Editor ist ausgebaut, und am Handy stehen in den Optionen keine PC-Tasten mehr."],
+    en: ["Starbloom is made by 10 Hour Games: at the start our alarm clock rings briefly, and the studio logo sits at the bottom of the options.", "“Check for update”: the answer now appears right in the options window.", "The formula editor has been removed, and on phones the options no longer list PC keys."] },
   { v: "2.9", datum: "2026-12-10",
     de: ["Gebietsname: Der erste und letzte Buchstabe hat wieder einen vollen Rand, und lange Namen werden nicht mehr von Brett oder Kiste verdeckt.", "Die Sprach-Knöpfe sehen in beiden Farb-Versionen gleich aus.", "Sticker „Fleißige Finger“: jetzt 5.000 und 12.000 Klicks statt 10.000 und 50.000 – gut in 10 Stunden schaffbar."],
     en: ["Zone name: the first and last letter have a full outline again, and long names are no longer hidden by the board or the box.", "The language buttons look the same in both color versions.", "Stickers “Busy Fingers”: now 5,000 and 12,000 clicks instead of 10,000 and 50,000 – easy to reach in 10 hours."] },

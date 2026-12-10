@@ -19,8 +19,6 @@ for (const [z, st] of reihe) {
   await bild(`werkzeuge/bilder/${sprache}-${++n}-gebiet${z}.png`);
   await ev(`gesamtDps = window.__dps; true`);
 }
-await ev(`editor.oeffnen(); true`); await schlaf(700);
-await bild(`werkzeuge/bilder/${sprache}-editor.png`);
 await ev(`ui.fensterZu(); $("knopfOptionen").click(); true`); await schlaf(700);
 await bild(`werkzeuge/bilder/${sprache}-optionen.png`);
 console.log("Fehler:", fehler);

@@ -580,108 +580,109 @@
 579	Starbloom é jogado na vertical.
 580	Viagem Estelar
 581	Opções
-582	Editor de fórmulas (F8)
-583	Avançar automaticamente
-584	Máx.
-585	<b>Próx.</b><br>Leva o herói até a próxima meta: melhoria, habilidade ou marco de dano (×{0} a cada {1} níveis).
-586	Dica!
-587	Recarga
-588	Desbloquear: {0} nível {1}
-589	 comprado
-590	a partir do nível {0}
-591	Nv.
-592	por toque
-593	DPS
-594	até o nível {0}
-595	Contratar
-596	+1 nível
-597	+{0} níveis
-598	herói para comprar
-599	heróis para comprar
-600	Zona
-601	 Um monstro brilhante! Pegue-o!
-602	 Zona concluída
-603	Traga as cores de volta!
-604	Derrote o guardião!
-605	monstros
-606	<b>Brilho pego!</b> +{0} de ouro · novo carimbo no seu livro
-607	 Guardião derrotado!
-608	Estrelores: aprenda novos poderes na Árvore Estelar. Uma Viagem Estelar te dá agora +{0}.
-609	Estrelores: aprenda novos poderes na Árvore Estelar
-610	<p>Seus heróis viajam até as estrelas e começam de novo – com <b>{0} Estrelores novos</b>.</p><p>Use os Estrelores na <b>Árvore Estelar</b> para aprender poderes que duram para sempre. Ouro, níveis dos heróis e melhorias são perdidos.</p>
-611	Cancelar
-612	Para as estrelas!
-613	<p>Chegue à zona {0} para juntar Estrelores.</p>
-614	Tela cheia
-615	Liga / Desliga (F11)
-616	Procurar atualização
-617	Teclas: 1–5 habilidades · A avanço automático · ← → zona
-618	Teclas: 1–5 habilidades · A avanço automático · ← → zona · F8 editor de fórmulas
-619	Idioma
-620	Cores
-621	Versão rosa
-622	Versão azul
-623	Som
-624	Tutorial
-625	Recomeçar
-626	O que há de novo?
-627	Estatísticas
-628	Toques
-629	Monstros derrotados
-630	Guardiões derrotados
-631	Duendes do tesouro
-632	Ouro total
-633	Zona mais alta
-634	Viagens estelares
-635	Apagar tudo mesmo?
-636	Apagar jogo salvo
-637	Sair do jogo
-638	Bem-vindo de volta!
-639	<p>Em {0} seus heróis derrotaram <b>{1} monstros</b> e juntaram <b>{2} {3}</b>.</p>
-640	Legal!
-641	Melhoria
-642	ainda nenhuma
-643	Nome da zona: a primeira e a última letra voltam a ter o contorno completo, e os nomes longos já não ficam tapados pelo quadro ou pela caixa.
-644	Os botões de idioma têm o mesmo aspeto nas duas versões de cor.
-645	Autocolantes «Dedos Ocupados»: agora 5.000 e 12.000 toques em vez de 10.000 e 50.000 – fáceis de alcançar em 10 horas.
-646	Novo nas opções: versão rosa ou versão azul. Molduras, botões, fundo e logótipo ficam com a cor escolhida.
-647	Botas de sete léguas na Árvore Estelar: agora 7 níveis. No último nível basta 1 monstro por zona.
-648	Constelações: cada guardião-chefe (zona 10, 20, 30 …) dá-te uma constelação. Toca na estrela cadente e liga as estrelas por ordem.
-649	12 constelações – cada uma torna-te um pouco mais forte para sempre, mesmo depois de uma Viagem Estelar.
-650	Nova fila de autocolantes «Céu noturno» e uma nova área no Caminho para 100 %.
-651	A caixa de presente da Pippa: a cada 30 minutos de jogo uma caixa espera no canto superior direito – com ouro, um ovo, Estrelores e mais.
-652	Na caixa 7 há um chapéu de presente para a Pippa.
-653	Nova série de adesivos “Caixa de presente”.
-654	Chuva de flores: a cada poucos minutos caem flores e moedas do céu. Toque nelas antes que cheguem ao chão – pegue todas e ganhe um bônus.
-655	Nova série de adesivos “Chuva de flores”.
-656	Árvore Estelar: Botas de sete léguas – você precisa de menos monstros por zona.
-657	A Festa de Inverno saiu: em Starbloom você deve conseguir tudo, não importa quando jogue.
-658	O contador de Estrelores só aparece quando uma Viagem Estelar é possível e mostra quantas Estrelores a próxima viagem traz.
-659	Tocar no seu companheiro ou no ninho não abre mais uma janela – para isso use o botão da patinha lá em cima.
-660	Celular: a área de jogo agora é muito maior.
-661	No celular, os heróis ficam no menu “Heróis”.
-662	Dois novos botões de compra abaixo da área de jogo: um compra níveis para o melhor herói (×1, ×10, ×25, Next ou Max) e o outro a melhoria mais barata.
-663	Tudo arrumado: o código do programa agora é mais fácil de ler. O jogo continua exatamente igual.
-664	O guarda-roupa da Pippa: 12 chapéus e roupas – de uma coroa de flores a um gorro arco-íris. Você desbloqueia cumprindo metas do jogo.
-665	Toque na imagem da Pippa na lista de heróis para trocar a roupa dela.
-666	Nova fileira de adesivos “Desfile de moda”.
-667	Caminho até 100 %: o anel no topo mostra seu progresso total. Toque nele para ver o que ainda falta em adesivos, livro dos monstros, companheiros, Árvore Estelar e zonas.
-668	Starbloom agora fala 6 idiomas: alemão, inglês, chinês, russo, espanhol e português.
-669	Escolha seu idioma nas opções com uma bandeira.
-670	Monstros brilhantes: muito raramente um monstro brilha. Ele deixa cair muito ouro e ganha um carimbo brilhante no livro dos monstros.
-671	Nova fileira de adesivos “Caça Brilhante”.
-672	Leia todas as notícias nas opções.
-673	As atualizações agora carregam sozinhas quando o jogo começa.
-674	O quadro da Pippa agora fica ao lado do nome da zona e não cobre mais o seu companheiro.
-675	Tarefas da Pippa: o quadro dela tem três pequenas tarefas – com ouro, Estrelores ou um ovo quentinho de recompensa.
-676	Nova fileira de adesivos “Ajudante da Pippa”.
-677	O grande final: Nuncacor espera na zona 150.
-678	Créditos e um certificado de “Herói de Starbloom” com o seu nome.
-679	Nova fileira de adesivos “Resgate das Cores”.
-680	Companheiros: os guardiões às vezes deixam cair um ovo. Faça nascer 12 animais que lutam com você.
-681	App para iPhone: a barra superior não fica mais borrada.
-682	Tocar não seleciona mais o texto.
-683	Celular: não dá mais zoom ao tocar rápido.
-684	Celular: a barra superior não fica mais embaixo da barra de status.
-685	Starbloom Clicker chegou! 14 heróis, 15 terras, a Árvore Estelar, o álbum de adesivos e o livro dos monstros.
-686	Dá para jogar no celular (na vertical) e como app na tela inicial.
+582	Avançar automaticamente
+583	Máx.
+584	<b>Próx.</b><br>Leva o herói até a próxima meta: melhoria, habilidade ou marco de dano (×{0} a cada {1} níveis).
+585	Dica!
+586	Recarga
+587	Desbloquear: {0} nível {1}
+588	 comprado
+589	a partir do nível {0}
+590	Nv.
+591	por toque
+592	DPS
+593	até o nível {0}
+594	Contratar
+595	+1 nível
+596	+{0} níveis
+597	herói para comprar
+598	heróis para comprar
+599	Zona
+600	 Um monstro brilhante! Pegue-o!
+601	 Zona concluída
+602	Traga as cores de volta!
+603	Derrote o guardião!
+604	monstros
+605	<b>Brilho pego!</b> +{0} de ouro · novo carimbo no seu livro
+606	 Guardião derrotado!
+607	Estrelores: aprenda novos poderes na Árvore Estelar. Uma Viagem Estelar te dá agora +{0}.
+608	Estrelores: aprenda novos poderes na Árvore Estelar
+609	<p>Seus heróis viajam até as estrelas e começam de novo – com <b>{0} Estrelores novos</b>.</p><p>Use os Estrelores na <b>Árvore Estelar</b> para aprender poderes que duram para sempre. Ouro, níveis dos heróis e melhorias são perdidos.</p>
+610	Cancelar
+611	Para as estrelas!
+612	<p>Chegue à zona {0} para juntar Estrelores.</p>
+613	Tela cheia
+614	Liga / Desliga (F11)
+615	Procurar atualização
+616	Teclas: 1–5 habilidades · A avanço automático · ← → zona
+617	Idioma
+618	Cores
+619	Versão rosa
+620	Versão azul
+621	Som
+622	Tutorial
+623	Recomeçar
+624	O que há de novo?
+625	Estatísticas
+626	Toques
+627	Monstros derrotados
+628	Guardiões derrotados
+629	Duendes do tesouro
+630	Ouro total
+631	Zona mais alta
+632	Viagens estelares
+633	Apagar tudo mesmo?
+634	Apagar jogo salvo
+635	Sair do jogo
+636	Bem-vindo de volta!
+637	<p>Em {0} seus heróis derrotaram <b>{1} monstros</b> e juntaram <b>{2} {3}</b>.</p>
+638	Legal!
+639	Melhoria
+640	ainda nenhuma
+641	Starbloom é feito pela 10 Hour Games: ao começar, o nosso despertador toca por um instante, e o logótipo do estúdio está no fim das opções.
+642	«Procurar atualização»: a resposta aparece agora diretamente na janela de opções.
+643	O editor de fórmulas foi removido, e no telemóvel as opções já não mostram as teclas do PC.
+644	Nome da zona: a primeira e a última letra voltam a ter o contorno completo, e os nomes longos já não ficam tapados pelo quadro ou pela caixa.
+645	Os botões de idioma têm o mesmo aspeto nas duas versões de cor.
+646	Autocolantes «Dedos Ocupados»: agora 5.000 e 12.000 toques em vez de 10.000 e 50.000 – fáceis de alcançar em 10 horas.
+647	Novo nas opções: versão rosa ou versão azul. Molduras, botões, fundo e logótipo ficam com a cor escolhida.
+648	Botas de sete léguas na Árvore Estelar: agora 7 níveis. No último nível basta 1 monstro por zona.
+649	Constelações: cada guardião-chefe (zona 10, 20, 30 …) dá-te uma constelação. Toca na estrela cadente e liga as estrelas por ordem.
+650	12 constelações – cada uma torna-te um pouco mais forte para sempre, mesmo depois de uma Viagem Estelar.
+651	Nova fila de autocolantes «Céu noturno» e uma nova área no Caminho para 100 %.
+652	A caixa de presente da Pippa: a cada 30 minutos de jogo uma caixa espera no canto superior direito – com ouro, um ovo, Estrelores e mais.
+653	Na caixa 7 há um chapéu de presente para a Pippa.
+654	Nova série de adesivos “Caixa de presente”.
+655	Chuva de flores: a cada poucos minutos caem flores e moedas do céu. Toque nelas antes que cheguem ao chão – pegue todas e ganhe um bônus.
+656	Nova série de adesivos “Chuva de flores”.
+657	Árvore Estelar: Botas de sete léguas – você precisa de menos monstros por zona.
+658	A Festa de Inverno saiu: em Starbloom você deve conseguir tudo, não importa quando jogue.
+659	O contador de Estrelores só aparece quando uma Viagem Estelar é possível e mostra quantas Estrelores a próxima viagem traz.
+660	Tocar no seu companheiro ou no ninho não abre mais uma janela – para isso use o botão da patinha lá em cima.
+661	Celular: a área de jogo agora é muito maior.
+662	No celular, os heróis ficam no menu “Heróis”.
+663	Dois novos botões de compra abaixo da área de jogo: um compra níveis para o melhor herói (×1, ×10, ×25, Next ou Max) e o outro a melhoria mais barata.
+664	Tudo arrumado: o código do programa agora é mais fácil de ler. O jogo continua exatamente igual.
+665	O guarda-roupa da Pippa: 12 chapéus e roupas – de uma coroa de flores a um gorro arco-íris. Você desbloqueia cumprindo metas do jogo.
+666	Toque na imagem da Pippa na lista de heróis para trocar a roupa dela.
+667	Nova fileira de adesivos “Desfile de moda”.
+668	Caminho até 100 %: o anel no topo mostra seu progresso total. Toque nele para ver o que ainda falta em adesivos, livro dos monstros, companheiros, Árvore Estelar e zonas.
+669	Starbloom agora fala 6 idiomas: alemão, inglês, chinês, russo, espanhol e português.
+670	Escolha seu idioma nas opções com uma bandeira.
+671	Monstros brilhantes: muito raramente um monstro brilha. Ele deixa cair muito ouro e ganha um carimbo brilhante no livro dos monstros.
+672	Nova fileira de adesivos “Caça Brilhante”.
+673	Leia todas as notícias nas opções.
+674	As atualizações agora carregam sozinhas quando o jogo começa.
+675	O quadro da Pippa agora fica ao lado do nome da zona e não cobre mais o seu companheiro.
+676	Tarefas da Pippa: o quadro dela tem três pequenas tarefas – com ouro, Estrelores ou um ovo quentinho de recompensa.
+677	Nova fileira de adesivos “Ajudante da Pippa”.
+678	O grande final: Nuncacor espera na zona 150.
+679	Créditos e um certificado de “Herói de Starbloom” com o seu nome.
+680	Nova fileira de adesivos “Resgate das Cores”.
+681	Companheiros: os guardiões às vezes deixam cair um ovo. Faça nascer 12 animais que lutam com você.
+682	App para iPhone: a barra superior não fica mais borrada.
+683	Tocar não seleciona mais o texto.
+684	Celular: não dá mais zoom ao tocar rápido.
+685	Celular: a barra superior não fica mais embaixo da barra de status.
+686	Starbloom Clicker chegou! 14 heróis, 15 terras, a Árvore Estelar, o álbum de adesivos e o livro dos monstros.
+687	Dá para jogar no celular (na vertical) e como app na tela inicial.

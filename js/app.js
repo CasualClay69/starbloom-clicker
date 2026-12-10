@@ -49,7 +49,7 @@ const app = (() => {
 
       // Keine neue Version
       if (!neueVersion || !neuer(neueVersion, APP_VERSION)) {
-        if (vonHand) ui.meldung(ICON("haken") + T(` Du hast die neueste Version (${APP_VERSION}).`, E` You have the latest version (${APP_VERSION}).`), "gut");
+        if (vonHand) antwortZeigen(ICON("haken") + T(` Du hast die neueste Version (${APP_VERSION}).`, E` You have the latest version (${APP_VERSION}).`), "gut");
         return;
       }
 
@@ -67,8 +67,17 @@ const app = (() => {
       if ($("overlay")) return;   // gerade ist ein anderes Fenster offen → später noch mal
       updateFenster(neueVersion, neuText);
     } catch (e) {
-      if (vonHand) ui.meldung(T("Keine Verbindung – später noch mal versuchen.", "No connection – try again later."), "schlecht");
+      if (vonHand) antwortZeigen(T("Keine Verbindung – später noch mal versuchen.", "No connection – try again later."), "schlecht");
     }
+  }
+
+  // Antwort auf "Nach Update suchen": im offenen Options-Fenster direkt unter dem Knopf
+  // (Meldungen auf dem Spielfeld lägen unter dem Fenster), sonst als normale Meldung.
+  function antwortZeigen(html, art) {
+    const feld = $("updateAntwort");
+    if (!feld) return ui.meldung(html, art);
+    feld.className = "updateAntwort " + art;
+    feld.innerHTML = html;
   }
 
   // Das Fenster "Neue Version!" mit "Später" und "Jetzt aktualisieren"
@@ -127,17 +136,44 @@ const app = (() => {
   // =====================================================
   //  Startbild
   // =====================================================
+  //  Zuerst das Studio-Logo "10 Hour Games" (#studioBild), dann das Starbloom-Startbild.
+  //  Antippen überspringt das jeweilige Bild.
   function startbild() {
     const bild = $("startBild");
     $("startBluete").innerHTML = ICON("bluete");
     $("startVersion").textContent = " · v" + APP_VERSION;
 
+    let starbloomLaeuft = false;
     const ausblenden = () => {
       bild.classList.add("weg");
       setTimeout(() => bild.remove(), 500);
     };
-    bild.onclick = ausblenden;         // antippen → sofort weg
-    setTimeout(ausblenden, 1500);      // sonst nach 1,5 Sekunden
+    const starbloomZeigen = () => {
+      if (starbloomLaeuft) return;
+      starbloomLaeuft = true;
+      bild.onclick = ausblenden;         // antippen → sofort weg
+      setTimeout(ausblenden, 1500);      // sonst nach 1,5 Sekunden
+    };
+
+    const studio = $("studioBild");
+    if (!studio) return starbloomZeigen();
+    studio.innerHTML = studioLogoHtml();
+    let studioWeg = false;
+    const studioAusblenden = () => {
+      if (studioWeg) return;
+      studioWeg = true;
+      studio.classList.add("weg");
+      setTimeout(() => studio.remove(), 500);
+      starbloomZeigen();
+    };
+    studio.onclick = studioAusblenden;
+    // Erst zeigen, wenn die Schrift Fredoka da ist (höchstens 0,7 s warten), sonst blitzt eine Ersatzschrift auf
+    studio.classList.add("laedt");
+    const schrift = document.fonts ? document.fonts.load('700 48px "Fredoka"') : Promise.resolve();
+    Promise.race([schrift, new Promise(fertig => setTimeout(fertig, 700))]).catch(() => {}).then(() => {
+      studio.classList.remove("laedt");
+      setTimeout(studioAusblenden, 2200);   // Wecker klingelt kurz, dann weiter
+    });
   }
 
 
@@ -188,7 +224,7 @@ const app = (() => {
     // Warten, bis kein anderes Fenster (Startbild, Abspann, ...) mehr offen ist – höchstens 2 Minuten
     let versuche = 0;
     const zeigen = () => {
-      const etwasOffen = $("overlay") || $("abspann") || $("startBild") || $("updateBild");
+      const etwasOffen = $("overlay") || $("abspann") || $("studioBild") || $("startBild") || $("updateBild");
       if (etwasOffen && ++versuche < 120) {
         setTimeout(zeigen, 1000);
         return;
@@ -242,5 +278,5 @@ const app = (() => {
     neuigkeitenNachUpdate();
   }
 
-  return { aufbauen, updatePruefen, aktualisieren, neuigkeiten };
+  return { aufbauen, updatePruefen, aktualisieren, neuigkeiten, antwortZeigen };
 })();

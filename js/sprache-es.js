@@ -478,7 +478,6 @@ const SPRACHE_ES = {
   "Starbloom is played upright.": "Starbloom se juega en vertical.",
   "Star Journey": "Viaje Estelar",
   "Options": "Opciones",
-  "Formula editor (F8)": "Editor de fórmulas (F8)",
   "Advance automatically": "Avanzar automáticamente",
   "Max": "Máx.",
   "<b>Next</b><br>Levels the hero up to the next goal: upgrade, skill or damage milestone (×{0} every {1} levels).": "<b>Sig.</b><br>Sube al héroe hasta la siguiente meta: mejora, habilidad o hito de daño (×{0} cada {1} niveles).",
@@ -525,7 +524,6 @@ const SPRACHE_ES = {
   "Total gold": "Oro total",
   "Highest zone": "Zona más alta",
   "Star journeys": "Viajes estelares",
-  "Keys: 1–5 skills · A auto-advance · ← → zone · F8 formula editor": "Teclas: 1–5 habilidades · A avance automático · ← → zona · F8 editor de fórmulas",
   "Delete save": "Borrar partida",
   "Really delete everything?": "¿De verdad borrar todo?",
   "Welcome back!": "¡Bienvenido de nuevo!",
@@ -691,4 +689,7 @@ const SPRACHE_ES = {
   "Zone name: the first and last letter have a full outline again, and long names are no longer hidden by the board or the box.": "Nombre de la zona: la primera y la última letra vuelven a tener el contorno completo, y los nombres largos ya no quedan tapados por el tablón o la caja.",
   "The language buttons look the same in both color versions.": "Los botones de idioma se ven igual en las dos versiones de color.",
   "Stickers “Busy Fingers”: now 5,000 and 12,000 clicks instead of 10,000 and 50,000 – easy to reach in 10 hours.": "Pegatinas «Dedos Ocupados»: ahora 5.000 y 12.000 toques en vez de 10.000 y 50.000, fáciles de conseguir en 10 horas.",
+  "Starbloom is made by 10 Hour Games: at the start our alarm clock rings briefly, and the studio logo sits at the bottom of the options.": "Starbloom es de 10 Hour Games: al empezar suena un momento nuestro despertador, y el logo del estudio está al final de las opciones.",
+  "“Check for update”: the answer now appears right in the options window.": "«Buscar actualización»: la respuesta aparece ahora directamente en la ventana de opciones.",
+  "The formula editor has been removed, and on phones the options no longer list PC keys.": "Se ha quitado el editor de fórmulas, y en el móvil las opciones ya no muestran las teclas del PC.",
 };

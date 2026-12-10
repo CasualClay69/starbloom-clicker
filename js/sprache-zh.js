@@ -478,7 +478,6 @@ const SPRACHE_ZH = {
   "Starbloom is played upright.": "Starbloom 需要竖屏游玩。",
   "Star Journey": "星之旅行",
   "Options": "选项",
-  "Formula editor (F8)": "公式编辑器（F8）",
   "Advance automatically": "自动前进",
   "Tip!": "提示！",
   "Cooldown": "冷却",
@@ -521,7 +520,6 @@ const SPRACHE_ZH = {
   "Total gold": "金币总计",
   "Highest zone": "最高区域",
   "Star journeys": "星之旅行次数",
-  "Keys: 1–5 skills · A auto-advance · ← → zone · F8 formula editor": "按键：1–5 技能 · A 自动前进 · ← → 区域 · F8 公式编辑器",
   "Delete save": "删除存档",
   "Really delete everything?": "真的要删除全部内容吗？",
   "Welcome back!": "欢迎回来！",
@@ -691,4 +689,7 @@ const SPRACHE_ZH = {
   "Zone name: the first and last letter have a full outline again, and long names are no longer hidden by the board or the box.": "区域名称：第一个和最后一个字的描边又完整了，长名称也不会再被告示板或礼物箱挡住。",
   "The language buttons look the same in both color versions.": "语言按钮在两种颜色版本中看起来一样了。",
   "Stickers “Busy Fingers”: now 5,000 and 12,000 clicks instead of 10,000 and 50,000 – easy to reach in 10 hours.": "“勤劳的手指”贴纸：现在是 5,000 和 12,000 次点击，而不是 10,000 和 50,000 次——10 小时内轻松完成。",
+  "Starbloom is made by 10 Hour Games: at the start our alarm clock rings briefly, and the studio logo sits at the bottom of the options.": "Starbloom 由 10 Hour Games 制作：开始游戏时我们的闹钟会响一下，选项底部也能看到工作室标志。",
+  "“Check for update”: the answer now appears right in the options window.": "“检查更新”：结果现在会直接显示在选项窗口里。",
+  "The formula editor has been removed, and on phones the options no longer list PC keys.": "公式编辑器已移除；在手机上，选项里也不再显示电脑按键说明。",
 };

@@ -21,7 +21,7 @@ const WURZEL = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ALLE = ["zh", "ru", "es", "pt"];
 const ZIEL = (() => { const i = process.argv.indexOf("--sprache"); return i > 0 ? process.argv[i + 1] : null; })();
 const SPRACH_TITEL = { zh: "CHINESISCH (vereinfacht)", ru: "RUSSISCH", es: "SPANISCH", pt: "PORTUGIESISCH (Brasilien)" };
-const AUSNAHMEN = new Set(["js/basis.js", "js/dev.js", "js/editor.js"]);   // Dev-Werkzeuge bleiben DE/EN
+const AUSNAHMEN = new Set(["js/basis.js", "js/dev.js"]);   // Dev-Werkzeuge bleiben DE/EN
 const lies = d => fs.readFileSync(path.join(WURZEL, d), "utf8");
 const jsDateien = () => fs.readdirSync(path.join(WURZEL, "js")).filter(f => f.endsWith(".js") && !/^sprache-/.test(f)).map(f => "js/" + f).filter(f => !AUSNAHMEN.has(f));
 

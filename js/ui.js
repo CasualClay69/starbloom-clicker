@@ -38,7 +38,6 @@ const ui = (() => {
     $("titelLogo").innerHTML = `${ICON("bluete", "logoBluete")}<span class="logoText">Starbloom<b>Clicker</b></span>`;
     $("goldSymbol").innerHTML = ICON("muenze");
     $("bluetenSymbol").innerHTML = ICON("bluete");
-    $("knopfEditor").innerHTML = ICON("formel");
     $("knopfOptionen").innerHTML = ICON("zahnrad");
     $("zoneZurueck").innerHTML = ICON("links");
     $("zoneVor").innerHTML = ICON("rechts");
@@ -50,7 +49,6 @@ const ui = (() => {
     $("drehText2").textContent = T("Starbloom spielst du hochkant.", "Starbloom is played upright.");
     $("knopfReise").innerHTML = `${ICON("reise")}<span>${T("Sternenreise", "Star Journey")}</span>`;
     $("knopfOptionen").title = T("Optionen", "Options");
-    $("knopfEditor").title = T("Formel-Editor (F8)", "Formula editor (F8)");
     $("vorwaerts").title = T("Automatisch weiterziehen", "Advance automatically");
   }
 
@@ -113,10 +111,6 @@ const ui = (() => {
       }
     });
 
-    // Formel-Editor gibt es nur, wenn editor.js geladen ist (in der Steam-Fassung nicht)
-    if (typeof editor === "undefined") $("knopfEditor").remove();
-    else $("knopfEditor").onclick = () => editor.oeffnen();
-
     document.addEventListener("keydown", e => {
       if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;   // beim Tippen in Feldern nicht
       const zahlTaste = Number(e.key);
@@ -124,7 +118,6 @@ const ui = (() => {
       if (e.key === "a" || e.key === "A") $("vorwaerts").click();
       if (e.key === "ArrowLeft") wechsleZone(S.zone - 1);
       if (e.key === "ArrowRight") wechsleZone(S.zone + 1);
-      if (e.key === "F8" && typeof editor !== "undefined") { e.preventDefault(); editor.oeffnen(); }
       if (e.key === "Escape") { fensterZu(); heldenMenue(false); }
     });
   }
@@ -731,10 +724,8 @@ const ui = (() => {
       : "";
     const updateKnopf = DESKTOP ? "" : ` <button class="knopf klein" onclick="app.updatePruefen('hand')">${T("Nach Update suchen", "Check for update")}</button>`;
 
-    // Tasten-Hinweis unten (F8 nur, wenn es den Editor gibt; F11 nur in der Steam-Fassung)
-    const tasten = typeof editor === "undefined"
-      ? T("Tasten: 1–5 Fähigkeiten · A automatisch weiter · ← → Gebiet", "Keys: 1–5 skills · A auto-advance · ← → zone")
-      : T("Tasten: 1–5 Fähigkeiten · A automatisch weiter · ← → Gebiet · F8 Formel-Editor", "Keys: 1–5 skills · A auto-advance · ← → zone · F8 formula editor");
+    // Tasten-Hinweis unten (nur am PC – am Handy per CSS ausgeblendet; F11 nur in der Steam-Fassung)
+    const tasten = T("Tasten: 1–5 Fähigkeiten · A automatisch weiter · ← → Gebiet", "Keys: 1–5 skills · A auto-advance · ← → zone");
     const tastenF11 = DESKTOP ? " · F11 " + T("Vollbild", "Fullscreen") : "";
 
     // Farbstil: Rosa-Version oder Blau-Version
@@ -751,6 +742,7 @@ const ui = (() => {
       <div class="optZeile"><span>${T("Neuigkeiten", "News")}</span><button class="knopf klein" onclick="app.neuigkeiten()">${ICON("funkel")} ${T("Was ist neu?", "What's new?")}</button></div>
       ${vollbildZeile}
       <div class="optZeile"><span>${T("Version", "Version")}</span><span>${APP_VERSION}${updateKnopf}</span></div>
+      ${DESKTOP ? "" : `<p id="updateAntwort" class="updateAntwort" aria-live="polite"></p>`}
       <h3>${T("Statistik", "Statistics")}</h3>
       <div class="statListe">
         <span>${T("Klicks", "Clicks")}</span><b>${zahl(stat.klicks)}</b>
@@ -761,7 +753,8 @@ const ui = (() => {
         <span>${T("Höchstes Gebiet", "Highest zone")}</span><b>${zahl(S.rekord)}</b>
         <span>${T("Sternenreisen", "Star journeys")}</span><b>${zahl(stat.reisen)}</b>
       </div>
-      <p class="hinweis">${tasten}${tastenF11}</p>`;
+      <p class="hinweis tastenHinweis">${tasten}${tastenF11}</p>
+      <div class="optStudio"><small>${T("Ein Spiel von", "A game by")}</small>${studioLogoHtml()}</div>`;
 
     const loeschen = () => {
       if (!confirm(T("Wirklich alles löschen?", "Really delete everything?"))) return;
