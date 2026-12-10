@@ -630,4 +630,8 @@ const SPRACHE_RU = {
   "Upside-Down Umbrella": "Зонтик наоборот",
   "Bloom Basket": "Корзина цветов",
   "Bloom Storm": "Цветочная буря",
+  "Bloom shower: every few minutes blooms and coins fall from the sky. Tap them before they reach the ground – catch them all for a bonus.": "Цветочный дождь: каждые несколько минут с неба падают цветы и монеты. Нажимай на них, пока они не упали, — поймай все и получи бонус.",
+  "New sticker row “Bloom Shower”.": "Новый ряд наклеек «Цветочный дождь».",
+  "Star Tree: Seven-League Boots – you need fewer monsters per zone.": "Звёздное дерево: Семимильные сапоги — в каждой зоне нужно меньше монстров.",
+  "The Winter Festival is gone again: in Starbloom you should be able to get everything, no matter when you play.": "Зимнего праздника больше нет: в Starbloom всё должно быть доступно, когда бы ты ни играл.",
 };

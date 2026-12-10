@@ -630,4 +630,8 @@ const SPRACHE_ES = {
   "Upside-Down Umbrella": "Paraguas al revés",
   "Bloom Basket": "Cesta de flores",
   "Bloom Storm": "Tormenta de flores",
+  "Bloom shower: every few minutes blooms and coins fall from the sky. Tap them before they reach the ground – catch them all for a bonus.": "Lluvia de flores: cada pocos minutos caen flores y monedas del cielo. Tócalas antes de que lleguen al suelo; si las atrapas todas, hay un bonus.",
+  "New sticker row “Bloom Shower”.": "Nueva serie de pegatinas «Lluvia de flores».",
+  "Star Tree: Seven-League Boots – you need fewer monsters per zone.": "Árbol Estelar: Botas de siete leguas: necesitas menos monstruos por zona.",
+  "The Winter Festival is gone again: in Starbloom you should be able to get everything, no matter when you play.": "La Fiesta de Invierno ya no está: en Starbloom debes poder conseguirlo todo, juegues cuando juegues.",
 };

@@ -630,4 +630,8 @@ const SPRACHE_ZH = {
   "Upside-Down Umbrella": "倒拿的雨伞",
   "Bloom Basket": "花篮",
   "Bloom Storm": "花之风暴",
+  "Bloom shower: every few minutes blooms and coins fall from the sky. Tap them before they reach the ground – catch them all for a bonus.": "花雨：每隔几分钟，花朵和金币就会从天而降。在它们落地前点击它们——全部接住还有奖励。",
+  "New sticker row “Bloom Shower”.": "新的贴纸系列“花雨”。",
+  "Star Tree: Seven-League Boots – you need fewer monsters per zone.": "星之树：七里靴——每个区域需要的怪物更少。",
+  "The Winter Festival is gone again: in Starbloom you should be able to get everything, no matter when you play.": "冬日庆典已移除：在 Starbloom 中，无论何时游玩都应能获得一切。",
 };

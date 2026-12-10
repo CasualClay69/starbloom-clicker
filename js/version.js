@@ -2,13 +2,16 @@
 //  VERSION – bei jeder Änderung hochzählen (sonst bekommen Spieler die neuen Dateien nicht).
 //  Neue Version: APP_VERSION, APP_NEU, APP_NEU_EN ändern UND oben in VERSIONEN einen Eintrag ergänzen.
 // =====================================================
-const APP_VERSION = "2.3";
+const APP_VERSION = "2.4";
 // Kurz, was neu ist (steht im Update-Fenster älterer Versionen). Keine Anführungszeichen im Text.
-const APP_NEU = "Neu: Winterfest! Es schneit, Schneemännchen bringen Geschenke und Pippa bekommt eine Bommelmütze.";
-const APP_NEU_EN = "New: Winter Festival! It snows, little snowmen bring presents and Pippa gets a bobble hat.";
+const APP_NEU = "Neu: Blütenregen! Tippe die fallenden Blüten an. Und im Sternenbaum gibt es Siebenmeilenstiefel.";
+const APP_NEU_EN = "New: Bloom shower! Tap the falling blooms. And the Star Tree has Seven-League Boots.";
 
 // Alle Versionen, die neueste zuerst (Optionen → Neuigkeiten)
 const VERSIONEN = [
+  { v: "2.4", datum: "2026-12-10",
+    de: ["Blütenregen: Alle paar Minuten fallen Blüten und Münzen vom Himmel. Tippe sie an, bevor sie unten sind – alle gefangen gibt einen Bonus.", "Neue Sticker-Reihe „Blütenregen“.", "Sternenbaum: Siebenmeilenstiefel – du brauchst weniger Monster pro Gebiet.", "Das Winterfest ist wieder weg: In Starbloom soll man alles schaffen können, egal wann man spielt."],
+    en: ["Bloom shower: every few minutes blooms and coins fall from the sky. Tap them before they reach the ground – catch them all for a bonus.", "New sticker row “Bloom Shower”.", "Star Tree: Seven-League Boots – you need fewer monsters per zone.", "The Winter Festival is gone again: in Starbloom you should be able to get everything, no matter when you play."] },
   { v: "2.3", datum: "2026-12-10",
     de: ["Die Sternblüten-Anzeige erscheint erst, wenn eine Sternenreise möglich ist, und zeigt dann, wie viele Blüten die nächste Reise bringt.", "Dein Begleiter und das Nest öffnen beim Antippen kein Fenster mehr – dafür gibt es den Pfoten-Knopf oben."],
     en: ["The Starbloom display only appears once a Star Journey is possible, and then shows how many Starblooms the next journey brings.", "Tapping your companion or the nest no longer opens a window – use the paw button at the top for that."] },
