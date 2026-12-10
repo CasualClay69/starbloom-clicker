@@ -30,6 +30,8 @@
 //    farbe  – Farbe von Pippas Kleid
 //    de/en  – Name auf Deutsch und Englisch
 //    bed    – Bedingung zum Freischalten ("bed" = Bedingung). Fehlt sie, ist das Outfit von Anfang an frei.
+//    bonus  – true: Extra-Outfit (Winterfest). Zählt nicht zu den 12, nicht zu Stickern und nicht zu 100 %.
+//             Solange es zu ist, sieht man es nur während des Festes.
 //
 //  Eine Bedingung gibt es in zwei Sorten:
 //    a) { reihe: "gebiet", ziel: 30 }
@@ -82,7 +84,19 @@ const KLEIDER = [
 
   { id: "regenbogen", hut: "regenbogen", farbe: "#bdf0d8", de: "Regenbogen-Mütze", en: "Rainbow Beanie",
     bed: { reihe: "ende", ziel: 1 } },
+
+  // Bonus vom Winterfest (js/winter.js)
+  { id: "winter", hut: "winter", farbe: "#cfe3ff", de: "Winter-Bommelmütze", en: "Winter Bobble Hat", bonus: true,
+    bed: {
+      wert: () => winterGeschenke(),
+      ziel: WINTER_ZIEL,
+      textDe: n => `Sammle ${n} Geschenke beim Winterfest`,
+      textEn: n => E`Collect ${n} presents at the Winter Festival`,
+    } },
 ];
+
+// Die normalen Outfits (ohne Bonus) – nur diese zählen für Sticker und "Weg zu 100 %"
+const KLEIDER_NORMAL = KLEIDER.filter(outfit => !outfit.bonus);
 
 // Das Outfit, das jeder am Anfang hat
 const START_OUTFIT = "koch";
@@ -113,7 +127,7 @@ function kleiderStand() {
 function kleiderAnzahl() {
   const schrank = kleiderStand();
   let anzahl = 0;
-  for (const outfit of KLEIDER) {
+  for (const outfit of KLEIDER_NORMAL) {
     const hatBedingung = !!outfit.bed;
     const istFrei = !!schrank.frei[outfit.id];
     if (hatBedingung && istFrei) anzahl++;
@@ -257,14 +271,19 @@ const kleider = (() => {
 
   // ----- Das Fenster "Pippas Kleiderschrank" -----
 
+  // Kleines Schild "Winterfest" auf Bonus-Karten
+  function bonusMarke(outfit) {
+    return outfit.bonus ? `<span class="kleidBonus">${T("Winterfest", "Winter Festival")}</span>` : "";
+  }
+
   // Eine Karte für ein Outfit, das schon frei ist
   function karteFrei(outfit, angezogen) {
     const knopfOderHaken = angezogen
       ? `<span class="kleidAn">${ICON("haken")} ${T("Angezogen", "Wearing")}</span>`
       : `<button class="knopf klein" data-an="${outfit.id}">${T("Anziehen", "Wear")}</button>`;
 
-    return `<div class="kleidKarte${angezogen ? " an" : ""}">
-        <div class="kleidBild">${heldSvg(HELDEN[0], false, outfit.id)}</div>
+    return `<div class="kleidKarte${angezogen ? " an" : ""}${outfit.bonus ? " bonus" : ""}">
+        ${bonusMarke(outfit)}<div class="kleidBild">${heldSvg(HELDEN[0], false, outfit.id)}</div>
         <b>${N(outfit)}</b>
         ${knopfOderHaken}
       </div>`;
@@ -276,8 +295,8 @@ const kleider = (() => {
     const stand = Math.min(aktuellerWert(outfit), ziel);
     const prozent = (stand / ziel * 100).toFixed(1);
 
-    return `<div class="kleidKarte zu">
-        <div class="kleidBild">
+    return `<div class="kleidKarte zu${outfit.bonus ? " bonus" : ""}">
+        ${bonusMarke(outfit)}<div class="kleidBild">
           <span class="kleidSchatten">${heldSvg(HELDEN[0], false, outfit.id)}</span>
           <span class="kleidSchloss">${ICON("schloss")}</span>
         </div>
@@ -297,12 +316,14 @@ const kleider = (() => {
 
     let karten = "";
     for (const outfit of KLEIDER) {
+      // Bonus-Outfit, das noch zu ist: nur während des Winterfests zeigen
+      if (outfit.bonus && !schrank.frei[outfit.id] && !winterfestAktiv()) continue;
       if (schrank.frei[outfit.id]) karten += karteFrei(outfit, schrank.an === outfit.id);
       else karten += karteZu(outfit);
     }
 
     const titel = `${ICON("buegel")} ${T("Pippas Kleiderschrank", "Pippa's Wardrobe")}`;
-    const anzahl = `<b>${kleiderAnzahl() + 1} / ${KLEIDER.length}</b>`;   // +1 = das Start-Outfit
+    const anzahl = `<b>${kleiderAnzahl() + 1} / ${KLEIDER_NORMAL.length}</b>`;   // +1 = das Start-Outfit
     const hinweis = T("Outfits – nur zum Schicksein, sie ändern nichts am Kampf.", "outfits – just for looking cute, they don't change the fight.");
     const inhalt = `<p class="kleidKopf">${anzahl} ${hinweis}</p><div class="kleidListe">${karten}</div>`;
 

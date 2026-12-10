@@ -53,7 +53,7 @@ const fortschritt = (() => {
       { id: "baum", icon: "bluete", gewicht: 15, hat: baumHat, alle: baumMax,
         name: T("Sternenbaum", "Star Tree"), oeffnen: () => sternenbaum.oeffnen(), fehlt: baumFehlt },
 
-      { id: "kleider", icon: "buegel", gewicht: 5, hat: kleiderAnzahl() + 1, alle: KLEIDER.length,   // +1 = Start-Outfit
+      { id: "kleider", icon: "buegel", gewicht: 5, hat: kleiderAnzahl() + 1, alle: KLEIDER_NORMAL.length,   // +1 = Start-Outfit
         name: T("Pippas Kleiderschrank", "Pippa's Wardrobe"), oeffnen: () => kleider.oeffnen(), fehlt: kleiderFehlt },
 
       { id: "gebiet", icon: "flagge", gewicht: 15, hat: rekord, alle: ZIEL_GEBIET,
@@ -181,7 +181,7 @@ const fortschritt = (() => {
   // Die nächsten 3 Outfits, die noch zu sind
   function kleiderFehlt() {
     const schrank = kleiderStand();
-    const zu = KLEIDER.filter(outfit => outfit.bed && !schrank.frei[outfit.id]);
+    const zu = KLEIDER_NORMAL.filter(outfit => outfit.bed && !schrank.frei[outfit.id]);
     return zu.slice(0, 3).map(outfit => {
       const ziel = outfit.bed.ziel;
       const stand = Math.min(kleider.wert(outfit), ziel);

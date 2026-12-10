@@ -365,12 +365,16 @@
  "Glitter Bow",
  "Little Crown",
  "Rainbow Beanie",
+ "Winter Bobble Hat",
+ "Collect {0} presents at the Winter Festival",
  "New outfit for Pippa",
  "Tap Pippa's picture",
+ "Winter Festival",
  "Wearing",
  "Wear",
  "outfits – just for looking cute, they don't change the fight.",
  "Treasure Sprite",
+ "Little Snowman",
  "Glitter {0}",
  "Too slow! The guardian is still too strong.",
  "{0}: damage +{1}%",
@@ -614,5 +618,10 @@
  "Phone: no more zooming in when tapping quickly.",
  "Phone: the top bar no longer sits under the status bar.",
  "Starbloom Clicker is here! 14 heroes, 15 lands, the Star Tree, sticker album and monster collection book.",
- "Playable on phones (portrait) and as an app on the home screen."
+ "Playable on phones (portrait) and as an app on the home screen.",
+ "<p>In December and January it snows in Starbloom! Now and then a <b>Little Snowman</b> shows up. Defeat it and you get a present.</p>",
+ "<p><b>Done!</b> Pippa got her winter outfit. You'll find it in her wardrobe.</p>",
+ "<p>With <b>{0} presents</b> Pippa gets her winter outfit.</p>",
+ "The Winter Festival is a bonus and doesn't count towards 100%.",
+ " +1 present!"
 ]

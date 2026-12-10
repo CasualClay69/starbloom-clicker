@@ -620,4 +620,13 @@ const SPRACHE_ZH = {
   "On phones you find the heroes in the “Heroes” menu.": "在手机上，英雄位于“英雄”菜单中。",
   "Two new buy buttons below the play area: one buys levels for the best hero (×1, ×10, ×25, Next or Max), the other buys the cheapest upgrade.": "游戏区域下方有两个新的购买按钮：一个为最佳英雄购买等级（×1、×10、×25、Next 或 Max），另一个购买最便宜的升级。",
   "Starblooms: learn new powers in the Star Tree. A Star Journey gives you +{0} now.": "星之花：在星之树中学习新力量。现在进行星之旅行可获得 +{0}。",
+  "Winter Bobble Hat": "冬季绒球帽",
+  "Collect {0} presents at the Winter Festival": "在冬日庆典收集 {0} 个礼物",
+  "Winter Festival": "冬日庆典",
+  "Little Snowman": "小雪人",
+  "<p>In December and January it snows in Starbloom! Now and then a <b>Little Snowman</b> shows up. Defeat it and you get a present.</p>": "<p>十二月和一月，Starbloom 会下雪！时不时会出现一个<b>小雪人</b>。打败它，你就能得到一个礼物。</p>",
+  "<p><b>Done!</b> Pippa got her winter outfit. You'll find it in her wardrobe.</p>": "<p><b>完成了！</b>Pippa 得到了她的冬季装扮。你可以在她的衣柜里找到它。</p>",
+  "<p>With <b>{0} presents</b> Pippa gets her winter outfit.</p>": "<p>集齐 <b>{0} 个礼物</b>，Pippa 就能得到她的冬季装扮。</p>",
+  "The Winter Festival is a bonus and doesn't count towards 100%.": "冬日庆典是额外奖励，不计入 100%。",
+  " +1 present!": " +1 礼物！",
 };

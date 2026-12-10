@@ -620,4 +620,13 @@ const SPRACHE_PT = {
   "On phones you find the heroes in the “Heroes” menu.": "No celular, os heróis ficam no menu “Heróis”.",
   "Two new buy buttons below the play area: one buys levels for the best hero (×1, ×10, ×25, Next or Max), the other buys the cheapest upgrade.": "Dois novos botões de compra abaixo da área de jogo: um compra níveis para o melhor herói (×1, ×10, ×25, Next ou Max) e o outro a melhoria mais barata.",
   "Starblooms: learn new powers in the Star Tree. A Star Journey gives you +{0} now.": "Estrelores: aprenda novos poderes na Árvore Estelar. Uma Viagem Estelar te dá agora +{0}.",
+  "Winter Bobble Hat": "Gorro de inverno com pompom",
+  "Collect {0} presents at the Winter Festival": "Junte {0} presentes na Festa de Inverno",
+  "Winter Festival": "Festa de Inverno",
+  "Little Snowman": "Bonequinho de neve",
+  "<p>In December and January it snows in Starbloom! Now and then a <b>Little Snowman</b> shows up. Defeat it and you get a present.</p>": "<p>Em dezembro e janeiro neva em Starbloom! De vez em quando aparece um <b>Bonequinho de neve</b>. Derrote-o e você ganha um presente.</p>",
+  "<p><b>Done!</b> Pippa got her winter outfit. You'll find it in her wardrobe.</p>": "<p><b>Conseguiu!</b> A Pippa ganhou sua roupa de inverno. Você a encontra no guarda-roupa dela.</p>",
+  "<p>With <b>{0} presents</b> Pippa gets her winter outfit.</p>": "<p>Com <b>{0} presentes</b> a Pippa ganha sua roupa de inverno.</p>",
+  "The Winter Festival is a bonus and doesn't count towards 100%.": "A Festa de Inverno é um extra e não conta para os 100 %.",
+  " +1 present!": " +1 presente!",
 };

@@ -396,17 +396,18 @@ const ui = (() => {
     if (M.ober) klassen += " ober";
     if (M.schatz) klassen += " schatz";
     if (M.glitzer) klassen += " glitzer";
+    if (M.winter) klassen += " winter";
     monsterEl.className = klassen;
 
     let sorte = "normal";
     if (M.schatz) sorte = "schatz";
     if (M.boss) sorte = "wache";
     if (M.ober) sorte = "boss";
-    monsterEl.innerHTML = monsterSvg(M.bild, M.li, sorte) + (M.glitzer ? glitzerFunken() : "");
+    monsterEl.innerHTML = M.winter ? schneemannSvg(M.bild) : monsterSvg(M.bild, M.li, sorte) + (M.glitzer ? glitzerFunken() : "");
 
     const nameEl = $("monsterName");
     nameEl.textContent = M.name;
-    nameEl.className = M.boss ? "boss" : M.schatz ? "schatz" : M.glitzer ? "glitzer" : "";
+    nameEl.className = M.boss ? "boss" : M.schatz ? "schatz" : M.glitzer ? "glitzer" : M.winter ? "winter" : "";
 
     if (M.glitzer) {
       meldung(ICON("funkel") + T(" Ein Glitzer-Monster! Schnapp es dir!", " A glitter monster! Catch it!"), "gut");

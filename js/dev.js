@@ -193,6 +193,11 @@ const dev = (() => {
       stand.ei = null;
       begleiter.zeigen();
     }],
+    ["Winterfest", "Fest an", () => { S.winterTest = true; winterfest.takt(); }],
+    ["Winterfest", "Fest aus", () => { S.winterTest = false; winterfest.takt(); }],
+    ["Winterfest", "Wie im Kalender", () => { delete S.winterTest; winterfest.takt(); }],
+    ["Winterfest", "Schneemännchen jetzt", () => { neuesMonster(); M.winter = true; M.schatz = M.glitzer = false; M.boss = M.ober = false; M.bild = Math.floor(Math.random() * 1e9); M.name = T("Schneemännchen", "Little Snowman"); ui.monsterNeu(); }],
+    ["Winterfest", "+ 5 Geschenke", () => { S.winter = S.winter || {}; S.winter.geschenke = (S.winter.geschenke || 0) + 5; winterfest.zaehlerZeigen(); }],
     ["Begleiter", "Begleiter löschen", () => { S.begleiter = { tiere: {}, aktiv: null, ei: null, ohneEi: 0 }; begleiter.zeigen(); }],
 
     ["Aufträge", "Aufträge fertig", () => {

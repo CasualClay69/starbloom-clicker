@@ -620,4 +620,13 @@ const SPRACHE_RU = {
   "On phones you find the heroes in the “Heroes” menu.": "На телефоне героев можно найти в меню «Герои».",
   "Two new buy buttons below the play area: one buys levels for the best hero (×1, ×10, ×25, Next or Max), the other buys the cheapest upgrade.": "Две новые кнопки покупки под игровым полем: одна покупает уровни лучшему герою (×1, ×10, ×25, Next или Max), другая — самое дешёвое улучшение.",
   "Starblooms: learn new powers in the Star Tree. A Star Journey gives you +{0} now.": "Звездоцветы: изучай новые силы в Звёздном дереве. Звёздное путешествие сейчас даст тебе +{0}.",
+  "Winter Bobble Hat": "Зимняя шапка с помпоном",
+  "Collect {0} presents at the Winter Festival": "Собери {0} подарков на Зимнем празднике",
+  "Winter Festival": "Зимний праздник",
+  "Little Snowman": "Снеговичок",
+  "<p>In December and January it snows in Starbloom! Now and then a <b>Little Snowman</b> shows up. Defeat it and you get a present.</p>": "<p>В декабре и январе в Starbloom идёт снег! Время от времени появляется <b>Снеговичок</b>. Победи его — и получишь подарок.</p>",
+  "<p><b>Done!</b> Pippa got her winter outfit. You'll find it in her wardrobe.</p>": "<p><b>Готово!</b> Пиппа получила зимний наряд. Он ждёт тебя в её гардеробе.</p>",
+  "<p>With <b>{0} presents</b> Pippa gets her winter outfit.</p>": "<p>За <b>{0} подарков</b> Пиппа получит зимний наряд.</p>",
+  "The Winter Festival is a bonus and doesn't count towards 100%.": "Зимний праздник — это бонус, он не входит в 100 %.",
+  " +1 present!": " +1 подарок!",
 };

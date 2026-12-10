@@ -42,6 +42,8 @@ function neuerStand(alt) {
     name: bleibt("name", ""),                 // Name für die Urkunde
     kleider: bleibt("kleider", null),         // Pippas Kleiderschrank
     auftraege: bleibt("auftraege", null),     // Pippas Aufträge
+    winter: bleibt("winter", null),           // Winterfest: gesammelte Geschenke (js/winter.js)
+    winterTest: bleibt("winterTest", undefined),   // nur Dev-Menü: Winterfest erzwingen
     ton: bleibt("ton", true),                 // Töne an/aus
     einf: bleibt("einf", {}),                 // erledigte Schritte der Einführung
     einfBasis: bleibt("einfBasis", {}),       // Zählerstände beim Neustart der Einführung
@@ -214,25 +216,28 @@ function neuesMonster() {
   const li = landschaftVon(z) % LANDSCHAFTEN.length;   // nach der letzten Landschaft geht es von vorne los
   const land = LANDSCHAFTEN[li];
 
-  // Seltene Sorten (nie bei Wächtern): Schatzwichtel (viel Gold) und Glitzer-Monster (funkelnde Variante)
+  // Seltene Sorten (nie bei Wächtern): Schatzwichtel (viel Gold), Glitzer-Monster (funkelnde Variante)
+  // und im Dezember/Januar das Schneemännchen (bringt ein Geschenk, js/winter.js)
   const schatz = !boss && Math.random() < REGEL.schatzChance + BAUM.schatz + begleiterBonus("schatz");
+  const winter = !schatz && winterMonsterWuerfeln(boss);
   const art = ober ? "boss" : boss ? "wache" : Math.floor(Math.random() * land.monster.length);
-  const glitzer = !boss && !schatz && Math.random() < REGEL.glitzerChance;
+  const glitzer = !boss && !schatz && !winter && Math.random() < REGEL.glitzerChance;
 
   // Name
   let name;
   if (schatz) name = T("Schatzwichtel", "Treasure Sprite");
+  else if (winter) name = T("Schneemännchen", "Little Snowman");
   else if (art === "boss") name = N({ de: land.boss[0], en: land.boss[1] });
   else if (art === "wache") name = N({ de: land.wache[0], en: land.wache[1] });
   else name = N({ de: land.monster[art][0], en: land.monster[art][1] });
   if (glitzer) name = T(`Glitzer-${name}`, E`Glitter ${name}`);
 
   // Der Schatzwichtel sieht jedes Mal anders aus
-  const bild = schatz ? Math.floor(Math.random() * 1e9) : artBild(li, art);
+  const bild = schatz || winter ? Math.floor(Math.random() * 1e9) : artBild(li, art);
   const leben = monsterLeben(z);
 
   M = {
-    z, boss, ober, schatz, glitzer, li, art, bild, name,
+    z, boss, ober, schatz, glitzer, winter, li, art, bild, name,
     leben, max: leben,
     bossEnde: boss ? Date.now() + bossZeit() * 1000 : 0,   // bis wann man den Wächter besiegen muss
     tot: false,
@@ -261,10 +266,11 @@ function besiegt() {
   if (M.boss) S.stat.bosse++;
   if (M.schatz) S.stat.schaetze++;
 
-  // Sammelbuch
+  // Sammelbuch (das Schneemännchen ist ein Winter-Extra: kein Eintrag, dafür ein Geschenk)
   const schluessel = M.schatz ? "schatz" : buchSchluessel(M.li, M.art);
   S.stat.buch = S.stat.buch || {};
-  S.stat.buch[schluessel] = (S.stat.buch[schluessel] || 0) + 1;
+  if (M.winter) winterfest.besiegt();
+  else S.stat.buch[schluessel] = (S.stat.buch[schluessel] || 0) + 1;
   if (M.glitzer) {
     S.stat.glitzer = (S.stat.glitzer || 0) + 1;
     S.stat.buch[schluessel + "-g"] = (S.stat.buch[schluessel + "-g"] || 0) + 1;
