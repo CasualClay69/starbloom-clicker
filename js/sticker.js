@@ -1,8 +1,24 @@
 "use strict";
 // =====================================================
 //  STARBLOOM CLICKER – Sticker-Album (Erfolge)
-//  100 Sticker in 17 Reihen, jede Reihe mit mehreren Stufen. Jeder Sticker gibt dauerhaft +REGEL.stickerBonus Schaden
-//  und bleibt bei der Sternenreise erhalten.
+//
+//  Worum geht es?
+//    Es gibt 100 Sticker. Sie sind in Reihen sortiert (z. B. "Monsterjagd"), jede Reihe hat mehrere Stufen
+//    (10 Monster, 100 Monster, 500 Monster, ...).
+//    Jeder Sticker macht alle Helden dauerhaft stärker (+REGEL.stickerBonus Schaden, steht in formeln.js)
+//    und bleibt bei der Sternenreise erhalten.
+//    In der Steam-Fassung ist jeder Sticker auch ein Steam-Erfolg.
+//
+//  So ist eine Reihe aufgebaut:
+//    id            – kurzer Name (Teil der Sticker-ID, z. B. "monster-100")
+//    icon, farbe   – Aussehen des Stickers
+//    wert()        – der Zähler, der geprüft wird (z. B. wie viele Monster besiegt)
+//    de, en        – Name der Reihe
+//    textDe/textEn – die Aufgabe als Text, z. B. "Besiege 100 Monster"
+//    stufen        – Liste aus [Ziel, deutscher Name, englischer Name]
+//
+//  Gesammelte Sticker stehen in S.sticker = { "monster-10": Zeitpunkt, ... }.
+//  WICHTIG: Die Summe aller Stufen muss genau 100 bleiben (Prüfen: node werkzeuge/sticker-liste.js).
 // =====================================================
 const STICKER_REIHEN = [
   { id: "monster", icon: "schwert", farbe: "#ffb3c7", wert: () => S.stat.kills,
@@ -74,69 +90,159 @@ const STICKER_REIHEN = [
     de: "Ausdauer", en: "Stamina", textDe: n => n < 60 ? `Spiele ${n} Minuten` : `Spiele ${n / 60} Stunde${n > 60 ? "n" : ""}`, textEn: n => n < 60 ? E`Play for ${n} minutes` : n === 60 ? tr("Play for 1 hour") : E`Play for ${n / 60} hours`,
     stufen: [[10, "Reingeschnuppert", "Just Peeking"], [60, "Stündchen", "One Hour"], [180, "Dranbleiber", "Sticking With It"], [360, "Ausdauerprofi", "Marathon Player"], [600, "Starbloom-Fan", "Starbloom Fan"]] },
 ];
-// flache Liste. Die ID „Reihe-Ziel“ (z. B. monster-100) bleibt fest: Spielstände und später die Steam-Erfolge hängen daran.
-const STICKER = STICKER_REIHEN.flatMap(r => r.stufen.map(([ziel, de, en], i) => ({ id: r.id + "-" + ziel, reihe: r, stufe: i, ziel, de, en })));
+// Alle Sticker als eine lange Liste: { id, reihe, stufe, ziel, de, en }
+// Die ID "Reihe-Ziel" (z. B. monster-100) darf sich nie ändern: Spielstände und Steam-Erfolge hängen daran.
+const STICKER = [];
+for (const reihe of STICKER_REIHEN) {
+  reihe.stufen.forEach(([ziel, de, en], stufe) => {
+    STICKER.push({ id: reihe.id + "-" + ziel, reihe, stufe, ziel, de, en });
+  });
+}
+const STICKER_IDS = new Set(STICKER.map(sticker => sticker.id));
 
-const STICKER_IDS = new Set(STICKER.map(st => st.id));
-function stickerAnzahl() { return Object.keys(S.sticker || {}).filter(id => STICKER_IDS.has(id)).length; }
-function stickerFaktor() { return 1 + stickerAnzahl() * REGEL.stickerBonus; }
+// Wie viele Sticker man hat (nur die, die es in dieser Version noch gibt)
+function stickerAnzahl() {
+  return Object.keys(S.sticker || {}).filter(id => STICKER_IDS.has(id)).length;
+}
+
+// Um wie viel die Sticker alle Helden stärker machen (1,5 = +50 %)
+function stickerFaktor() {
+  return 1 + stickerAnzahl() * REGEL.stickerBonus;
+}
+
 
 const album = (() => {
-  let kette = 0;   // Sticker in der aktuellen Meldungs-Welle
-  // Ein Sticker als SVG-Kreis mit Zackenrand, Icon in der Mitte und Stufennummer
-  function bild(st, hat) {
-    const r = st.reihe, punkte = st.stufe + 1;
-    const zacken = [...Array(24)].map((_, i) => { const w = i / 24 * Math.PI * 2, a = i % 2 ? 44 : 47; return `${(50 + Math.cos(w) * a).toFixed(1)},${(50 + Math.sin(w) * a).toFixed(1)}`; }).join(" ");
-    return `<div class="sticker${hat ? "" : " fehlt"}" style="--f:${r.farbe}">
-      <svg viewBox="0 0 100 100" class="stickerRand"><polygon points="${zacken}"/><circle cx="50" cy="50" r="38"/></svg>
-      <span class="stickerIcon">${hat ? ICON(r.icon) : ICON("schloss")}</span>
-      <span class="stickerNr">${punkte}</span></div>`;
+  // Wie viele Sticker in der aktuellen "Welle" schon gemeldet wurden.
+  // Kommen viele auf einmal, gibt es statt vieler Meldungen eine Sammelmeldung.
+  let kette = 0;
+
+
+  // ----- Ein Sticker als Bild -----
+  // Ein Kreis mit Zackenrand, in der Mitte das Symbol (oder ein Schloss), unten die Stufennummer
+  function bild(sticker, hat) {
+    const reihe = sticker.reihe;
+
+    // 24 Ecken für den Zackenrand: abwechselnd innen (44) und außen (47)
+    const ecken = [];
+    for (let i = 0; i < 24; i++) {
+      const winkel = i / 24 * Math.PI * 2;
+      const abstand = i % 2 ? 44 : 47;
+      ecken.push(`${(50 + Math.cos(winkel) * abstand).toFixed(1)},${(50 + Math.sin(winkel) * abstand).toFixed(1)}`);
+    }
+
+    return `<div class="sticker${hat ? "" : " fehlt"}" style="--f:${reihe.farbe}">
+      <svg viewBox="0 0 100 100" class="stickerRand"><polygon points="${ecken.join(" ")}"/><circle cx="50" cy="50" r="38"/></svg>
+      <span class="stickerIcon">${hat ? ICON(reihe.icon) : ICON("schloss")}</span>
+      <span class="stickerNr">${sticker.stufe + 1}</span></div>`;
   }
+
+
+  // ----- Neue Sticker vergeben (läuft zweimal pro Sekunde) -----
   function pruefen() {
     S.sticker = S.sticker || {};
-    for (const id in S.sticker) if (!STICKER_IDS.has(id)) delete S.sticker[id];   // alte Ziele aus früheren Versionen
-    const neu = STICKER.filter(st => !S.sticker[st.id] && st.reihe.wert() >= st.ziel);
-    if (!neu.length) return;
-    neu.forEach(st => { S.sticker[st.id] = Date.now(); });
-    if (DESKTOP) try { window.desktop.erfolge(neu.map(st => st.id)); } catch (e) { /* egal */ }
-    S.stickerNeu = (S.stickerNeu || 0) + neu.length;
-    // Höchstens drei Sticker-Meldungen gleichzeitig, sonst eine Sammelmeldung (sie würden das Monster verdecken)
-    const da = document.querySelectorAll("#meldungen .stickerMeldung");
-    if (!da.length) kette = 0;
-    kette += neu.length;
-    if (kette <= 3) neu.forEach(st => ui.meldung(`${bild(st, true)}<span>${T("Neuer Sticker", "New sticker")}: <b>${N(st)}</b></span>`, "stickerMeldung"));
-    else { da.forEach(m => m.remove()); ui.meldung(`${ICON("album")}<span>${T(`<b>${kette} neue Sticker!</b> Schau ins Album.`, E`<b>${kette} new stickers!</b> Check your album.`)}</span>`, "stickerMeldung"); }
-    ton.frei(); zaehler(); ui.alleHelden();
-  }
-  function zaehler() {
-    const z = S.stickerNeu || 0, k = $("albumNeu");
-    k.textContent = z; k.classList.toggle("an", z > 0);
-  }
-  function oeffnen() {
-    S.stickerNeu = 0; zaehler(); S.stat.albumOffen = (S.stat.albumOffen || 0) + 1;
-    const anzahl = stickerAnzahl();
-    const reihen = STICKER_REIHEN.map(r => {
-      const liste = STICKER.filter(st => st.reihe === r).map(st => {
-        const hat = !!S.sticker[st.id], w = r.wert();
-        const fortschritt = hat ? ICON("haken") : `${zahl(Math.min(w, st.ziel))} / ${zahl(st.ziel)}`;
-        return `<div class="stickerFeld" title="${T(r.textDe(st.ziel), r.textEn(st.ziel))}">${bild(st, hat)}
-          <b>${hat ? N(st) : "???"}</b><small>${T(r.textDe(st.ziel), r.textEn(st.ziel))}</small><small class="stickerStand">${fortschritt}</small></div>`;
-      }).join("");
-      return `<h3>${ICON(r.icon)} ${N(r)}</h3><div class="stickerReihe">${liste}</div>`;
-    }).join("");
-    const kopf = `<p class="albumKopf"><b>${anzahl} / ${STICKER.length}</b> ${T("Sticker gesammelt", "stickers collected")} · ${T("jeder Sticker", "each sticker")} <b>+${Math.round(REGEL.stickerBonus * 100)}&nbsp;%</b> ${T("Schaden", "damage")} · ${T("zusammen", "total")} <b>+${Math.round(anzahl * REGEL.stickerBonus * 100)}&nbsp;%</b></p>`;
-    const f = ui.fenster(`${ICON("album")} ${T("Sticker-Album", "Sticker Album")}`, kopf + reihen);
-    f.classList.add("albumFenster");
-  }
-  function aufbauen() {
-    const k = $("knopfAlbum");
-    k.innerHTML = ICON("album") + `<span id="albumNeu" class="neuZahl"></span>`;
-    k.title = T("Sticker-Album", "Sticker Album");
-    k.onclick = oeffnen;
+
+    // Sticker aus früheren Versionen, die es nicht mehr gibt, entfernen
+    for (const id in S.sticker) {
+      if (!STICKER_IDS.has(id)) delete S.sticker[id];
+    }
+
+    // Alle Sticker, die man noch nicht hat, deren Ziel man aber erreicht hat
+    const neue = STICKER.filter(sticker => !S.sticker[sticker.id] && sticker.reihe.wert() >= sticker.ziel);
+    if (!neue.length) return;
+
+    for (const sticker of neue) S.sticker[sticker.id] = Date.now();
+
+    // Steam-Fassung: als Steam-Erfolge melden
+    if (DESKTOP) {
+      try { window.desktop.erfolge(neue.map(sticker => sticker.id)); } catch (e) { /* egal */ }
+    }
+
+    S.stickerNeu = (S.stickerNeu || 0) + neue.length;   // Zahl am Album-Knopf
+    meldungZeigen(neue);
+    ton.frei();
     zaehler();
-    // Steam: beim Start alle schon gesammelten Sticker melden (Erfolge, die später in Steamworks dazukommen, gibt es so nachträglich)
-    if (DESKTOP) try { window.desktop.erfolge(Object.keys(S.sticker || {}).filter(id => STICKER_IDS.has(id))); } catch (e) { /* egal */ }
+    ui.alleHelden();   // Helden-Werte neu anzeigen (sie sind ja stärker geworden)
+  }
+
+  // Höchstens drei Sticker-Meldungen gleichzeitig – sonst eine Sammelmeldung (sie würden das Monster verdecken)
+  function meldungZeigen(neue) {
+    const schonDa = document.querySelectorAll("#meldungen .stickerMeldung");
+    if (!schonDa.length) kette = 0;   // keine Meldung mehr zu sehen → neue Welle
+    kette += neue.length;
+
+    if (kette <= 3) {
+      for (const sticker of neue) {
+        ui.meldung(`${bild(sticker, true)}<span>${T("Neuer Sticker", "New sticker")}: <b>${N(sticker)}</b></span>`, "stickerMeldung");
+      }
+    } else {
+      schonDa.forEach(meldung => meldung.remove());
+      ui.meldung(`${ICON("album")}<span>${T(`<b>${kette} neue Sticker!</b> Schau ins Album.`, E`<b>${kette} new stickers!</b> Check your album.`)}</span>`, "stickerMeldung");
+    }
+  }
+
+  // Die rote Zahl am Album-Knopf (neue Sticker, die man noch nicht angeschaut hat)
+  function zaehler() {
+    const anzahl = S.stickerNeu || 0;
+    const zahlEl = $("albumNeu");
+    zahlEl.textContent = anzahl;
+    zahlEl.classList.toggle("an", anzahl > 0);
+  }
+
+
+  // ----- Das Album-Fenster -----
+
+  // Ein Feld im Album: Sticker-Bild, Name (oder ???), Aufgabe und Stand
+  function feld(sticker) {
+    const reihe = sticker.reihe;
+    const hat = !!S.sticker[sticker.id];
+    const aufgabe = T(reihe.textDe(sticker.ziel), reihe.textEn(sticker.ziel));
+    const stand = hat
+      ? ICON("haken")
+      : `${zahl(Math.min(reihe.wert(), sticker.ziel))} / ${zahl(sticker.ziel)}`;
+
+    return `<div class="stickerFeld" title="${aufgabe}">${bild(sticker, hat)}
+          <b>${hat ? N(sticker) : "???"}</b><small>${aufgabe}</small><small class="stickerStand">${stand}</small></div>`;
+  }
+
+  function oeffnen() {
+    S.stickerNeu = 0;
+    zaehler();
+    S.stat.albumOffen = (S.stat.albumOffen || 0) + 1;   // für die Einführung
+
+    // Jede Reihe mit Überschrift und ihren Stickern
+    let reihen = "";
+    for (const reihe of STICKER_REIHEN) {
+      const felder = STICKER.filter(sticker => sticker.reihe === reihe).map(feld).join("");
+      reihen += `<h3>${ICON(reihe.icon)} ${N(reihe)}</h3><div class="stickerReihe">${felder}</div>`;
+    }
+
+    // Oben: "34 / 100 Sticker gesammelt · jeder Sticker +2 % Schaden · zusammen +68 %"
+    const anzahl = stickerAnzahl();
+    const proSticker = Math.round(REGEL.stickerBonus * 100);
+    const zusammen = Math.round(anzahl * REGEL.stickerBonus * 100);
+    const kopf = `<p class="albumKopf"><b>${anzahl} / ${STICKER.length}</b> ${T("Sticker gesammelt", "stickers collected")} · ${T("jeder Sticker", "each sticker")} <b>+${proSticker}&nbsp;%</b> ${T("Schaden", "damage")} · ${T("zusammen", "total")} <b>+${zusammen}&nbsp;%</b></p>`;
+
+    const fenster = ui.fenster(`${ICON("album")} ${T("Sticker-Album", "Sticker Album")}`, kopf + reihen);
+    fenster.classList.add("albumFenster");
+  }
+
+
+  // ----- Beim Spielstart -----
+  function aufbauen() {
+    const knopf = $("knopfAlbum");
+    knopf.innerHTML = ICON("album") + `<span id="albumNeu" class="neuZahl"></span>`;
+    knopf.title = T("Sticker-Album", "Sticker Album");
+    knopf.onclick = oeffnen;
+    zaehler();
+
+    // Steam: beim Start alle schon gesammelten Sticker melden.
+    // So bekommt man auch Erfolge, die erst später in Steam eingetragen wurden.
+    if (DESKTOP) {
+      try { window.desktop.erfolge(Object.keys(S.sticker || {}).filter(id => STICKER_IDS.has(id))); } catch (e) { /* egal */ }
+    }
+
     setInterval(pruefen, 500);
   }
+
   return { aufbauen, oeffnen, pruefen, bild };
 })();

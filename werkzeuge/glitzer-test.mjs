@@ -18,7 +18,7 @@ const g0 = await ev(`S.gold`), normal = await ev(`monsterGold(M.z) * goldFaktor(
 await ev(`schaden(M.leben + 1); true`); await schlaf(300);
 const plus = await ev(`S.gold`) - g0;
 pruefe("Zehnfaches Gold", Math.abs(plus / normal - 10) < 0.01, `${plus} / ${normal}`);
-pruefe("Zähler und Buch-Stempel", await ev(`S.stat.glitzer === 1 && S.stat.buch["${schl}"] === 1`));
+pruefe("Zähler und Buch-Stempel", await ev(`S.stat.glitzer === 1 && S.stat.buch["${schl}"] === 1`), await ev(`JSON.stringify([S.stat.glitzer, S.stat.buch["${schl}"], M.z, M.glitzer, S.zone])`));
 await schlaf(800);
 pruefe("Sticker „Funkelfund“", await ev(`!!S.sticker["glitzer-1"]`));
 await ev(`REGEL.glitzerChance = 1; wechsleZone(25); true`); await schlaf(200);

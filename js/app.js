@@ -1,112 +1,246 @@
 "use strict";
 // =====================================================
-//  STARBLOOM CLICKER – App-Hülle: Startbild, Offline-Speicher (Service Worker), Updates, Neuigkeiten
-//  Beim Spielstart (und nach längerer Pause) wird eine neue Version automatisch geladen,
-//  während des Spielens fragt ein Fenster nach. Danach zeigt „Neuigkeiten“ einmal, was neu ist.
+//  STARBLOOM CLICKER – App-Hülle
+//
+//  Was steckt hier drin?
+//    - das Startbild ("Starbloom Clicker", verschwindet nach 1,5 Sekunden)
+//    - der Offline-Speicher (Service Worker, Datei sw.js) – damit das Spiel ohne Internet läuft
+//    - Updates: Gibt es eine neue Version im Internet?
+//        * beim Spielstart (oder nach langer Pause): wird sie sofort automatisch geladen
+//        * während des Spielens: ein Fenster fragt "Jetzt aktualisieren?"
+//    - Neuigkeiten: nach einem Update einmal zeigen, was neu ist (Liste steht in version.js)
 // =====================================================
 const app = (() => {
-  // Ist eine Version neuer? "1.10" > "1.9"
+  // Namen, unter denen sich der Browser etwas merkt
+  const AUTO_UPDATE = "starbloom-auto-update";   // welche Version schon automatisch geladen wurde (pro Sitzung)
+  const GESEHEN = "starbloom-neuigkeiten";       // bis zu welcher Version man die Neuigkeiten gesehen hat
+
+  // Ist Version a neuer als Version b?  neuer("1.10", "1.9") → true
+  // (Teile einzeln als Zahlen vergleichen – sonst wäre "1.10" kleiner als "1.9")
   function neuer(a, b) {
-    const x = a.split(".").map(Number), y = b.split(".").map(Number);
-    for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); }
-    return false;
+    const teileA = a.split(".").map(Number);
+    const teileB = b.split(".").map(Number);
+    const laenge = Math.max(teileA.length, teileB.length);
+    for (let i = 0; i < laenge; i++) {
+      const x = teileA[i] || 0, y = teileB[i] || 0;
+      if (x !== y) return x > y;
+    }
+    return false;   // gleich
   }
-  const AUTO = "starbloom-auto-update", GESEHEN = "starbloom-neuigkeiten";
-  // automatisch = beim Start: ohne Nachfrage laden (pro Version nur einmal je Sitzung, falls der Server noch die alte Datei liefert)
-  async function updatePruefen(automatisch) {
-    if (!location.protocol.startsWith("http")) return;
+
+
+  // =====================================================
+  //  Updates
+  // =====================================================
+  //  art = true    → beim Start: ohne Nachfrage laden
+  //  art = "hand"  → Spieler hat in den Optionen auf "Nach Updates suchen" getippt: immer eine Antwort zeigen
+  //  sonst         → beim Spielen: höflich nachfragen
+  async function updatePruefen(art) {
+    if (!location.protocol.startsWith("http")) return;   // als Datei geöffnet (oder Steam) → keine Updates
+    const vonHand = art === "hand";
+    const automatisch = art === true;
+
     try {
-      const t = await (await fetch(`js/version.js?frisch=${Date.now()}`, { cache: "no-store" })).text();
-      const v = (t.match(/APP_VERSION\s*=\s*"([^"]+)"/) || [])[1];
-      const neu = (t.match(SPRACHE === "de" ? /APP_NEU\s*=\s*"([^"]*)"/ : /APP_NEU_EN\s*=\s*"([^"]*)"/) || [])[1] || "";
-      if (!v || !neuer(v, APP_VERSION)) {
-        if (automatisch === "hand") ui.meldung(ICON("haken") + T(` Du hast die neueste Version (${APP_VERSION}).`, E` You have the latest version (${APP_VERSION}).`), "gut");
+      // version.js frisch vom Server holen (nicht aus dem Zwischenspeicher)
+      const antwort = await fetch(`js/version.js?frisch=${Date.now()}`, { cache: "no-store" });
+      const text = await antwort.text();
+      const neueVersion = (text.match(/APP_VERSION\s*=\s*"([^"]+)"/) || [])[1];
+      const neuText = (text.match(SPRACHE === "de" ? /APP_NEU\s*=\s*"([^"]*)"/ : /APP_NEU_EN\s*=\s*"([^"]*)"/) || [])[1] || "";
+
+      // Keine neue Version
+      if (!neueVersion || !neuer(neueVersion, APP_VERSION)) {
+        if (vonHand) ui.meldung(ICON("haken") + T(` Du hast die neueste Version (${APP_VERSION}).`, E` You have the latest version (${APP_VERSION}).`), "gut");
         return;
       }
-      if (automatisch === "hand") ui.fensterZu();
-      if (automatisch === true && sessionStorage.getItem(AUTO) !== v && !$("abspann")) {
-        sessionStorage.setItem(AUTO, v);
-        updateBild(v); aktualisieren(); return;
+
+      if (vonHand) ui.fensterZu();   // Optionen schließen, gleich kommt das Update-Fenster
+
+      // Beim Start: sofort laden. Aber pro Version nur einmal je Sitzung –
+      // falls der Server noch die alte Datei liefert, gibt es sonst ein endloses Neuladen.
+      if (automatisch && sessionStorage.getItem(AUTO_UPDATE) !== neueVersion && !$("abspann")) {
+        sessionStorage.setItem(AUTO_UPDATE, neueVersion);
+        updateBild(neueVersion);
+        aktualisieren();
+        return;
       }
-      if ($("overlay")) return;
-      ui.fenster(`${ICON("funkel")} ${T("Neue Version!", "New version!")}`,
-        `<p>${T(`Du spielst Version ${APP_VERSION} – neu ist Version <b>${v}</b>.`, E`You are playing version ${APP_VERSION} – version <b>${v}</b> is out.`)}</p>${neu ? `<p>${neu}</p>` : ""}
-         <p>${T("Dein Spielstand bleibt erhalten.", "Your progress is kept.")}</p>`,
-        [[T("Später", "Later"), ui.fensterZu], [T("Jetzt aktualisieren", "Update now"), aktualisieren, "haupt"]]);
-    } catch (e) { if (automatisch === "hand") ui.meldung(T("Keine Verbindung – später noch mal versuchen.", "No connection – try again later."), "schlecht"); }
+
+      if ($("overlay")) return;   // gerade ist ein anderes Fenster offen → später noch mal
+      updateFenster(neueVersion, neuText);
+    } catch (e) {
+      if (vonHand) ui.meldung(T("Keine Verbindung – später noch mal versuchen.", "No connection – try again later."), "schlecht");
+    }
   }
+
+  // Das Fenster "Neue Version!" mit "Später" und "Jetzt aktualisieren"
+  function updateFenster(neueVersion, neuText) {
+    const inhalt = `<p>${T(`Du spielst Version ${APP_VERSION} – neu ist Version <b>${neueVersion}</b>.`, E`You are playing version ${APP_VERSION} – version <b>${neueVersion}</b> is out.`)}</p>${neuText ? `<p>${neuText}</p>` : ""}
+         <p>${T("Dein Spielstand bleibt erhalten.", "Your progress is kept.")}</p>`;
+    ui.fenster(`${ICON("funkel")} ${T("Neue Version!", "New version!")}`, inhalt, [
+      [T("Später", "Later"), ui.fensterZu],
+      [T("Jetzt aktualisieren", "Update now"), aktualisieren, "haupt"],
+    ]);
+  }
+
   // Ladebild während des automatischen Updates
-  function updateBild(v) {
-    const b = el("div", "", `<div class="startMitte"><span>${ICON("bluete")}</span><b>Starbloom<small>Clicker</small></b></div>
-      <div class="startFuss">${T(`Neue Version ${v} wird geladen …`, E`Loading new version ${v} …`)}</div>`);
-    b.id = "updateBild"; document.body.appendChild(b);
+  function updateBild(neueVersion) {
+    const bild = el("div", "", `<div class="startMitte"><span>${ICON("bluete")}</span><b>Starbloom<small>Clicker</small></b></div>
+      <div class="startFuss">${T(`Neue Version ${neueVersion} wird geladen …`, E`Loading new version ${neueVersion} …`)}</div>`);
+    bild.id = "updateBild";
+    document.body.appendChild(bild);
   }
+
+  // Die neue Version wirklich laden
   async function aktualisieren() {
     speichern();
-    try { for (const r of await navigator.serviceWorker?.getRegistrations() || []) if (r.scope.includes("/starbloom-clicker/") || !location.pathname.includes("/starbloom-clicker/")) await r.unregister(); } catch (e) { /* egal */ }
-    try { for (const n of await caches.keys()) if (n.startsWith("starbloom-clicker")) await caches.delete(n); } catch (e) { /* egal */ }
-    // Auch den Browser-Zwischenspeicher auffrischen, sonst lädt die Seite evtl. noch die alten Dateien
+
+    // 1. Den alten Offline-Speicher (Service Worker) abmelden
+    try {
+      const anmeldungen = await navigator.serviceWorker?.getRegistrations() || [];
+      for (const anmeldung of anmeldungen) {
+        const gehoertZuStarbloom = anmeldung.scope.includes("/starbloom-clicker/") || !location.pathname.includes("/starbloom-clicker/");
+        if (gehoertZuStarbloom) await anmeldung.unregister();
+      }
+    } catch (e) { /* egal */ }
+
+    // 2. Die alten gespeicherten Dateien löschen
+    try {
+      for (const name of await caches.keys()) {
+        if (name.startsWith("starbloom-clicker")) await caches.delete(name);
+      }
+    } catch (e) { /* egal */ }
+
+    // 3. Auch den normalen Browser-Zwischenspeicher auffrischen, sonst lädt die Seite evtl. noch alte Dateien.
+    //    Welche Dateien es gibt, steht in sw.js (eine Datei pro Zeile in Anführungszeichen).
     try {
       const sw = await (await fetch(`sw.js?frisch=${Date.now()}`, { cache: "no-store" })).text();
-      const dateien = [...sw.matchAll(/^\s*"([^"]+)",?\s*$/gm)].map(m => m[1]);
-      await Promise.race([Promise.all(dateien.map(d => fetch(d, { cache: "reload" }).catch(() => {}))), new Promise(r => setTimeout(r, 8000))]);
+      const dateien = [...sw.matchAll(/^\s*"([^"]+)",?\s*$/gm)].map(treffer => treffer[1]);
+      const allesLaden = Promise.all(dateien.map(datei => fetch(datei, { cache: "reload" }).catch(() => {})));
+      const hoechstens8Sekunden = new Promise(fertig => setTimeout(fertig, 8000));
+      await Promise.race([allesLaden, hoechstens8Sekunden]);
     } catch (e) { /* egal */ }
+
+    // 4. Seite neu laden
     location.reload();
   }
+
+
+  // =====================================================
+  //  Startbild
+  // =====================================================
   function startbild() {
-    const s = $("startBild");
+    const bild = $("startBild");
     $("startBluete").innerHTML = ICON("bluete");
     $("startVersion").textContent = " · v" + APP_VERSION;
-    const weg = () => { s.classList.add("weg"); setTimeout(() => s.remove(), 500); };
-    s.onclick = weg; setTimeout(weg, 1500);
+
+    const ausblenden = () => {
+      bild.classList.add("weg");
+      setTimeout(() => bild.remove(), 500);
+    };
+    bild.onclick = ausblenden;         // antippen → sofort weg
+    setTimeout(ausblenden, 1500);      // sonst nach 1,5 Sekunden
   }
-  // ---------- Neuigkeiten ----------
-  function neuigkeiten(seit) {   // seit: nur Versionen danach (sonst alle)
-    const liste = VERSIONEN.filter(x => !seit || neuer(x.v, seit));
-    const html = liste.map((x, i) => `<div class="versionEintrag${i === 0 && seit ? " neu" : ""}">
-        <h3>${T("Version", "Version")} ${x.v}<small>${new Date(x.datum + "T12:00").toLocaleDateString(ORT())}</small></h3>
-        <ul>${(SPRACHE === "de" ? x.de : x.en.map(tr)).map(p => `<li>${p}</li>`).join("")}</ul></div>`).join("");
-    const f = ui.fenster(`${ICON("funkel")} ${seit ? T("Das ist neu!", "What's new!") : T("Neuigkeiten", "News")}`,
-      `${seit ? `<p>${T(`Starbloom wurde auf Version <b>${APP_VERSION}</b> aktualisiert. Dein Spielstand ist sicher.`, E`Starbloom was updated to version <b>${APP_VERSION}</b>. Your progress is safe.`)}</p>` : ""}${html}`,
-      seit ? [[T("Alle Neuigkeiten", "All news"), () => neuigkeiten()], [T("Los geht's!", "Let's go!"), ui.fensterZu, "haupt"]] : undefined);
-    f.classList.add("neuFenster");
+
+
+  // =====================================================
+  //  Neuigkeiten
+  // =====================================================
+  //  seit = nur Versionen nach dieser zeigen (nach einem Update). Ohne seit: alle (aus den Optionen).
+  function neuigkeiten(seit) {
+    const versionen = VERSIONEN.filter(eintrag => !seit || neuer(eintrag.v, seit));
+
+    const liste = versionen.map((eintrag, nr) => {
+      const punkte = SPRACHE === "de" ? eintrag.de : eintrag.en.map(tr);
+      const datum = new Date(eintrag.datum + "T12:00").toLocaleDateString(ORT());
+      const istNeueste = nr === 0 && seit;
+      return `<div class="versionEintrag${istNeueste ? " neu" : ""}">
+        <h3>${T("Version", "Version")} ${eintrag.v}<small>${datum}</small></h3>
+        <ul>${punkte.map(punkt => `<li>${punkt}</li>`).join("")}</ul></div>`;
+    }).join("");
+
+    const titel = `${ICON("funkel")} ${seit ? T("Das ist neu!", "What's new!") : T("Neuigkeiten", "News")}`;
+    const einleitung = seit
+      ? `<p>${T(`Starbloom wurde auf Version <b>${APP_VERSION}</b> aktualisiert. Dein Spielstand ist sicher.`, E`Starbloom was updated to version <b>${APP_VERSION}</b>. Your progress is safe.`)}</p>`
+      : "";
+    const knoepfe = seit
+      ? [[T("Alle Neuigkeiten", "All news"), () => neuigkeiten()], [T("Los geht's!", "Let's go!"), ui.fensterZu, "haupt"]]
+      : undefined;   // ohne seit: nur der normale Schließen-Knopf
+
+    const fenster = ui.fenster(titel, einleitung + liste, knoepfe);
+    fenster.classList.add("neuFenster");
     localStorage.setItem(GESEHEN, APP_VERSION);
   }
-  // Nach einem Update einmal zeigen, was neu ist (neue Spieler bekommen das nicht)
+
+  // Nach einem Update einmal zeigen, was neu ist.
+  // Ganz neue Spieler bekommen das nicht – für sie ist ja alles neu.
   function neuigkeitenNachUpdate() {
     const gesehen = localStorage.getItem(GESEHEN);
-    const spielt = (S.stat.kills || 0) > 20;
-    if (!spielt) { localStorage.setItem(GESEHEN, APP_VERSION); return; }
-    if (gesehen && !neuer(APP_VERSION, gesehen)) return;
+    const spieltSchonLaenger = (S.stat.kills || 0) > 20;
+
+    if (!spieltSchonLaenger) {
+      localStorage.setItem(GESEHEN, APP_VERSION);
+      return;
+    }
+    if (gesehen && !neuer(APP_VERSION, gesehen)) return;   // schon gesehen
+
+    // Ab welcher Version zeigen? (Wer noch nie etwas gesehen hat: nur die neueste Version)
     const seit = gesehen || (VERSIONEN[1] && VERSIONEN[1].v) || "0";
+
+    // Warten, bis kein anderes Fenster (Startbild, Abspann, ...) mehr offen ist – höchstens 2 Minuten
     let versuche = 0;
-    const zeigen = () => {   // warten, bis kein anderes Fenster offen ist
-      if (($("overlay") || $("abspann") || $("startBild") || $("updateBild")) && ++versuche < 120) { setTimeout(zeigen, 1000); return; }
+    const zeigen = () => {
+      const etwasOffen = $("overlay") || $("abspann") || $("startBild") || $("updateBild");
+      if (etwasOffen && ++versuche < 120) {
+        setTimeout(zeigen, 1000);
+        return;
+      }
       if (!$("updateBild")) neuigkeiten(seit);
     };
     setTimeout(zeigen, 1800);
   }
 
+
+  // =====================================================
+  //  Beim Spielstart
+  // =====================================================
   function aufbauen() {
     startbild();
-    // iPhone/iPad: oben liegt ein Unschärfe-Verlauf über der Seite (Statusleiste bzw. Safari-Leiste) → Kopfzeile tiefer setzen
+
+    // iPhone/iPad: oben liegt ein Unschärfe-Verlauf über der Seite (Statusleiste bzw. Safari-Leiste)
+    // → eine Klasse setzen, damit das CSS die Kopfzeile tiefer setzt
     const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
     const alsApp = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
     if (ios) document.documentElement.classList.add(alsApp ? "iosApp" : "iosBrowser");
-    // Zoomen per Zwei-Finger-Geste oder Doppelklick abfangen (Doppeltipp verhindert touch-action im CSS)
-    document.addEventListener("selectstart", e => { if (!e.target.closest?.("input, textarea")) e.preventDefault(); });
-    document.addEventListener("contextmenu", e => { if (!e.target.closest?.("input, textarea")) e.preventDefault(); });
-    for (const art of ["gesturestart", "gesturechange", "dblclick"]) document.addEventListener(art, e => e.preventDefault(), { passive: false });
-    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
-    updatePruefen(true);                              // beim Start: automatisch
-    setInterval(updatePruefen, 30 * 60 * 1000);       // beim Spielen: nachfragen
-    // App lange im Hintergrund (Handy) → beim Zurückkommen wie ein Neustart behandeln
-    let weg = 0;
+
+    // Beim schnellen Tippen soll nichts markiert, kein Menü geöffnet und nichts gezoomt werden
+    // (außer in Eingabefeldern wie dem Namen auf der Urkunde)
+    const istEingabe = e => e.target.closest?.("input, textarea");
+    document.addEventListener("selectstart", e => { if (!istEingabe(e)) e.preventDefault(); });
+    document.addEventListener("contextmenu", e => { if (!istEingabe(e)) e.preventDefault(); });
+    for (const art of ["gesturestart", "gesturechange", "dblclick"]) {
+      document.addEventListener(art, e => e.preventDefault(), { passive: false });
+    }
+
+    // Offline-Speicher anmelden
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    updatePruefen(true);                          // beim Start: automatisch
+    setInterval(updatePruefen, 30 * 60 * 1000);   // beim Spielen: alle 30 Minuten nachfragen
+
+    // War die App lange im Hintergrund (Handy)? Dann beim Zurückkommen wie ein Neustart behandeln.
+    let wegSeit = 0;
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) { weg = Date.now(); return; }
-      updatePruefen(weg && Date.now() - weg > 10 * 60 * 1000);
+      if (document.hidden) {
+        wegSeit = Date.now();
+        return;
+      }
+      const langeWeg = wegSeit && Date.now() - wegSeit > 10 * 60 * 1000;   // über 10 Minuten
+      updatePruefen(langeWeg);
     });
+
     neuigkeitenNachUpdate();
   }
+
   return { aufbauen, updatePruefen, aktualisieren, neuigkeiten };
 })();

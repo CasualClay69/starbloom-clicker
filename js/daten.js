@@ -1,11 +1,26 @@
 "use strict";
 // =====================================================
-//  STARBLOOM CLICKER – Helden, Gebiete, Monster, Fähigkeiten
-//  Startkosten (kosten) und Grundschaden (schaden) der Helden lassen sich im Formel-Editor (F8) ändern.
+//  STARBLOOM CLICKER – Helden, Landschaften, Monster, Fähigkeiten, Sternenbaum
+//
+//  In dieser Datei stehen nur Listen (keine Spiel-Logik). Wer einen Helden, ein Monster oder
+//  eine Landschaft ändern oder dazubauen will, ist hier richtig.
+//  Läuft auch in Node (Balancing-Simulation).
 // =====================================================
 
-// Verbesserungen: bei Stufe s, Art: held (× nur dieser Held), alle (× alle Helden), klick (× Klickschaden),
-// klickDps (+Anteil des Gesamtschadens pro Klick), krit (+ Krit-Chance), gold (× Gold)
+// ----- Helden -----
+//  id            – kurzer Name (für Spielstand und Bilder)
+//  de, en        – Name; rolleDe/rolleEn – kleine Beschreibung darunter
+//  kosten        – Preis der ersten Stufe (danach jede Stufe ×1,1 teurer, siehe formeln.js)
+//  schaden       – Schaden pro Sekunde je Stufe (Pippa: 0, sie macht Klickschaden)
+//  klick: true   – nur bei Pippa: sie ist die Klick-Heldin
+//  bild          – Hautfarbe, Haarfarbe, Kleidfarbe und Hut für die Zeichnung (grafik.js)
+//  ups           – Verbesserungen (die runden Knöpfe): [ab Stufe, Art, Wert]
+//      Arten: held     = nur dieser Held macht × Wert Schaden
+//             alle     = alle Helden × Wert
+//             klick    = Klickschaden × Wert
+//             klickDps = jeder Klick macht zusätzlich diesen Anteil vom Schaden pro Sekunde
+//             krit     = + Chance auf kritischen Klick
+//             gold     = Gold × Wert
 const HELDEN = [
   { id: "pippa", de: "Pippa Plätzchen", en: "Pippa Crumble", rolleDe: "Bäckerin mit Kraftfaust", rolleEn: "Baker with a mighty fist",
     kosten: 10, schaden: 0, klick: true, bild: { haut: "#ffd9b8", haar: "#e0703a", farbe: "#ffb3c7", hut: "koch" },
@@ -51,7 +66,13 @@ const HELDEN = [
     ups: [[10, "held", 1.25], [25, "held", 1.25], [50, "alle", 1.05], [100, "held", 1.5]] },
 ];
 
-// Gebiete: alle 10 Gebiete wechselt die Landschaft
+// ----- Landschaften -----
+//  Alle 10 Gebiete kommt man in eine neue Landschaft (Gebiet 1–10 = erste, 11–20 = zweite, ...).
+//  himmel, huegel – je zwei Farben für den Hintergrund
+//  deko           – was im Hintergrund wächst (blume, pilz, ...; gezeichnet in grafik.js)
+//  monster        – die normalen Monster: [deutscher Name, englischer Name]
+//  wache          – der Wächter (jedes 5. Gebiet), boss – der Oberwächter (jedes 10. Gebiet)
+//  farben         – Farben, aus denen die Monster dieser Landschaft gemalt werden
 const LANDSCHAFTEN = [
   { de: "Butterblumenwiese", en: "Buttercup Meadow", himmel: ["#bfe9ff", "#fff6d8"], huegel: ["#9be37a", "#6fcf5b"], deko: "blume",
     monster: [["Wabbelbert", "Wobblebert"], ["Kleckskäfer", "Splotch Beetle"], ["Pusteblob", "Puffblob"], ["Hüpfrübe", "Hopturnip"], ["Grasgrummel", "Grassgrumble"], ["Kicherkiesel", "Giggle Pebble"]],
@@ -100,7 +121,9 @@ const LANDSCHAFTEN = [
     wache: ["Wolkenwächterin Weiß", "Warden Cloudwhite"], boss: ["Nimmerbunt", "Nevercolor"], finale: true, farben: ["#ff9fcf", "#9fd6ff", "#fff3a0", "#b6f2a8"] },
 ];
 
-// Fähigkeiten: freigeschaltet durch eine Heldenstufe
+// ----- Fähigkeiten (die 5 runden Knöpfe unter dem Monster) -----
+//  held, stufe  – wird frei, wenn dieser Held (Nummer in HELDEN) diese Stufe erreicht
+//  dauer        – wie lange sie wirkt (Sekunden), abklingen – wie lange bis zum nächsten Mal (Sekunden)
 const FAEHIGKEITEN = [
   { id: "hagel", held: 0, stufe: 10, dauer: 30, abklingen: 600, symbol: "faust",
     de: "Funkelhagel", en: "Spark Barrage", textDe: "30 s lang 10 Klicks pro Sekunde von selbst", textEn: "10 automatic clicks per second for 30 s" },
@@ -115,9 +138,16 @@ const FAEHIGKEITEN = [
 ];
 
 
-// Sternenbaum: Sternblüten schalten dauerhafte Verbesserungen frei (bleiben bei der Sternenreise).
-//   art = was verbessert wird, rechnung "mal" = Wert^Stufe, "plus" = Wert × Stufe, kosten = basis × wachstum^Stufe
-//   vor = Knoten, der vorher mindestens Stufe 1 haben muss. x/y = Platz im Baum (0–100).
+// ----- Sternenbaum -----
+//  Hier gibt man Sternblüten aus; alles bleibt bei der Sternenreise erhalten (Fenster: baum.js).
+//  art       – was verbessert wird (alle, held, klick, gold, kosten, krit, schatz, ...)
+//  rechnung  – "mal": Wert^Stufe (z. B. 1,2 × 1,2 × ...), "plus": Wert × Stufe
+//  max       – höchste Stufe
+//  basis, wachstum – Preis: basis × wachstum^Stufe Sternblüten
+//  vor       – dieser Knoten muss vorher mindestens Stufe 1 haben
+//  x, y      – Platz im Baum-Bild (0–100 Prozent)
+//  ast       – zu welchem Ast er gehört (bestimmt die Farbe)
+//  textDe/textEn – Beschreibung, w = der ausgerechnete Wert
 const STERNENBAUM = [
   { id: "herz", art: "alle", rechnung: "plus", wert: 0.5, max: 10, basis: 1, wachstum: 1.6, x: 50, y: 88, icon: "bluete", ast: "herz",
     de: "Sternenherz", en: "Star Heart", textDe: w => `+${w} % Schaden für alle`, textEn: w => E`+${w}% damage for everyone` },
@@ -145,4 +175,5 @@ const STERNENBAUM = [
     de: "Blütenernte", en: "Bloom Harvest", textDe: w => `+${w} % Sternblüten bei der Sternenreise`, textEn: w => E`+${w}% Starblooms per star journey` },
 ];
 
+// Für Node (Simulation): diese Listen bereitstellen
 if (typeof module === "object") module.exports = { HELDEN, LANDSCHAFTEN, FAEHIGKEITEN, STERNENBAUM };

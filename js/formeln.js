@@ -1,11 +1,21 @@
 "use strict";
 // =====================================================
-//  STARBLOOM CLICKER – alle Spielformeln an einem Ort (eigenes Zahlenmodell).
-//  Jede Zahl steht in REGEL und lässt sich im Formel-Editor (F8) ändern.
-//  Läuft im Browser und in Node (Balancing-Simulation).
+//  STARBLOOM CLICKER – alle Spielformeln an einem Ort
+//
+//  Hier wird gerechnet: Wie viel Leben hat ein Monster? Wie viel Gold gibt es?
+//  Was kostet die nächste Heldenstufe? Wie viele Sternblüten bringt eine Sternenreise?
+//
+//  Alle Stellschrauben stehen in REGEL (z. B. REGEL.bossZeit = 25 Sekunden).
+//  Man kann sie im Formel-Editor (Taste F8, nur mit ?dev) ausprobieren.
+//
+//  Diese Datei läuft im Browser UND in Node – die Balancing-Simulation (werkzeuge/reise-sim.js)
+//  benutzt dieselben Formeln. Deshalb darf hier nichts von der Seite (document, $, ...) stehen.
+//
+//  Hinweis: "Funkelstaub" ist der alte Name für Sternblüten.
 // =====================================================
 
-// Beschreibung aller einstellbaren Werte: [Schlüssel, Standard, Gruppe, Text, Schrittweite, Text englisch]
+// Alle einstellbaren Werte. Jede Zeile:
+//   [Name, Standardwert, Gruppe im Editor, Erklärung, Schrittweite im Editor, Erklärung englisch]
 const REGEL_LISTE = [
   // Monster
   ["lebenBasis",       10,    "Monster", "Lebenskraft in Gebiet 1", 1, "Health in zone 1"],
@@ -55,91 +65,190 @@ const REGEL_LISTE = [
   ["offlineMaxStd",    12,    "Sonstiges", "Offline-Fortschritt höchstens (Stunden)", 1, "Offline progress at most (hours)"],
   ["offlineAnteil",    1,     "Sonstiges", "Offline-Gold (Anteil)", 0.1, "Offline gold (share)"],
 ];
-const REGEL_STANDARD = Object.fromEntries(REGEL_LISTE.map(r => [r[0], r[1]]));
+// Die Standardwerte als Objekt { lebenBasis: 10, ... } und eine veränderbare Kopie davon
+const REGEL_STANDARD = Object.fromEntries(REGEL_LISTE.map(zeile => [zeile[0], zeile[1]]));
 const REGEL = { ...REGEL_STANDARD };
 
-// Lebenskraft eines normalen Monsters im Gebiet z
+
+// =====================================================
+//  Monster
+// =====================================================
+
+// Lebenskraft eines normalen Monsters im Gebiet z.
+// Sie wächst jedes Gebiet um einen festen Faktor (früh 8 %, ab Gebiet 100 nur noch 4 %)
+// plus ein kleines bisschen fest dazu.
 function lebenskraft(z) {
-  const g = REGEL.wachstumGrenze;
-  const frueh = Math.min(z, g) - 1, spaet = Math.max(0, z - g);
-  return Math.ceil(REGEL.lebenBasis * Math.pow(REGEL.wachstumFrueh, frueh) * Math.pow(REGEL.wachstumSpaet, spaet) + REGEL.lebenLinear * (z - 1));
-}
-function istBoss(z) { return REGEL.bossAlle > 0 && z % REGEL.bossAlle === 0; }
-function monsterLeben(z) { return Math.ceil(lebenskraft(z) * (istBoss(z) ? REGEL.bossLeben : 1)); }
-function goldNormal(z) { return Math.max(1, Math.ceil((lebenskraft(z) / REGEL.goldTeiler + REGEL.goldProGebiet * z) * REGEL.goldFaktor)); }
-function monsterGold(z, schatz) {
-  let g = (lebenskraft(z) / REGEL.goldTeiler + REGEL.goldProGebiet * z) * REGEL.goldFaktor;
-  if (istBoss(z)) g *= REGEL.bossGold;
-  if (schatz) g *= REGEL.schatzGold;
-  return Math.max(1, Math.ceil(g));
+  const grenze = REGEL.wachstumGrenze;
+  const fruehGebiete = Math.min(z, grenze) - 1;    // Gebiete mit frühem Wachstum
+  const spaetGebiete = Math.max(0, z - grenze);    // Gebiete mit spätem Wachstum
+  const wachstum = Math.pow(REGEL.wachstumFrueh, fruehGebiete) * Math.pow(REGEL.wachstumSpaet, spaetGebiete);
+  return Math.ceil(REGEL.lebenBasis * wachstum + REGEL.lebenLinear * (z - 1));
 }
 
-// Pippa (Klick-Heldin) hat eine eigene Kostenformel. Stufe = die Stufe, die man kauft:
-//   bis Stufe klickKostenGrenze: floor((klickKostenAnfang + Stufe) × klickKostenWachstum^(Stufe − 1))
-//   danach:                      floor(klickKostenSpaet × klickKostenWachstum^(Stufe − 1))
+// Hat Gebiet z einen Wächter? (jedes 5. Gebiet)
+function istBoss(z) {
+  return REGEL.bossAlle > 0 && z % REGEL.bossAlle === 0;
+}
+
+// Lebenskraft mit Wächter-Aufschlag
+function monsterLeben(z) {
+  const mal = istBoss(z) ? REGEL.bossLeben : 1;
+  return Math.ceil(lebenskraft(z) * mal);
+}
+
+// Gold eines normalen Monsters (ohne Wächter- oder Schatz-Aufschlag)
+function goldNormal(z) {
+  const gold = (lebenskraft(z) / REGEL.goldTeiler + REGEL.goldProGebiet * z) * REGEL.goldFaktor;
+  return Math.max(1, Math.ceil(gold));
+}
+
+// Gold eines Monsters – Wächter und Schatzwichtel geben mehr
+function monsterGold(z, schatz) {
+  let gold = (lebenskraft(z) / REGEL.goldTeiler + REGEL.goldProGebiet * z) * REGEL.goldFaktor;
+  if (istBoss(z)) gold *= REGEL.bossGold;
+  if (schatz) gold *= REGEL.schatzGold;
+  return Math.max(1, Math.ceil(gold));
+}
+
+
+// =====================================================
+//  Heldenkosten
+// =====================================================
+
+// Pippa (die Klick-Heldin) hat eine eigene Kostenformel. "stufe" ist die Stufe, die man kauft.
+//   bis Stufe klickKostenGrenze: (klickKostenAnfang + Stufe) × Wachstum^(Stufe − 1)
+//   danach:                      klickKostenSpaet × Wachstum^(Stufe − 1)
 function klickHeldinKosten(stufe) {
   const basis = stufe <= REGEL.klickKostenGrenze ? REGEL.klickKostenAnfang + stufe : REGEL.klickKostenSpaet;
   return Math.floor(basis * Math.pow(REGEL.klickKostenWachstum, stufe - 1) * REGEL.kostenFaktor * kostenMal);
 }
-// Heldenkosten: Stufe L → L+1
+
+// Preis der ersten Stufe ab Stufe L für die anderen Helden (jede Stufe wird ×1,1 teurer)
+function grundpreis(held, L) {
+  return held.kosten * REGEL.kostenFaktor * kostenMal * Math.pow(REGEL.kostenWachstum, L);
+}
+
+// Was kostet eine Stufe: von Stufe L auf L + 1?
 function heldKosten(held, L) {
   if (held.klick) return klickHeldinKosten(L + 1);
-  return Math.ceil(held.kosten * REGEL.kostenFaktor * kostenMal * Math.pow(REGEL.kostenWachstum, L));
+  return Math.ceil(grundpreis(held, L));
 }
-// Kosten für n Stufen ab Stufe L (geometrische Summe)
+
+// Was kosten n Stufen auf einmal, ab Stufe L?
 function heldKostenN(held, L, n) {
-  if (held.klick) { let s = 0; for (let i = 0; i < n; i++) s += klickHeldinKosten(L + 1 + i); return s; }
-  const r = REGEL.kostenWachstum, a = held.kosten * REGEL.kostenFaktor * kostenMal * Math.pow(r, L);
+  if (held.klick) {
+    // Pippa: einfach alle Stufen zusammenzählen
+    let summe = 0;
+    for (let i = 0; i < n; i++) summe += klickHeldinKosten(L + 1 + i);
+    return summe;
+  }
+  // Andere Helden: Summenformel (geometrische Reihe) – viel schneller als zusammenzählen
+  //   a + a·r + a·r² + ... + a·r^(n−1) = a × (r^n − 1) / (r − 1)
+  const r = REGEL.kostenWachstum;
+  const a = grundpreis(held, L);
   if (r === 1) return Math.ceil(a * n);
   return Math.ceil(a * (Math.pow(r, n) - 1) / (r - 1));
 }
-// Wie viele Stufen kann man sich mit gold leisten?
+
+// Wie viele Stufen kann man sich mit "gold" leisten?
 function heldMaxKaufbar(held, L, gold) {
   if (held.klick) {
-    let n = 0, summe = 0;
-    while (n < 1e5) { const k = klickHeldinKosten(L + 1 + n); if (summe + k > gold) break; summe += k; n++; }
-    return n;
+    // Pippa: Stufe für Stufe dazunehmen, bis das Gold nicht mehr reicht
+    let anzahl = 0, summe = 0;
+    while (anzahl < 1e5) {
+      const preis = klickHeldinKosten(L + 1 + anzahl);
+      if (summe + preis > gold) break;
+      summe += preis;
+      anzahl++;
+    }
+    return anzahl;
   }
-  const r = REGEL.kostenWachstum, a = held.kosten * REGEL.kostenFaktor * kostenMal * Math.pow(r, L);
+  // Andere Helden: die Summenformel umgedreht (mit Logarithmus) ergibt die Anzahl direkt
+  const r = REGEL.kostenWachstum;
+  const a = grundpreis(held, L);
   if (gold < a) return 0;
-  let n = r === 1 ? Math.floor(gold / a) : Math.floor(Math.log(gold * (r - 1) / a + 1) / Math.log(r));
-  while (n > 0 && heldKostenN(held, L, n) > gold) n--;
-  return n;
+  let anzahl = r === 1
+    ? Math.floor(gold / a)
+    : Math.floor(Math.log(gold * (r - 1) / a + 1) / Math.log(r));
+  // Wegen Rundung sicherheitshalber nachprüfen
+  while (anzahl > 0 && heldKostenN(held, L, anzahl) > gold) anzahl--;
+  return anzahl;
 }
-// Nächste Stufe mit einem Meilenstein (A oder B) oberhalb von L
+
+// Was kostet eine Verbesserung (runder Knopf), die ab Heldenstufe "stufe" freigeschaltet wird?
+function upgradePreis(held, stufe) {
+  return Math.ceil(heldKosten(held, stufe) * REGEL.upgradeKosten);
+}
+
+
+// =====================================================
+//  Heldenschaden und Meilensteine
+// =====================================================
+//  Meilenstein A: alle 25 Stufen macht ein Held ×1,25 Schaden.
+//  Meilenstein B: alle 100 Stufen noch einmal ×1,25 obendrauf.
+
+// Die nächste Stufe über L, bei der ein Meilenstein kommt (für den "Next"-Knopf)
 function naechsterMeilenstein(L) {
-  const kandidaten = [REGEL.meilenstein1Alle, REGEL.meilenstein2Alle].filter(m => m > 0).map(m => (Math.floor(L / m) + 1) * m);
-  return kandidaten.length ? Math.min(...kandidaten) : L + 1;
+  const abstaende = [REGEL.meilenstein1Alle, REGEL.meilenstein2Alle].filter(m => m > 0);
+  if (!abstaende.length) return L + 1;
+  const naechste = abstaende.map(m => (Math.floor(L / m) + 1) * m);
+  return Math.min(...naechste);
 }
-// Meilensteine
+
+// Schaden-Faktor aus allen Meilensteinen bis Stufe L
 function meilensteinFaktor(L) {
-  const a = REGEL.meilenstein1Alle > 0 ? Math.floor(L / REGEL.meilenstein1Alle) : 0;
-  const b = REGEL.meilenstein2Alle > 0 ? Math.floor(L / REGEL.meilenstein2Alle) : 0;
-  return Math.pow(REGEL.meilenstein1Mal, a) * Math.pow(REGEL.meilenstein2Mal, b);
+  const anzahlA = REGEL.meilenstein1Alle > 0 ? Math.floor(L / REGEL.meilenstein1Alle) : 0;
+  const anzahlB = REGEL.meilenstein2Alle > 0 ? Math.floor(L / REGEL.meilenstein2Alle) : 0;
+  return Math.pow(REGEL.meilenstein1Mal, anzahlA) * Math.pow(REGEL.meilenstein2Mal, anzahlB);
 }
-// Grundschaden eines Helden auf Stufe L (ohne Verbesserungen und Funkelstaub)
-function heldSchaden(held, L) { return held.schaden * L * meilensteinFaktor(L) * REGEL.schadenFaktor; }
-function upgradePreis(held, stufe) { return Math.ceil(heldKosten(held, stufe) * REGEL.upgradeKosten); }
+
+// Grundschaden eines Helden auf Stufe L (ohne Verbesserungen, Sticker, Sternenbaum, ...)
+function heldSchaden(held, L) {
+  return held.schaden * L * meilensteinFaktor(L) * REGEL.schadenFaktor;
+}
+
+
+// =====================================================
+//  Sternenreise und Sternenbaum
+// =====================================================
+
+// Wie viele Sternblüten bringt eine Sternenreise, wenn man bis "hoechstesGebiet" gekommen ist?
+// Erst ab Gebiet 61; danach wächst es immer schneller (Hochzahl 1,6).
 function sternenstaubFuer(hoechstesGebiet) {
   if (hoechstesGebiet <= REGEL.staubAb) return 0;
   return Math.floor(Math.pow(hoechstesGebiet - REGEL.staubAb, REGEL.staubExponent) / REGEL.staubTeiler) + 1;
 }
 
-
-// Sternenbaum: aus den gekauften Stufen (baum: id → Stufe) alle Wirkungen ausrechnen
+// Diese Arten von Sternenbaum-Knoten werden malgenommen, alle anderen zusammengezählt
 const BAUM_MAL = ["alle", "held", "klick", "gold", "kosten", "abklingen", "ernte"];
+
+// Aus den gelernten Stufen (baum = { herz: 3, ... }) alle Wirkungen des Sternenbaums ausrechnen.
+// Ergebnis z. B. { gold: 1.3, krit: 0.05, ... } – 1 bzw. 0 heißt "keine Wirkung".
 function baumWerte(baum, liste) {
-  const w = { alle: 1, held: 1, klick: 1, gold: 1, kosten: 1, abklingen: 1, ernte: 1, krit: 0, schatz: 0, bossZeit: 0, dauer: 0 };
-  for (const k of liste) {
-    const L = (baum && baum[k.id]) || 0; if (!L) continue;
-    if (BAUM_MAL.includes(k.art)) w[k.art] *= k.rechnung === "mal" ? Math.pow(k.wert, L) : 1 + k.wert * L;
-    else w[k.art] += k.wert * L;
+  const werte = { alle: 1, held: 1, klick: 1, gold: 1, kosten: 1, abklingen: 1, ernte: 1, krit: 0, schatz: 0, bossZeit: 0, dauer: 0 };
+  for (const knoten of liste) {
+    const stufe = (baum && baum[knoten.id]) || 0;
+    if (!stufe) continue;
+    if (BAUM_MAL.includes(knoten.art)) {
+      // "mal": z. B. 0,97 pro Stufe → 0,97^Stufe. Sonst: 1 + 10 % × Stufe
+      werte[knoten.art] *= knoten.rechnung === "mal" ? Math.pow(knoten.wert, stufe) : 1 + knoten.wert * stufe;
+    } else {
+      werte[knoten.art] += knoten.wert * stufe;
+    }
   }
-  return w;
+  return werte;
 }
-function baumKosten(knoten, L) { return Math.ceil(knoten.basis * Math.pow(knoten.wachstum, L)); }
-// Rabatt aus dem Sternenbaum (im Browser gesetzt, in der Simulation über setzeKostenMal)
+
+// Was kostet Stufe L → L + 1 eines Sternenbaum-Knotens?
+function baumKosten(knoten, L) {
+  return Math.ceil(knoten.basis * Math.pow(knoten.wachstum, L));
+}
+
+// Rabatt auf Heldenkosten aus dem Sternenbaum.
+// Im Browser setzt spiel.js ihn, in der Simulation setzeKostenMal().
 let kostenMal = 1;
 function setzeKostenMal(x) { kostenMal = x; }
 
+
+// Für Node (Simulation): diese Funktionen bereitstellen
 if (typeof module === "object") module.exports = { baumWerte, baumKosten, setzeKostenMal, naechsterMeilenstein, goldNormal, REGEL, REGEL_LISTE, REGEL_STANDARD, lebenskraft, istBoss, monsterLeben, monsterGold, heldKosten, heldKostenN, heldMaxKaufbar, meilensteinFaktor, heldSchaden, upgradePreis, sternenstaubFuer };
