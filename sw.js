@@ -47,27 +47,51 @@ const DATEIEN = [
   "icons/apple-touch-icon.png",
 ];
 
-self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE)
-    .then(c => c.addAll(DATEIEN.map(d => new Request(d, { cache: "reload" }))))
-    .then(() => self.skipWaiting()));
+// 1. INSTALLIEREN – alle Spieldateien frisch vom Server holen und in den Speicher legen.
+//    skipWaiting: die neue Version übernimmt sofort, statt zu warten, bis alle Tabs zu sind.
+self.addEventListener("install", ereignis => {
+  ereignis.waitUntil(
+    caches.open(CACHE)
+      .then(speicher => speicher.addAll(DATEIEN.map(datei => new Request(datei, { cache: "reload" }))))
+      .then(() => self.skipWaiting())
+  );
 });
 
-// nur eigene alte Caches löschen – andere Spiele auf derselben Adresse nicht anfassen
-self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys()
-    .then(namen => Promise.all(namen.filter(n => n.startsWith("starbloom-clicker") && n !== CACHE).map(n => caches.delete(n))))
-    .then(() => self.clients.claim()));
+// 2. AKTIVIEREN – alte Starbloom-Speicher löschen.
+//    Nur eigene: andere Spiele auf derselben Adresse (github.io) nicht anfassen!
+self.addEventListener("activate", ereignis => {
+  ereignis.waitUntil(
+    caches.keys()
+      .then(namen => {
+        const alteSpeicher = namen.filter(name => name.startsWith("starbloom-clicker") && name !== CACHE);
+        return Promise.all(alteSpeicher.map(name => caches.delete(name)));
+      })
+      .then(() => self.clients.claim())
+  );
 });
 
-self.addEventListener("fetch", e => {
-  const anfrage = e.request, adresse = new URL(anfrage.url);
+// 3. ABRUFEN – jede Anfrage des Spiels läuft hier durch.
+self.addEventListener("fetch", ereignis => {
+  const anfrage = ereignis.request;
+  const adresse = new URL(anfrage.url);
+
+  // Nur Lesen (GET) von der eigenen Seite – alles andere geht ganz normal ins Netz.
   if (anfrage.method !== "GET" || adresse.origin !== self.location.origin) return;
-  if (adresse.searchParams.has("frisch")) return;   // Versions-Check: immer direkt vom Server
+  // Versions-Check (?frisch=...): immer direkt vom Server, nie aus dem Speicher.
+  if (adresse.searchParams.has("frisch")) return;
+
+  // Im Hintergrund die neueste Fassung holen und im Speicher ablegen.
   const ausDemNetz = fetch(anfrage.url, { cache: "no-cache", credentials: "same-origin" }).then(antwort => {
-    if (antwort.ok && antwort.type === "basic") { const kopie = antwort.clone(); caches.open(CACHE).then(c => c.put(anfrage, kopie)); }
+    if (antwort.ok && antwort.type === "basic") {
+      const kopie = antwort.clone();   // eine Antwort kann nur einmal gelesen werden → Kopie für den Speicher
+      caches.open(CACHE).then(speicher => speicher.put(anfrage, kopie));
+    }
     return antwort;
   });
-  e.waitUntil(ausDemNetz.catch(() => {}));
-  e.respondWith(caches.match(anfrage, { ignoreSearch: true }).then(c => c || ausDemNetz));
+  ereignis.waitUntil(ausDemNetz.catch(() => {}));   // offline: Fehler einfach schlucken
+
+  // Sofort antworten: aus dem Speicher, wenn vorhanden – sonst auf das Netz warten.
+  ereignis.respondWith(
+    caches.match(anfrage, { ignoreSearch: true }).then(gespeichert => gespeichert || ausDemNetz)
+  );
 });

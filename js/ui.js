@@ -1,16 +1,45 @@
 "use strict";
 // =====================================================
 //  STARBLOOM CLICKER – Anzeige
+//
+//  Alles, was man sieht und antippt:
+//    1. Aufbau beim Start (Knöpfe, Heldenliste, Fähigkeiten, Tasten)
+//    2. Heldenliste (Stufe, Preis, Verbesserungen, "Tipp!"-Marke)
+//    3. Gebietsleiste und Landschaft
+//    4. Monster, Lebensbalken, Fortschritt im Gebiet
+//    5. Effekte (Funken, Staubwolke, Schadenszahlen, fliegende Münzen, Meldungen)
+//    6. Werte oben und Fähigkeiten-Knöpfe, Bild-Takt
+//    7. Fenster (allgemein, Sternenreise, Optionen, Willkommen zurück)
+//
+//  Gerechnet wird in spiel.js – hier wird nur angezeigt.
 // =====================================================
 const ui = (() => {
-  let letzteAnzeige = 0, letzteLandschaft = -1;
+  let letzteAnzeige = 0;        // wann die Heldenliste zuletzt aufgefrischt wurde
+  let letzteLandschaft = -1;    // welche Landschaft gerade im Hintergrund ist
 
-  // ---------- Grundgerüst ----------
+
+  // =====================================================
+  //  1. Aufbau beim Start
+  // =====================================================
   function aufbauen() {
+    symboleUndTexte();
+    kaufMengeKnoepfe();
+    monsterKlicken();
+    steuerung();
+    heldenListeBauen();
+    faehigkeitenBauen();
+    kaufMengeZeigen();
+  }
+
+  // Symbole und Beschriftungen in die festen Elemente aus index.html einsetzen
+  function symboleUndTexte() {
     $("titelLogo").innerHTML = `${ICON("bluete", "logoBluete")}<span class="logoText">Starbloom<b>Clicker</b></span>`;
-    $("goldSymbol").innerHTML = ICON("muenze"); $("bluetenSymbol").innerHTML = ICON("bluete");
-    $("knopfEditor").innerHTML = ICON("formel"); $("knopfOptionen").innerHTML = ICON("zahnrad");
-    $("zoneZurueck").innerHTML = ICON("links"); $("zoneVor").innerHTML = ICON("rechts");
+    $("goldSymbol").innerHTML = ICON("muenze");
+    $("bluetenSymbol").innerHTML = ICON("bluete");
+    $("knopfEditor").innerHTML = ICON("formel");
+    $("knopfOptionen").innerHTML = ICON("zahnrad");
+    $("zoneZurueck").innerHTML = ICON("links");
+    $("zoneVor").innerHTML = ICON("rechts");
     $("goldName").textContent = T("Gold", "Gold");
     $("bluetenName").textContent = T("Sternblüten", "Starblooms");
     $("heldenTitel").textContent = T("Helden", "Heroes");
@@ -21,358 +50,734 @@ const ui = (() => {
     $("knopfOptionen").title = T("Optionen", "Options");
     $("knopfEditor").title = T("Formel-Editor (F8)", "Formula editor (F8)");
     $("vorwaerts").title = T("Automatisch weiterziehen", "Advance automatically");
-    document.querySelectorAll("#kaufMenge button").forEach(b => {
-      b.textContent = b.dataset.n === "max" ? T("Max", "Max") : b.dataset.n === "next" ? T("Next", "Next") : "×" + b.dataset.n;
-      b.onclick = () => { if (b.dataset.n === "next") S.stat.nextGewaehlt = (S.stat.nextGewaehlt || 0) + 1; S.kaufMenge = ["max", "next"].includes(b.dataset.n) ? b.dataset.n : Number(b.dataset.n); kaufMengeZeigen(); alleHelden(); };
-      if (b.dataset.n === "next") { b.onmouseenter = () => tipp(b, T(`<b>Next</b><br>Levelt den Helden bis zum nächsten Ziel: Verbesserung, Fähigkeit oder Schadens-Meilenstein (×${REGEL.meilenstein1Mal} alle ${REGEL.meilenstein1Alle} Stufen).`, E`<b>Next</b><br>Levels the hero up to the next goal: upgrade, skill or damage milestone (×${REGEL.meilenstein1Mal} every ${REGEL.meilenstein1Alle} levels).`)); b.onmouseleave = () => tipp(null); }
+  }
+
+  // Die Knöpfe ×1 / ×10 / ×25 / Next / Max über der Heldenliste
+  function kaufMengeKnoepfe() {
+    document.querySelectorAll("#kaufMenge button").forEach(knopf => {
+      const menge = knopf.dataset.n;   // "1", "10", "25", "next" oder "max"
+      if (menge === "max") knopf.textContent = T("Max", "Max");
+      else if (menge === "next") knopf.textContent = T("Next", "Next");
+      else knopf.textContent = "×" + menge;
+
+      knopf.onclick = () => {
+        if (menge === "next") S.stat.nextGewaehlt = (S.stat.nextGewaehlt || 0) + 1;   // für die Einführung
+        S.kaufMenge = ["max", "next"].includes(menge) ? menge : Number(menge);
+        kaufMengeZeigen();
+        alleHelden();
+      };
+
+      // Erklärung, wenn man mit der Maus über "Next" fährt
+      if (menge === "next") {
+        knopf.onmouseenter = () => tipp(knopf, T(`<b>Next</b><br>Levelt den Helden bis zum nächsten Ziel: Verbesserung, Fähigkeit oder Schadens-Meilenstein (×${REGEL.meilenstein1Mal} alle ${REGEL.meilenstein1Alle} Stufen).`, E`<b>Next</b><br>Levels the hero up to the next goal: upgrade, skill or damage milestone (×${REGEL.meilenstein1Mal} every ${REGEL.meilenstein1Alle} levels).`));
+        knopf.onmouseleave = () => tipp(null);
+      }
     });
+  }
+
+  // Antippen des Monsters: Schaden, Funken, Ton und ein kleines Zucken
+  function monsterKlicken() {
     $("monsterFlaeche").addEventListener("pointerdown", e => {
-      const r = $("buehne").getBoundingClientRect();
-      klick(e.clientX - r.left, e.clientY - r.top);
-      funken(e.clientX - r.left, e.clientY - r.top);
+      const buehne = $("buehne").getBoundingClientRect();
+      const x = e.clientX - buehne.left;
+      const y = e.clientY - buehne.top;
+      klick(x, y);
+      funken(x, y);
       ton.klick();
-      const m = $("monster"); m.classList.remove("treffer"); void m.offsetWidth; m.classList.add("treffer");
+      animationNeu($("monster"), "treffer");
     });
+  }
+
+  // Gebietsknöpfe, Sternenreise, Optionen, Editor und Tastatur
+  function steuerung() {
     $("zoneZurueck").onclick = () => wechsleZone(S.zone - 1);
     $("zoneVor").onclick = () => wechsleZone(S.zone + 1);
-    $("vorwaerts").onclick = () => { S.vorwaerts = !S.vorwaerts; zonen(); if (S.vorwaerts && S.zone < S.hoechste && M && !M.boss) wechsleZone(S.hoechste); };
+    $("vorwaerts").onclick = () => {
+      S.vorwaerts = !S.vorwaerts;
+      zonen();
+      // Wieder eingeschaltet? Dann gleich ins höchste Gebiet (außer man kämpft gerade gegen einen Wächter)
+      if (S.vorwaerts && S.zone < S.hoechste && M && !M.boss) wechsleZone(S.hoechste);
+    };
     $("knopfReise").onclick = reiseFenster;
-    let breitAlt = innerWidth < 640;
-    addEventListener("resize", () => { if ((innerWidth < 640) !== breitAlt) { breitAlt = !breitAlt; zonen(); } });
     $("knopfOptionen").onclick = optionen;
-    if (typeof editor === "undefined") $("knopfEditor").remove(); else $("knopfEditor").onclick = () => editor.oeffnen();
+
+    // Handy ↔ breiter Bildschirm: die Gebietsleiste hat dann unterschiedlich viele Knöpfe
+    let warSchmal = innerWidth < 640;
+    addEventListener("resize", () => {
+      const istSchmal = innerWidth < 640;
+      if (istSchmal !== warSchmal) {
+        warSchmal = istSchmal;
+        zonen();
+      }
+    });
+
+    // Formel-Editor gibt es nur, wenn editor.js geladen ist (in der Steam-Fassung nicht)
+    if (typeof editor === "undefined") $("knopfEditor").remove();
+    else $("knopfEditor").onclick = () => editor.oeffnen();
+
     document.addEventListener("keydown", e => {
-      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
-      const n = Number(e.key);
-      if (n >= 1 && n <= FAEHIGKEITEN.length) faehigNutzen(FAEHIGKEITEN[n - 1].id);
+      if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;   // beim Tippen in Feldern nicht
+      const zahlTaste = Number(e.key);
+      if (zahlTaste >= 1 && zahlTaste <= FAEHIGKEITEN.length) faehigNutzen(FAEHIGKEITEN[zahlTaste - 1].id);
       if (e.key === "a" || e.key === "A") $("vorwaerts").click();
       if (e.key === "ArrowLeft") wechsleZone(S.zone - 1);
       if (e.key === "ArrowRight") wechsleZone(S.zone + 1);
       if (e.key === "F8" && typeof editor !== "undefined") { e.preventDefault(); editor.oeffnen(); }
       if (e.key === "Escape") fensterZu();
     });
-    // Heldenliste
-    const liste = $("heldenListe"); liste.innerHTML = "";
-    HELDEN.forEach((h, i) => {
-      const k = el("div", "heldKarte"); k.id = "held" + i;
-      k.innerHTML = `<div class="heldPortrait">${heldSvg(h)}</div>
-        <div class="heldInfo"><b class="heldName">${N(h)}</b><small class="heldRolle">${T(h.rolleDe, h.rolleEn)}</small>
+  }
+
+  // Eine Karte pro Held: Bild, Name, Werte, Verbesserungen, Kaufknopf
+  function heldenListeBauen() {
+    const liste = $("heldenListe");
+    liste.innerHTML = "";
+    HELDEN.forEach((held, heldNr) => {
+      const karte = el("div", "heldKarte");
+      karte.id = "held" + heldNr;
+      karte.innerHTML = `<div class="heldPortrait">${heldSvg(held)}</div>
+        <div class="heldInfo"><b class="heldName">${N(held)}</b><small class="heldRolle">${T(held.rolleDe, held.rolleEn)}</small>
           <div class="heldWerte"></div><div class="heldUps"></div></div>
         <button class="kaufKnopf"><span class="kaufText"></span><span class="kaufPreis"></span></button>
         <span class="tippMarke">${ICON("krit")}${T("Tipp!", "Tip!")}</span>`;
-      k.querySelector(".kaufKnopf").onclick = () => heldKaufen(i);
-      const ups = k.querySelector(".heldUps");
-      h.ups.forEach((u, j) => {
-        const b = el("button", "upKnopf", upSymbol(u[1]));
-        b.onclick = () => upKaufen(i, j);
-        b.onmouseenter = e => tipp(b, upTipp(i, j)); b.onmouseleave = () => tipp(null);
-        ups.appendChild(b);
+      karte.querySelector(".kaufKnopf").onclick = () => heldKaufen(heldNr);
+
+      // Die runden Verbesserungs-Knöpfe
+      const upsEl = karte.querySelector(".heldUps");
+      held.ups.forEach((up, upNr) => {
+        const knopf = el("button", "upKnopf", upSymbol(up[1]));
+        knopf.onclick = () => upKaufen(heldNr, upNr);
+        knopf.onmouseenter = () => tipp(knopf, upTipp(heldNr, upNr));
+        knopf.onmouseleave = () => tipp(null);
+        upsEl.appendChild(knopf);
       });
-      liste.appendChild(k);
+      liste.appendChild(karte);
     });
-    // Fähigkeiten
-    const fl = $("faehigLeiste"); fl.innerHTML = "";
-    FAEHIGKEITEN.forEach((f, n) => {
-      const b = el("button", "faehigKnopf", `<span class="fRing"></span><span class="fSymbol">${ICON(f.symbol)}</span><span class="fTaste">${n + 1}</span><span class="fUhr"></span>`);
-      b.id = "f-" + f.id;
-      b.onclick = () => faehigNutzen(f.id);
-      b.onmouseenter = () => tipp(b, `<b>${N(f)}</b><br>${T(f.textDe, f.textEn)}<br><small>${faehigFrei(f) ? T("Abklingzeit", "Cooldown") + ": " + dauer(faehigAbklingen(f)) : T(`Freischalten: ${N(HELDEN[f.held])} Stufe ${f.stufe}`, E`Unlock: ${N(HELDEN[f.held])} level ${f.stufe}`)}</small>`);
-      b.onmouseleave = () => tipp(null);
-      fl.appendChild(b);
+  }
+
+  // Die 5 Fähigkeiten-Knöpfe unter dem Monster
+  function faehigkeitenBauen() {
+    const leiste = $("faehigLeiste");
+    leiste.innerHTML = "";
+    FAEHIGKEITEN.forEach((faehigkeit, nr) => {
+      const knopf = el("button", "faehigKnopf", `<span class="fRing"></span><span class="fSymbol">${ICON(faehigkeit.symbol)}</span><span class="fTaste">${nr + 1}</span><span class="fUhr"></span>`);
+      knopf.id = "f-" + faehigkeit.id;
+      knopf.onclick = () => faehigNutzen(faehigkeit.id);
+      knopf.onmouseenter = () => {
+        const unten = faehigFrei(faehigkeit)
+          ? T("Abklingzeit", "Cooldown") + ": " + dauer(faehigAbklingen(faehigkeit))
+          : T(`Freischalten: ${N(HELDEN[faehigkeit.held])} Stufe ${faehigkeit.stufe}`, E`Unlock: ${N(HELDEN[faehigkeit.held])} level ${faehigkeit.stufe}`);
+        tipp(knopf, `<b>${N(faehigkeit)}</b><br>${T(faehigkeit.textDe, faehigkeit.textEn)}<br><small>${unten}</small>`);
+      };
+      knopf.onmouseleave = () => tipp(null);
+      leiste.appendChild(knopf);
     });
-    kaufMengeZeigen();
   }
-  function upSymbol(art) { return ICON({ held: "schwert", alle: "gruppe", klick: "faust", klickDps: "funkel", krit: "krit", gold: "muenze" }[art] || "funkel"); }
-  function upTipp(i, j) {
-    const [s] = HELDEN[i].ups[j], preis = upgradePreis(HELDEN[i], s);
-    const status = upAktiv(i, j) ? ICON("haken") + T(" gekauft", " bought") : S.stufen[i] < s ? T(`ab Stufe ${s}`, E`from level ${s}`) : `${ICON("muenze")} ${zahl(preis)}`;
-    return `<b>${upText(i, j)}</b><br><small>${status}</small>`;
+
+  // Symbol für eine Verbesserungs-Art
+  function upSymbol(art) {
+    const symbole = { held: "schwert", alle: "gruppe", klick: "faust", klickDps: "funkel", krit: "krit", gold: "muenze" };
+    return ICON(symbole[art] || "funkel");
   }
+
+  // Text für den Tooltip einer Verbesserung: was sie macht und ob/was sie kostet
+  function upTipp(heldNr, upNr) {
+    const [abStufe] = HELDEN[heldNr].ups[upNr];
+    let stand;
+    if (upAktiv(heldNr, upNr)) stand = ICON("haken") + T(" gekauft", " bought");
+    else if (S.stufen[heldNr] < abStufe) stand = T(`ab Stufe ${abStufe}`, E`from level ${abStufe}`);
+    else stand = `${ICON("muenze")} ${zahl(upgradePreis(HELDEN[heldNr], abStufe))}`;
+    return `<b>${upText(heldNr, upNr)}</b><br><small>${stand}</small>`;
+  }
+
+  // Kleines Erklär-Kästchen über einem Element (ziel = null → ausblenden)
   function tipp(ziel, html) {
-    const t = $("tipp");
-    if (!ziel) { t.classList.remove("an"); return; }
-    t.innerHTML = html; t.classList.add("an");
-    const r = ziel.getBoundingClientRect();
-    t.style.left = Math.min(innerWidth - t.offsetWidth - 8, Math.max(8, r.left + r.width / 2 - t.offsetWidth / 2)) + "px";
-    t.style.top = Math.max(8, r.top - t.offsetHeight - 8) + "px";
+    const kasten = $("tipp");
+    if (!ziel) {
+      kasten.classList.remove("an");
+      return;
+    }
+    kasten.innerHTML = html;
+    kasten.classList.add("an");
+    const rahmen = ziel.getBoundingClientRect();
+    // mittig über dem Ziel, aber nicht aus dem Bildschirm
+    const links = rahmen.left + rahmen.width / 2 - kasten.offsetWidth / 2;
+    kasten.style.left = Math.min(innerWidth - kasten.offsetWidth - 8, Math.max(8, links)) + "px";
+    kasten.style.top = Math.max(8, rahmen.top - kasten.offsetHeight - 8) + "px";
   }
-  function kaufMengeZeigen() { document.querySelectorAll("#kaufMenge button").forEach(b => b.classList.toggle("aktiv", String(S.kaufMenge) === b.dataset.n)); }
 
-  // ---------- Helden ----------
-  function sichtbarBis() {   // Helden bis zum ersten, den man noch nicht hat, plus einen Ausblick
-    let n = 0;
-    while (n < HELDEN.length && S.stufen[n] > 0) n++;
-    return Math.min(HELDEN.length - 1, n + 1);
-  }
-  function held(i) {
-    const h = HELDEN[i], k = $("held" + i), L = S.stufen[i], bis = sichtbarBis();
-    k.classList.toggle("versteckt", i > bis);
-    k.classList.toggle("ausblick", i === bis && L === 0 && i > 0 && S.stufen[i - 1] === 0);
-    const werte = h.klick
-      ? `${T("Stufe", "Lvl")} <b>${L}</b> · ${ICON("faust")} ${zahl(klickSchaden())} ${T("pro Klick", "per click")}`
-      : `${T("Stufe", "Lvl")} <b>${L}</b> · ${ICON("schwert")} ${zahl(heldDps(i))} ${T("pro Sek.", "DPS")}`;
-    k.querySelector(".heldWerte").innerHTML = werte;
-    const n = kaufAnzahl(i), preis = heldKostenN(h, L, n);
-    k.querySelector(".kaufText").textContent = S.kaufMenge === "next" ? T(`bis Stufe ${L + n}`, E`to level ${L + n}`) : L === 0 ? T("Anheuern", "Hire") : (n === 1 ? T("+1 Stufe", "+1 level") : T(`+${n} Stufen`, E`+${n} levels`));
-    k.querySelector(".kaufPreis").innerHTML = ICON("muenze") + " " + zahl(preis);
-    const knopf = k.querySelector(".kaufKnopf");
-    knopf.classList.toggle("zuTeuer", preis > S.gold);
-    knopf.style.setProperty("--anteil", Math.min(100, S.gold / Math.max(1, preis) * 100).toFixed(1) + "%");   // Sparbalken
-    k.querySelectorAll(".upKnopf").forEach((b, j) => {
-      const [s] = h.ups[j];
-      b.classList.toggle("gekauft", upAktiv(i, j));
-      b.classList.toggle("gesperrt", !upAktiv(i, j) && L < s);
-      b.classList.toggle("kaufbar", !upAktiv(i, j) && L >= s && upgradePreis(h, s) <= S.gold);
+  // Den gewählten Mengen-Knopf hervorheben
+  function kaufMengeZeigen() {
+    document.querySelectorAll("#kaufMenge button").forEach(knopf => {
+      knopf.classList.toggle("aktiv", String(S.kaufMenge) === knopf.dataset.n);
     });
   }
-  function alleHelden() { for (let i = 0; i < HELDEN.length; i++) held(i); tippMarke(); listenHinweis(); werte(); }
 
-  // Welcher Kauf bringt gerade am meisten Schaden pro Gold? (Klicks zählen mit, angenommen 4 pro Sekunde)
+  // Eine CSS-Animation neu starten (Klasse weg, Element kurz "anfassen", Klasse wieder dran)
+  function animationNeu(element, klasse) {
+    element.classList.remove(klasse);
+    void element.offsetWidth;
+    element.classList.add(klasse);
+  }
+
+
+  // =====================================================
+  //  2. Heldenliste
+  // =====================================================
+
+  // Bis zu welchem Helden die Liste reicht: alle, die man hat, plus einer als Ausblick
+  function sichtbarBis() {
+    let anzahl = 0;
+    while (anzahl < HELDEN.length && S.stufen[anzahl] > 0) anzahl++;
+    return Math.min(HELDEN.length - 1, anzahl + 1);
+  }
+
+  // Eine Heldenkarte auffrischen
+  function held(heldNr) {
+    const h = HELDEN[heldNr];
+    const karte = $("held" + heldNr);
+    const L = S.stufen[heldNr];
+    const bis = sichtbarBis();
+
+    karte.classList.toggle("versteckt", heldNr > bis);
+    // Ausblick: der nächste Held ist grau, solange man den davor auch noch nicht hat
+    karte.classList.toggle("ausblick", heldNr === bis && L === 0 && heldNr > 0 && S.stufen[heldNr - 1] === 0);
+
+    // Werte-Zeile: Stufe und Schaden
+    karte.querySelector(".heldWerte").innerHTML = h.klick
+      ? `${T("Stufe", "Lvl")} <b>${L}</b> · ${ICON("faust")} ${zahl(klickSchaden())} ${T("pro Klick", "per click")}`
+      : `${T("Stufe", "Lvl")} <b>${L}</b> · ${ICON("schwert")} ${zahl(heldDps(heldNr))} ${T("pro Sek.", "DPS")}`;
+
+    // Kaufknopf: was er kauft und was es kostet
+    const anzahl = kaufAnzahl(heldNr);
+    const preis = heldKostenN(h, L, anzahl);
+    let kaufText;
+    if (S.kaufMenge === "next") kaufText = T(`bis Stufe ${L + anzahl}`, E`to level ${L + anzahl}`);
+    else if (L === 0) kaufText = T("Anheuern", "Hire");
+    else if (anzahl === 1) kaufText = T("+1 Stufe", "+1 level");
+    else kaufText = T(`+${anzahl} Stufen`, E`+${anzahl} levels`);
+    karte.querySelector(".kaufText").textContent = kaufText;
+    karte.querySelector(".kaufPreis").innerHTML = ICON("muenze") + " " + zahl(preis);
+
+    const knopf = karte.querySelector(".kaufKnopf");
+    knopf.classList.toggle("zuTeuer", preis > S.gold);
+    // Sparbalken im Knopf: wie viel vom Preis man schon hat
+    knopf.style.setProperty("--anteil", Math.min(100, S.gold / Math.max(1, preis) * 100).toFixed(1) + "%");
+
+    // Verbesserungs-Knöpfe: gekauft, gesperrt (Stufe zu niedrig) oder kaufbar
+    karte.querySelectorAll(".upKnopf").forEach((upKnopf, upNr) => {
+      const [abStufe] = h.ups[upNr];
+      const gekauft = upAktiv(heldNr, upNr);
+      upKnopf.classList.toggle("gekauft", gekauft);
+      upKnopf.classList.toggle("gesperrt", !gekauft && L < abStufe);
+      upKnopf.classList.toggle("kaufbar", !gekauft && L >= abStufe && upgradePreis(h, abStufe) <= S.gold);
+    });
+  }
+
+  function alleHelden() {
+    for (let nr = 0; nr < HELDEN.length; nr++) held(nr);
+    tippMarke();
+    listenHinweis();
+    werte();
+  }
+
+  // Welcher Kauf bringt gerade am meisten Schaden pro Gold?
+  // Dafür wird jeder Kauf kurz "ausprobiert" und danach wieder zurückgenommen.
+  // Klicks zählen mit (angenommen: 4 Klicks pro Sekunde).
   const KLICKS_ANNAHME = 4;
   function besterKauf() {
     const staerke = () => gesamtDps() + KLICKS_ANNAHME * klickSchaden();
-    const basis = staerke(); let best = -1, wert = 0;
-    for (let i = 0; i <= sichtbarBis(); i++) {
-      const n = kaufAnzahl(i), k = heldKostenN(HELDEN[i], S.stufen[i], n);
-      if (n <= 0 || k > S.gold) continue;
-      S.stufen[i] += n; const w = (staerke() - basis) / k; S.stufen[i] -= n;
-      if (w > wert) { wert = w; best = i; }
+    const vorher = staerke();
+    let bester = -1, besterWert = 0;
+
+    for (let nr = 0; nr <= sichtbarBis(); nr++) {
+      const anzahl = kaufAnzahl(nr);
+      const preis = heldKostenN(HELDEN[nr], S.stufen[nr], anzahl);
+      if (anzahl <= 0 || preis > S.gold) continue;
+
+      S.stufen[nr] += anzahl;                          // ausprobieren ...
+      const wert = (staerke() - vorher) / preis;
+      S.stufen[nr] -= anzahl;                          // ... und zurücknehmen
+
+      if (wert > besterWert) { besterWert = wert; bester = nr; }
     }
-    return best;
-  }
-  function tippMarke() {
-    const best = besterKauf();
-    HELDEN.forEach((h, i) => $("held" + i).classList.toggle("bester", i === best));
-  }
-  // Kaufbare Helden außerhalb des sichtbaren Bereichs: Knopf unten (oder oben) in der Liste
-  function listenHinweis() {
-    const liste = $("heldenListe"), r = liste.getBoundingClientRect(), h = $("listenHinweis");
-    const kaufbar = [...liste.querySelectorAll(".heldKarte:not(.versteckt)")].filter(k => !k.querySelector(".kaufKnopf").classList.contains("zuTeuer"));
-    const unten = kaufbar.filter(k => k.getBoundingClientRect().top > r.bottom - 40);
-    const oben = kaufbar.filter(k => k.getBoundingClientRect().bottom < r.top + 40);
-    const ziel = unten[0] || oben[oben.length - 1], n = unten.length || oben.length;
-    h.classList.toggle("an", !!ziel);
-    h.classList.toggle("oben", !unten.length && !!oben.length);
-    if (!ziel) return;
-    const text = `${unten.length ? "▼" : "▲"} ${n} ${T(n === 1 ? "Held kaufbar" : "Helden kaufbar", n === 1 ? tr("hero to buy") : tr("heroes to buy"))}`;
-    if (h.textContent !== text) h.textContent = text;
-    h.onclick = () => ziel.scrollIntoView({ behavior: "smooth", block: "center" });
+    return bester;
   }
 
-  // ---------- Zonen ----------
+  // Die "Tipp!"-Marke am besten Kauf
+  function tippMarke() {
+    const bester = besterKauf();
+    HELDEN.forEach((h, nr) => $("held" + nr).classList.toggle("bester", nr === bester));
+  }
+
+  // Gibt es kaufbare Helden, die man gerade nicht sieht (weggescrollt)?
+  // Dann erscheint unten (oder oben) in der Liste ein Knopf "▼ 2 Helden kaufbar".
+  function listenHinweis() {
+    const liste = $("heldenListe");
+    const rahmen = liste.getBoundingClientRect();
+    const hinweis = $("listenHinweis");
+
+    const kaufbar = [...liste.querySelectorAll(".heldKarte:not(.versteckt)")]
+      .filter(karte => !karte.querySelector(".kaufKnopf").classList.contains("zuTeuer"));
+    const unten = kaufbar.filter(karte => karte.getBoundingClientRect().top > rahmen.bottom - 40);
+    const oben = kaufbar.filter(karte => karte.getBoundingClientRect().bottom < rahmen.top + 40);
+
+    const ziel = unten[0] || oben[oben.length - 1];
+    const anzahl = unten.length || oben.length;
+    hinweis.classList.toggle("an", !!ziel);
+    hinweis.classList.toggle("oben", !unten.length && !!oben.length);
+    if (!ziel) return;
+
+    const pfeil = unten.length ? "▼" : "▲";
+    const text = `${pfeil} ${anzahl} ${T(anzahl === 1 ? "Held kaufbar" : "Helden kaufbar", anzahl === 1 ? tr("hero to buy") : tr("heroes to buy"))}`;
+    if (hinweis.textContent !== text) hinweis.textContent = text;
+    hinweis.onclick = () => ziel.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+
+  // =====================================================
+  //  3. Gebiete und Landschaft
+  // =====================================================
+
+  // Die Gebietsleiste oben auf der Bühne (Knöpfe 1, 2, 3, Krone, ...)
   function zonen() {
-    const leiste = $("zonenLeiste"); leiste.innerHTML = "";
-    const n = innerWidth < 640 ? 5 : 8;   // am Handy weniger Gebietsknöpfe
-    const von = Math.max(1, Math.min(S.zone - Math.floor((n - 1) / 2), S.hoechste - n + 2)), bis = von + n - 1;
+    const leiste = $("zonenLeiste");
+    leiste.innerHTML = "";
+
+    // Welche Gebiete zeigen? Das aktuelle möglichst in der Mitte, ein gesperrtes am Ende als Ausblick
+    const anzahl = innerWidth < 640 ? 5 : 8;   // am Handy weniger Knöpfe
+    const von = Math.max(1, Math.min(S.zone - Math.floor((anzahl - 1) / 2), S.hoechste - anzahl + 2));
+    const bis = von + anzahl - 1;
+
     for (let z = von; z <= bis; z++) {
-      const b = el("button", "zoneKnopf" + (z === S.zone ? " aktiv" : "") + (z > S.hoechste ? " zu" : "") + (istBoss(z) ? " boss" : ""), istBoss(z) ? `${ICON("krone")}<small>${z}</small>` : String(z));
-      b.onclick = () => wechsleZone(z);
-      leiste.appendChild(b);
+      let klassen = "zoneKnopf";
+      if (z === S.zone) klassen += " aktiv";
+      if (z > S.hoechste) klassen += " zu";
+      if (istBoss(z)) klassen += " boss";
+      const inhalt = istBoss(z) ? `${ICON("krone")}<small>${z}</small>` : String(z);
+      const knopf = el("button", klassen, inhalt);
+      knopf.onclick = () => wechsleZone(z);
+      leiste.appendChild(knopf);
     }
+
     $("zoneZurueck").disabled = S.zone <= 1;
     $("zoneVor").disabled = S.zone >= S.hoechste;
     $("vorwaerts").classList.toggle("an", S.vorwaerts);
     $("vorwaerts").innerHTML = ICON(S.vorwaerts ? "vor" : "pause");
     $("gebietName").textContent = `${N(LANDSCHAFTEN[landschaftVon(S.zone) % LANDSCHAFTEN.length])} · ${T("Gebiet", "Zone")} ${S.zone}`;
   }
+
+  // Hintergrund und fliegende Teilchen (Blüten, Sporen, Schnee, ...) – nur beim Landschaftswechsel neu
   function landschaft() {
-    const l = landschaftVon(S.zone);
-    if (l === letzteLandschaft) return;
-    letzteLandschaft = l;
-    $("hintergrund").innerHTML = landschaftSvg(l);
-    teilchen(TEILCHEN[LANDSCHAFTEN[l % LANDSCHAFTEN.length].deko]);
+    const nr = landschaftVon(S.zone);
+    if (nr === letzteLandschaft) return;
+    letzteLandschaft = nr;
+    $("hintergrund").innerHTML = landschaftSvg(nr);
+    teilchen(TEILCHEN[LANDSCHAFTEN[nr % LANDSCHAFTEN.length].deko]);
   }
 
-  // ---------- Monster ----------
+
+  // =====================================================
+  //  4. Monster
+  // =====================================================
+
+  // Ein neues Monster zeigen
   function monsterNeu() {
-    const m = $("monster");
-    m.className = "monster kommt" + (M.boss ? " boss" : "") + (M.ober ? " ober" : "") + (M.schatz ? " schatz" : "") + (M.glitzer ? " glitzer" : "");
-    m.innerHTML = monsterSvg(M.bild, M.li, M.ober ? "boss" : M.boss ? "wache" : M.schatz ? "schatz" : "normal") + (M.glitzer ? glitzerFunken() : "");
-    $("monsterName").textContent = M.name;
-    $("monsterName").className = M.boss ? "boss" : M.schatz ? "schatz" : M.glitzer ? "glitzer" : "";
-    if (M.glitzer) { meldung(ICON("funkel") + T(" Ein Glitzer-Monster! Schnapp es dir!", " A glitter monster! Catch it!"), "gut"); ton.frei(); }
+    const monsterEl = $("monster");
+    let klassen = "monster kommt";
+    if (M.boss) klassen += " boss";
+    if (M.ober) klassen += " ober";
+    if (M.schatz) klassen += " schatz";
+    if (M.glitzer) klassen += " glitzer";
+    monsterEl.className = klassen;
+
+    let sorte = "normal";
+    if (M.schatz) sorte = "schatz";
+    if (M.boss) sorte = "wache";
+    if (M.ober) sorte = "boss";
+    monsterEl.innerHTML = monsterSvg(M.bild, M.li, sorte) + (M.glitzer ? glitzerFunken() : "");
+
+    const nameEl = $("monsterName");
+    nameEl.textContent = M.name;
+    nameEl.className = M.boss ? "boss" : M.schatz ? "schatz" : M.glitzer ? "glitzer" : "";
+
+    if (M.glitzer) {
+      meldung(ICON("funkel") + T(" Ein Glitzer-Monster! Schnapp es dir!", " A glitter monster! Catch it!"), "gut");
+      ton.frei();
+    }
     $("bossUhr").classList.toggle("an", M.boss);
-    landschaft(); lebenZeigen(); fortschritt();
+    landschaft();
+    lebenZeigen();
+    fortschritt();
   }
+
+  // Der rote Lebensbalken
   function lebenZeigen() {
     const anteil = Math.max(0, M.leben / M.max);
     $("lebenBalken").style.width = (anteil * 100).toFixed(1) + "%";
     $("lebenText").textContent = `${zahl(Math.max(0, Math.ceil(M.leben)))} / ${zahl(M.max)}`;
   }
+
+  // Die Zeile unter dem Balken: "3 / 8 Monster", "Besiege den Wächter!" oder "Gebiet geschafft"
   function fortschritt() {
-    const p = $("fortschritt");
-    if (S.zone < S.hoechste) p.innerHTML = ICON("haken") + T(" Gebiet geschafft", " Zone cleared");
-    else if (istBoss(S.zone)) p.textContent = M && M.ober && LANDSCHAFTEN[M.li].finale ? T("Hol die Farben zurück!", "Bring back the colors!") : T("Besiege den Wächter!", "Defeat the guardian!");
-    else p.textContent = `${S.kills} / ${REGEL.monsterProGebiet} ${T("Monster", "monsters")}`;
+    const zeile = $("fortschritt");
+    if (S.zone < S.hoechste) {
+      zeile.innerHTML = ICON("haken") + T(" Gebiet geschafft", " Zone cleared");
+    } else if (istBoss(S.zone)) {
+      const istNimmerbunt = M && M.ober && LANDSCHAFTEN[M.li].finale;
+      zeile.textContent = istNimmerbunt ? T("Hol die Farben zurück!", "Bring back the colors!") : T("Besiege den Wächter!", "Defeat the guardian!");
+    } else {
+      zeile.textContent = `${S.kills} / ${REGEL.monsterProGebiet} ${T("Monster", "monsters")}`;
+    }
   }
+
+  // Das Monster ist besiegt: verschwinden, Staubwolke, Münzen
   function monsterBesiegt(gold) {
-    const m = $("monster"); m.classList.add("weg");
-    if (M.glitzer) meldung(`${ICON("funkel")}<span>${T(`<b>Glitzer gefangen!</b> +${zahl(gold)} Gold · neuer Stempel im Sammelbuch`, E`<b>Glitter caught!</b> +${zahl(gold)} gold · new stamp in your book`)}</span>`, "gut stickerMeldung");
+    $("monster").classList.add("weg");
+    if (M.glitzer) {
+      meldung(`${ICON("funkel")}<span>${T(`<b>Glitzer gefangen!</b> +${zahl(gold)} Gold · neuer Stempel im Sammelbuch`, E`<b>Glitter caught!</b> +${zahl(gold)} gold · new stamp in your book`)}</span>`, "gut stickerMeldung");
+    }
     wolke();
     ton.besiegt();
-    muenzen(gold, M.schatz || M.boss ? 10 : 4);
-    lebenZeigen(); fortschritt();
+    muenzen(gold, M.schatz || M.boss ? 10 : 4);   // bei Schatz und Wächter mehr Münzen
+    lebenZeigen();
+    fortschritt();
   }
+
+  // Ein neues Gebiet ist frei
   function gebietFrei() {
-    ton.frei(); zonen();
+    ton.frei();
+    zonen();
     if (istBoss(S.hoechste - 1)) meldung(ICON("krone") + T(" Wächter besiegt!", " Guardian defeated!"), "gut");
   }
 
-  // ---------- Effekte ----------
+
+  // =====================================================
+  //  5. Effekte
+  // =====================================================
+
+  // Kleiner Stern-Blitz an der Klickstelle
   function funken(x, y) {
-    const b = $("buehne"), f = el("div", "funken");
-    f.style.left = x + "px"; f.style.top = y + "px";
-    f.innerHTML = `<svg viewBox="-50 -50 100 100">${[...Array(7)].map((_, i) => { const w = i / 7 * 360 + Math.random() * 30; return `<path d="M0,-14 L3,-34 L0,-40 L-3,-34Z" fill="${i % 2 ? "#fff3a0" : "#fff"}" transform="rotate(${w.toFixed(0)})"/>`; }).join("")}<circle r="11" fill="#fff" opacity=".9"/></svg>`;
-    b.appendChild(f); setTimeout(() => f.remove(), 380);
+    const buehne = $("buehne");
+    const funkenEl = el("div", "funken");
+    funkenEl.style.left = x + "px";
+    funkenEl.style.top = y + "px";
+
+    // 7 Strahlen in zufälligen Richtungen, abwechselnd gelb und weiß
+    let strahlen = "";
+    for (let i = 0; i < 7; i++) {
+      const winkel = i / 7 * 360 + Math.random() * 30;
+      strahlen += `<path d="M0,-14 L3,-34 L0,-40 L-3,-34Z" fill="${i % 2 ? "#fff3a0" : "#fff"}" transform="rotate(${winkel.toFixed(0)})"/>`;
+    }
+    funkenEl.innerHTML = `<svg viewBox="-50 -50 100 100">${strahlen}<circle r="11" fill="#fff" opacity=".9"/></svg>`;
+
+    buehne.appendChild(funkenEl);
+    setTimeout(() => funkenEl.remove(), 380);
   }
+
+  // Staubwolke, wenn ein Monster besiegt ist (9 Wölkchen fliegen im Kreis auseinander)
   function wolke() {
-    const b = $("buehne"), r = $("monster").getBoundingClientRect(), br = b.getBoundingClientRect();
-    const w = el("div", "staubwolke");
-    w.style.left = (r.left - br.left + r.width / 2) + "px"; w.style.top = (r.top - br.top + r.height * 0.62) + "px";
-    w.innerHTML = [...Array(9)].map((_, i) => { const a = i / 9 * Math.PI * 2; return `<span style="--x:${(Math.cos(a) * 90).toFixed(0)}px;--y:${(Math.sin(a) * 50 - 10).toFixed(0)}px;--g:${(0.7 + Math.random() * 0.6).toFixed(2)}"></span>`; }).join("");
-    b.appendChild(w); setTimeout(() => w.remove(), 650);
+    const buehne = $("buehne");
+    const monster = $("monster").getBoundingClientRect();
+    const buehneRahmen = buehne.getBoundingClientRect();
+    const wolkeEl = el("div", "staubwolke");
+    wolkeEl.style.left = (monster.left - buehneRahmen.left + monster.width / 2) + "px";
+    wolkeEl.style.top = (monster.top - buehneRahmen.top + monster.height * 0.62) + "px";
+
+    let woelkchen = "";
+    for (let i = 0; i < 9; i++) {
+      const winkel = i / 9 * Math.PI * 2;
+      const x = (Math.cos(winkel) * 90).toFixed(0);
+      const y = (Math.sin(winkel) * 50 - 10).toFixed(0);
+      const groesse = (0.7 + Math.random() * 0.6).toFixed(2);
+      woelkchen += `<span style="--x:${x}px;--y:${y}px;--g:${groesse}"></span>`;
+    }
+    wolkeEl.innerHTML = woelkchen;
+
+    buehne.appendChild(wolkeEl);
+    setTimeout(() => wolkeEl.remove(), 650);
   }
+
+  // 22 Teilchen, die durch die Landschaft schweben (art = CSS-Klasse, z. B. Blüten oder Schnee)
   function teilchen(art) {
-    const t = $("teilchen"); t.className = art; t.innerHTML = "";
+    const behaelter = $("teilchen");
+    behaelter.className = art;
+    behaelter.innerHTML = "";
     for (let i = 0; i < 22; i++) {
-      const s = el("span");
-      s.style.left = (Math.random() * 100).toFixed(1) + "%";
-      s.style.top = (Math.random() * 100).toFixed(1) + "%";
-      s.style.animationDelay = (-Math.random() * 14).toFixed(2) + "s";
-      s.style.animationDuration = (9 + Math.random() * 9).toFixed(2) + "s";
-      s.style.setProperty("--g", (0.6 + Math.random() * 0.9).toFixed(2));
-      t.appendChild(s);
+      const t = el("span");
+      t.style.left = (Math.random() * 100).toFixed(1) + "%";
+      t.style.top = (Math.random() * 100).toFixed(1) + "%";
+      t.style.animationDelay = (-Math.random() * 14).toFixed(2) + "s";      // nicht alle gleichzeitig
+      t.style.animationDuration = (9 + Math.random() * 9).toFixed(2) + "s";  // unterschiedlich schnell
+      t.style.setProperty("--g", (0.6 + Math.random() * 0.9).toFixed(2));    // unterschiedlich groß
+      behaelter.appendChild(t);
     }
   }
 
-  function trefferZahl(d, krit, x, y) {
-    const b = $("buehne"), r = b.getBoundingClientRect();
-    if (x === undefined) { x = r.width / 2 + (Math.random() - 0.5) * 120; y = r.height * 0.45 + (Math.random() - 0.5) * 80; }
-    const z = el("div", "trefferZahl" + (krit ? " krit" : ""), zahl(d));
-    z.style.left = x + "px"; z.style.top = y + "px";
-    b.appendChild(z); setTimeout(() => z.remove(), 900);
+  // Schadenszahl, die nach oben schwebt. Ohne x/y: irgendwo in der Mitte der Bühne.
+  function trefferZahl(schadenWert, krit, x, y) {
+    const buehne = $("buehne");
+    const rahmen = buehne.getBoundingClientRect();
+    if (x === undefined) {
+      x = rahmen.width / 2 + (Math.random() - 0.5) * 120;
+      y = rahmen.height * 0.45 + (Math.random() - 0.5) * 80;
+    }
+    const zahlEl = el("div", "trefferZahl" + (krit ? " krit" : ""), zahl(schadenWert));
+    zahlEl.style.left = x + "px";
+    zahlEl.style.top = y + "px";
+    buehne.appendChild(zahlEl);
+    setTimeout(() => zahlEl.remove(), 900);
     if (krit) ton.krit();
   }
+
+  // Münzen fliegen vom Monster hoch und dann zur Gold-Anzeige oben
   function muenzen(gold, anzahl) {
-    const b = $("buehne"), r = b.getBoundingClientRect(), ziel = $("goldAnzeige").getBoundingClientRect();
+    const buehne = $("buehne");
+    const rahmen = buehne.getBoundingClientRect();
+    const ziel = $("goldAnzeige").getBoundingClientRect();
+
     for (let i = 0; i < anzahl; i++) {
-      const m = el("div", "muenze", ICON("muenze"));
-      const sx = r.left + r.width / 2 + (Math.random() - 0.5) * 120, sy = r.top + r.height * 0.55;
-      m.style.left = sx + "px"; m.style.top = sy + "px";
-      document.body.appendChild(m);
-      const hx = (Math.random() - 0.5) * 160, hy = -60 - Math.random() * 60;
-      m.animate([
+      const muenze = el("div", "muenze", ICON("muenze"));
+      const startX = rahmen.left + rahmen.width / 2 + (Math.random() - 0.5) * 120;
+      const startY = rahmen.top + rahmen.height * 0.55;
+      muenze.style.left = startX + "px";
+      muenze.style.top = startY + "px";
+      document.body.appendChild(muenze);
+
+      // Erst ein Hüpfer in eine zufällige Richtung, dann zur Gold-Anzeige
+      const hupfX = (Math.random() - 0.5) * 160;
+      const hupfY = -60 - Math.random() * 60;
+      const flug = muenze.animate([
         { transform: "translate(0,0) scale(0.6)" },
-        { transform: `translate(${hx}px,${hy}px) scale(1.1)`, offset: 0.35 },
-        { transform: `translate(${ziel.left + 20 - sx}px,${ziel.top + 10 - sy}px) scale(0.5)` },
-      ], { duration: 750 + i * 40, easing: "ease-in-out" }).onfinish = () => { m.remove(); if (i === 0) { ton.muenze(); $("goldAnzeige").classList.remove("plopp"); void $("goldAnzeige").offsetWidth; $("goldAnzeige").classList.add("plopp"); } };
+        { transform: `translate(${hupfX}px,${hupfY}px) scale(1.1)`, offset: 0.35 },
+        { transform: `translate(${ziel.left + 20 - startX}px,${ziel.top + 10 - startY}px) scale(0.5)` },
+      ], { duration: 750 + i * 40, easing: "ease-in-out" });
+
+      flug.onfinish = () => {
+        muenze.remove();
+        if (i === 0) {   // die erste Münze, die ankommt: Klimpern und die Gold-Anzeige hüpft
+          ton.muenze();
+          animationNeu($("goldAnzeige"), "plopp");
+        }
+      };
     }
-    const t = el("div", "goldPlus", "+" + ICON("muenze") + " " + zahl(gold));
-    t.style.left = r.width / 2 + "px"; t.style.top = r.height * 0.3 + "px";
-    b.appendChild(t); setTimeout(() => t.remove(), 1100);
-  }
-  function meldung(text, art) {
-    const m = el("div", "meldung " + (art || ""), text);
-    $("meldungen").appendChild(m); setTimeout(() => m.remove(), 3200);
+
+    // "+123 Gold" über dem Monster
+    const plus = el("div", "goldPlus", "+" + ICON("muenze") + " " + zahl(gold));
+    plus.style.left = rahmen.width / 2 + "px";
+    plus.style.top = rahmen.height * 0.3 + "px";
+    buehne.appendChild(plus);
+    setTimeout(() => plus.remove(), 1100);
   }
 
-  // ---------- Werte oben und Fähigkeiten ----------
+  // Kurze Meldung oben (verschwindet nach 3,2 Sekunden). art: CSS-Klasse wie "gut" oder "schlecht"
+  function meldung(text, art) {
+    const meldungEl = el("div", "meldung " + (art || ""), text);
+    $("meldungen").appendChild(meldungEl);
+    setTimeout(() => meldungEl.remove(), 3200);
+  }
+
+
+  // =====================================================
+  //  6. Werte oben, Fähigkeiten, Bild-Takt
+  // =====================================================
+
+  // Gold, Sternblüten, Schaden und der Sternenreise-Knopf
   function werte() {
     $("goldWert").textContent = zahl(S.gold);
     $("bluetenWert").textContent = zahl(S.blueten);
     $("bluetenBox").title = T("Sternblüten: Lerne damit neue Kräfte im Sternenbaum", "Starblooms: learn new powers in the Star Tree");
     $("dpsWert").innerHTML = `${ICON("schwert")} ${zahl(gesamtDps())} ${T("pro Sek.", "DPS")} · ${ICON("faust")} ${zahl(klickSchaden())} ${T("pro Klick", "per click")}`;
+
+    // Sternenreise-Knopf: leuchtet, wenn eine Reise Sternblüten bringt; vorher ganz versteckt
     const neu = reiseBlueten();
     $("knopfReise").classList.toggle("bereit", neu > 0);
     $("knopfReise").classList.toggle("versteckt", S.rekord <= REGEL.staubAb && S.blueten === 0 && neu === 0);
   }
+
+  // Fähigkeiten-Knöpfe: gesperrt, aktiv (wirkt gerade) oder wartet (lädt), mit Uhr und Ring
   function faehigkeiten() {
     const jetzt = Date.now();
-    FAEHIGKEITEN.forEach(f => {
-      const b = $("f-" + f.id), st = S.faehig[f.id] || {}, frei = faehigFrei(f);
-      const aktiv = st.aktivBis > jetzt, wartet = st.bereitAb > jetzt;
-      b.classList.toggle("gesperrt", !frei); b.classList.toggle("aktiv", aktiv); b.classList.toggle("wartet", wartet && !aktiv);
-      b.style.setProperty("--anteil", aktiv ? (st.aktivBis - jetzt) / (faehigDauer(f) * 1000) : wartet ? (st.bereitAb - jetzt) / (faehigAbklingen(f) * 1000) : 0);
-      b.querySelector(".fUhr").textContent = aktiv ? dauer((st.aktivBis - jetzt) / 1000) : wartet ? dauer((st.bereitAb - jetzt) / 1000) : "";
+    FAEHIGKEITEN.forEach(faehigkeit => {
+      const knopf = $("f-" + faehigkeit.id);
+      const stand = S.faehig[faehigkeit.id] || {};
+      const aktiv = stand.aktivBis > jetzt;
+      const wartet = stand.bereitAb > jetzt;
+
+      knopf.classList.toggle("gesperrt", !faehigFrei(faehigkeit));
+      knopf.classList.toggle("aktiv", aktiv);
+      knopf.classList.toggle("wartet", wartet && !aktiv);
+
+      // Ring: wie viel von der Wirk- bzw. Wartezeit noch übrig ist (1 = alles, 0 = nichts)
+      let anteil = 0, restSekunden = null;
+      if (aktiv) {
+        anteil = (stand.aktivBis - jetzt) / (faehigDauer(faehigkeit) * 1000);
+        restSekunden = (stand.aktivBis - jetzt) / 1000;
+      } else if (wartet) {
+        anteil = (stand.bereitAb - jetzt) / (faehigAbklingen(faehigkeit) * 1000);
+        restSekunden = (stand.bereitAb - jetzt) / 1000;
+      }
+      knopf.style.setProperty("--anteil", anteil);
+      knopf.querySelector(".fUhr").textContent = restSekunden === null ? "" : dauer(restSekunden);
     });
   }
+
+  // Wird bei jedem Bild aufgerufen (ca. 60× pro Sekunde)
   function tick() {
     if (M) {
       lebenZeigen();
+      // Wächter-Uhr
       if (M.boss && !M.tot) {
         const rest = Math.max(0, (M.bossEnde - Date.now()) / 1000);
         $("bossUhrText").textContent = rest.toFixed(1) + " s";
         $("bossUhrBalken").style.width = (rest / bossZeit() * 100) + "%";
       }
     }
+    // Heldenliste und Fähigkeiten nur etwa 6× pro Sekunde (das ist aufwendiger)
     const jetzt = performance.now();
-    if (jetzt - letzteAnzeige > 150) { letzteAnzeige = jetzt; alleHelden(); faehigkeiten(); }
+    if (jetzt - letzteAnzeige > 150) {
+      letzteAnzeige = jetzt;
+      alleHelden();
+      faehigkeiten();
+    }
   }
 
-  // ---------- Fenster ----------
+
+  // =====================================================
+  //  7. Fenster
+  // =====================================================
+
+  // Ein Fenster öffnen (ein vorher offenes wird geschlossen).
+  //   titel   – Überschrift (darf Symbole enthalten)
+  //   inhalt  – HTML-Text oder ein Element
+  //   knoepfe – Liste aus [Text, Funktion, CSS-Klasse]; ohne Angabe gibt es nur "Schließen"
+  // Gibt das Fenster-Element zurück.
   function fenster(titel, inhalt, knoepfe) {
     fensterZu();
-    const o = el("div", "overlay"); o.id = "overlay";
-    const f = el("div", "fenster", `<h2>${titel}</h2><div class="fensterInhalt"></div><div class="fensterKnoepfe"></div>`);
-    const fi = f.querySelector(".fensterInhalt");
-    if (typeof inhalt === "string") fi.innerHTML = inhalt; else fi.appendChild(inhalt);
-    (knoepfe || [[T("Schließen", "Close"), fensterZu]]).forEach(([t, fn, klasse]) => {
-      const b = el("button", "knopf " + (klasse || ""), t); b.onclick = fn; f.querySelector(".fensterKnoepfe").appendChild(b);
-    });
-    o.appendChild(f); o.onclick = e => { if (e.target === o) fensterZu(); };
-    document.body.appendChild(o);
-    return f;
+    const overlay = el("div", "overlay");
+    overlay.id = "overlay";
+    const fensterEl = el("div", "fenster", `<h2>${titel}</h2><div class="fensterInhalt"></div><div class="fensterKnoepfe"></div>`);
+
+    const inhaltEl = fensterEl.querySelector(".fensterInhalt");
+    if (typeof inhalt === "string") inhaltEl.innerHTML = inhalt;
+    else inhaltEl.appendChild(inhalt);
+
+    const knopfListe = knoepfe || [[T("Schließen", "Close"), fensterZu]];
+    for (const [text, aktion, klasse] of knopfListe) {
+      const knopf = el("button", "knopf " + (klasse || ""), text);
+      knopf.onclick = aktion;
+      fensterEl.querySelector(".fensterKnoepfe").appendChild(knopf);
+    }
+
+    overlay.appendChild(fensterEl);
+    // Klick auf den dunklen Rand schließt das Fenster
+    overlay.onclick = e => { if (e.target === overlay) fensterZu(); };
+    document.body.appendChild(overlay);
+    return fensterEl;
   }
-  function fensterZu() { const o = $("overlay"); if (o) o.remove(); }
+
+  function fensterZu() {
+    const overlay = $("overlay");
+    if (overlay) overlay.remove();
+  }
+
+  // Fenster "Sternenreise": erklären und fragen
   function reiseFenster() {
     const neu = reiseBlueten();
-    const text = neu > 0
-      ? T(`<p>Deine Helden reisen zu den Sternen und beginnen ganz von vorn – mit <b>${zahl(neu)} neuen Sternblüten</b>.</p>
+    let text, knoepfe;
+    if (neu > 0) {
+      text = T(`<p>Deine Helden reisen zu den Sternen und beginnen ganz von vorn – mit <b>${zahl(neu)} neuen Sternblüten</b>.</p>
           <p>Mit Sternblüten lernst du im <b>Sternenbaum</b> neue Kräfte, die für immer bleiben. Gold, Heldenstufen und Verbesserungen gehen verloren.</p>`,
-          E`<p>Your heroes travel to the stars and start over – with <b>${zahl(neu)} new Starblooms</b>.</p><p>Use Starblooms in the <b>Star Tree</b> to learn new powers that last forever. Gold, hero levels and upgrades are lost.</p>`)
-      : T(`<p>Erreiche Gebiet ${REGEL.staubAb + 1}, um Sternblüten zu sammeln.</p>`, E`<p>Reach zone ${REGEL.staubAb + 1} to collect Starblooms.</p>`);
-    fenster(`${ICON("reise")} ${T("Sternenreise", "Star Journey")}`, text, neu > 0
-      ? [[T("Abbrechen", "Cancel"), fensterZu], [T("Zu den Sternen!", "To the stars!"), () => { fensterZu(); sternenreise(); }, "haupt"]]
-      : undefined);
+          E`<p>Your heroes travel to the stars and start over – with <b>${zahl(neu)} new Starblooms</b>.</p><p>Use Starblooms in the <b>Star Tree</b> to learn new powers that last forever. Gold, hero levels and upgrades are lost.</p>`);
+      knoepfe = [
+        [T("Abbrechen", "Cancel"), fensterZu],
+        [T("Zu den Sternen!", "To the stars!"), () => { fensterZu(); sternenreise(); }, "haupt"],
+      ];
+    } else {
+      text = T(`<p>Erreiche Gebiet ${REGEL.staubAb + 1}, um Sternblüten zu sammeln.</p>`, E`<p>Reach zone ${REGEL.staubAb + 1} to collect Starblooms.</p>`);
+      knoepfe = undefined;   // nur "Schließen"
+    }
+    fenster(`${ICON("reise")} ${T("Sternenreise", "Star Journey")}`, text, knoepfe);
   }
+
+  // Fenster "Optionen": Sprache, Töne, Einführung, Urkunde, Neuigkeiten, Version, Statistik
   function optionen() {
-    const s = S.stat;
+    const stat = S.stat;
+
+    // Sprachwahl mit Flaggen
+    const flaggen = SPRACHEN.map(sprache =>
+      `<button type="button" class="flagge${sprache === ZIELSPRACHE ? " aktiv" : ""}" aria-pressed="${sprache === ZIELSPRACHE}" title="${SPRACH_NAMEN[sprache]}" onclick="setzeSprache('${sprache}')">${FLAGGEN[sprache]}<span>${SPRACH_NAMEN[sprache]}</span></button>`
+    ).join("");
+
+    // Zeilen, die es nur manchmal gibt
+    const urkundeZeile = S.stat.ende
+      ? `<div class="optZeile"><span>${T("Urkunde", "Certificate")}</span><button class="knopf klein" id="urkKnopf">${ICON("regenbogen")} ${T("Ansehen", "View")}</button></div>`
+      : "";
+    const vollbildZeile = DESKTOP
+      ? `<div class="optZeile"><span>${T("Vollbild", "Fullscreen")}</span><button class="knopf klein" onclick="window.desktop.vollbild()">${T("An / Aus (F11)", "On / Off (F11)")}</button></div>`
+      : "";
+    const updateKnopf = DESKTOP ? "" : ` <button class="knopf klein" onclick="app.updatePruefen('hand')">${T("Nach Update suchen", "Check for update")}</button>`;
+
+    // Tasten-Hinweis unten (F8 nur, wenn es den Editor gibt; F11 nur in der Steam-Fassung)
+    const tasten = typeof editor === "undefined"
+      ? T("Tasten: 1–5 Fähigkeiten · A automatisch weiter · ← → Gebiet", "Keys: 1–5 skills · A auto-advance · ← → zone")
+      : T("Tasten: 1–5 Fähigkeiten · A automatisch weiter · ← → Gebiet · F8 Formel-Editor", "Keys: 1–5 skills · A auto-advance · ← → zone · F8 formula editor");
+    const tastenF11 = DESKTOP ? " · F11 " + T("Vollbild", "Fullscreen") : "";
+
     const inhalt = `<div class="optSprache"><span>${T("Sprache", "Language")}</span>
-        <div class="sprachWahl" role="group" aria-label="Language / Sprache / 语言 / Язык / Idioma">${SPRACHEN.map(sp =>
-          `<button type="button" class="flagge${sp === ZIELSPRACHE ? " aktiv" : ""}" aria-pressed="${sp === ZIELSPRACHE}" title="${SPRACH_NAMEN[sp]}" onclick="setzeSprache('${sp}')">${FLAGGEN[sp]}<span>${SPRACH_NAMEN[sp]}</span></button>`).join("")}</div></div>
+        <div class="sprachWahl" role="group" aria-label="Language / Sprache / 语言 / Язык / Idioma">${flaggen}</div></div>
       <div class="optZeile"><span>${T("Töne", "Sound")}</span><button class="knopf klein rund" id="tonKnopf">${ICON(S.ton ? "ton" : "stumm")}</button></div>
       <div class="optZeile"><span>${T("Einführung", "Tutorial")}</span><button class="knopf klein" id="einfKnopf">${T("Neu starten", "Restart")}</button></div>
-      ${S.stat.ende ? `<div class="optZeile"><span>${T("Urkunde", "Certificate")}</span><button class="knopf klein" id="urkKnopf">${ICON("regenbogen")} ${T("Ansehen", "View")}</button></div>` : ""}
+      ${urkundeZeile}
       <div class="optZeile"><span>${T("Neuigkeiten", "News")}</span><button class="knopf klein" onclick="app.neuigkeiten()">${ICON("funkel")} ${T("Was ist neu?", "What's new?")}</button></div>
-      ${DESKTOP ? `<div class="optZeile"><span>${T("Vollbild", "Fullscreen")}</span><button class="knopf klein" onclick="window.desktop.vollbild()">${T("An / Aus (F11)", "On / Off (F11)")}</button></div>` : ""}
-      <div class="optZeile"><span>${T("Version", "Version")}</span><span>${APP_VERSION}${DESKTOP ? "" : ` <button class="knopf klein" onclick="app.updatePruefen('hand')">${T("Nach Update suchen", "Check for update")}</button>`}</span></div>
+      ${vollbildZeile}
+      <div class="optZeile"><span>${T("Version", "Version")}</span><span>${APP_VERSION}${updateKnopf}</span></div>
       <h3>${T("Statistik", "Statistics")}</h3>
       <div class="statListe">
-        <span>${T("Klicks", "Clicks")}</span><b>${zahl(s.klicks)}</b>
-        <span>${T("Besiegte Monster", "Monsters defeated")}</span><b>${zahl(s.kills)}</b>
-        <span>${T("Besiegte Wächter", "Guardians defeated")}</span><b>${zahl(s.bosse)}</b>
-        <span>${T("Schatzwichtel", "Treasure sprites")}</span><b>${zahl(s.schaetze)}</b>
-        <span>${T("Gold insgesamt", "Total gold")}</span><b>${zahl(s.gold)}</b>
+        <span>${T("Klicks", "Clicks")}</span><b>${zahl(stat.klicks)}</b>
+        <span>${T("Besiegte Monster", "Monsters defeated")}</span><b>${zahl(stat.kills)}</b>
+        <span>${T("Besiegte Wächter", "Guardians defeated")}</span><b>${zahl(stat.bosse)}</b>
+        <span>${T("Schatzwichtel", "Treasure sprites")}</span><b>${zahl(stat.schaetze)}</b>
+        <span>${T("Gold insgesamt", "Total gold")}</span><b>${zahl(stat.gold)}</b>
         <span>${T("Höchstes Gebiet", "Highest zone")}</span><b>${zahl(S.rekord)}</b>
-        <span>${T("Sternenreisen", "Star journeys")}</span><b>${zahl(s.reisen)}</b>
+        <span>${T("Sternenreisen", "Star journeys")}</span><b>${zahl(stat.reisen)}</b>
       </div>
-      <p class="hinweis">${typeof editor === "undefined" ? T("Tasten: 1–5 Fähigkeiten · A automatisch weiter · ← → Gebiet", "Keys: 1–5 skills · A auto-advance · ← → zone") : T("Tasten: 1–5 Fähigkeiten · A automatisch weiter · ← → Gebiet · F8 Formel-Editor", "Keys: 1–5 skills · A auto-advance · ← → zone · F8 formula editor")}${DESKTOP ? " · F11 " + T("Vollbild", "Fullscreen") : ""}</p>`;
-    const fo = fenster(`${ICON("zahnrad")} ${T("Optionen", "Options")}`, inhalt, [
-      [T("Spielstand löschen", "Delete save"), () => { if (confirm(T("Wirklich alles löschen?", "Really delete everything?"))) { spielstandLoeschen(); geloescht = true; location.reload(); } }, "gefahr"],
-      ...(DESKTOP ? [[T("Spiel beenden", "Quit game"), () => { speichern(); window.desktop.beenden(); }]] : []),
-      [T("Schließen", "Close"), fensterZu, "haupt"],
-    ]);
-    if (S.stat.ende) fo.querySelector("#urkKnopf").onclick = () => ende.urkunde();
-    fo.querySelector("#einfKnopf").onclick = () => { fensterZu(); einfuehrung.neuStarten(); };
-    fo.querySelector("#tonKnopf").onclick = e => { S.ton = !S.ton; e.currentTarget.innerHTML = ICON(S.ton ? "ton" : "stumm"); };
+      <p class="hinweis">${tasten}${tastenF11}</p>`;
+
+    const loeschen = () => {
+      if (!confirm(T("Wirklich alles löschen?", "Really delete everything?"))) return;
+      spielstandLoeschen();
+      geloescht = true;   // verhindert, dass beim Neuladen der alte Stand wieder gespeichert wird
+      location.reload();
+    };
+    const knoepfe = [[T("Spielstand löschen", "Delete save"), loeschen, "gefahr"]];
+    if (DESKTOP) knoepfe.push([T("Spiel beenden", "Quit game"), () => { speichern(); window.desktop.beenden(); }]);
+    knoepfe.push([T("Schließen", "Close"), fensterZu, "haupt"]);
+
+    const fensterEl = fenster(`${ICON("zahnrad")} ${T("Optionen", "Options")}`, inhalt, knoepfe);
+    if (S.stat.ende) fensterEl.querySelector("#urkKnopf").onclick = () => ende.urkunde();
+    fensterEl.querySelector("#einfKnopf").onclick = () => { fensterZu(); einfuehrung.neuStarten(); };
+    fensterEl.querySelector("#tonKnopf").onclick = e => {
+      S.ton = !S.ton;
+      e.currentTarget.innerHTML = ICON(S.ton ? "ton" : "stumm");
+    };
   }
-  function willkommen(sek, kills, gold) {
+
+  // Fenster "Willkommen zurück!" nach einer Pause
+  function willkommen(sekunden, monster, gold) {
     fenster(T("Willkommen zurück!", "Welcome back!"),
-      T(`<p>Deine Helden haben in ${dauer(sek)} <b>${zahl(kills)} Monster</b> besiegt und <b>${ICON("muenze")} ${zahl(gold)}</b> gesammelt.</p>`,
-        E`<p>In ${dauer(sek)} your heroes defeated <b>${zahl(kills)} monsters</b> and collected <b>${ICON("muenze")} ${zahl(gold)}</b>.</p>`),
+      T(`<p>Deine Helden haben in ${dauer(sekunden)} <b>${zahl(monster)} Monster</b> besiegt und <b>${ICON("muenze")} ${zahl(gold)}</b> gesammelt.</p>`,
+        E`<p>In ${dauer(sekunden)} your heroes defeated <b>${zahl(monster)} monsters</b> and collected <b>${ICON("muenze")} ${zahl(gold)}</b>.</p>`),
       [[T("Super!", "Great!"), fensterZu, "haupt"]]);
   }
 
-  function alles() { landschaft(); zonen(); alleHelden(); faehigkeiten(); kaufMengeZeigen(); }
+  // Alles neu anzeigen (nach Laden, Sternenreise, ...)
+  function alles() {
+    landschaft();
+    zonen();
+    alleHelden();
+    faehigkeiten();
+    kaufMengeZeigen();
+  }
+
   return { aufbauen, alles, alleHelden, held, zonen, landschaft, monsterNeu, monsterBesiegt, gebietFrei, trefferZahl, meldung, faehigkeiten, tick, willkommen, fenster, fensterZu, tipp, werte };
 })();

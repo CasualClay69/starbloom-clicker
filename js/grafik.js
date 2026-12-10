@@ -1,22 +1,45 @@
 "use strict";
 // =====================================================
-//  STARBLOOM CLICKER – Cartoon-Grafik als SVG (alles selbst gezeichnet, keine Dateien)
-//  Monster: Körper mit Licht und Schatten, Muster, Glanzaugen, Merkmale je Landschaft.
-//  Helden: Brustbilder mit eigener Frisur, Kleidung und Zubehör.
-//  Landschaften: Himmel, Ferne, Mitte, Vordergrund in Schichten mit Luftperspektive.
+//  STARBLOOM CLICKER – Cartoon-Grafik
+//
+//  Alles im Spiel ist selbst gezeichnet – als SVG (Vektorgrafik), es gibt keine Bilddateien.
+//  Jede Funktion hier gibt ein Stück SVG-Text zurück, der dann in die Seite gesetzt wird.
+//
+//  Inhalt:
+//    1. Hilfen: Farben mischen, weiche Kurven, Sterne
+//    2. Monster      – monsterSvg(startwert, landschaft, art)
+//                      Körper mit Licht und Schatten, Muster, Glanzaugen, Merkmale je Landschaft.
+//                      Der Startwert sorgt dafür, dass dieselbe Monsterart immer gleich aussieht.
+//    3. Nimmerbunt   – der Endgegner (eine grummelige Gewitterwolke)
+//    4. Helden       – heldSvg(held): Brustbilder mit Frisur, Kleidung und Hut/Zubehör
+//    5. Landschaften – landschaftSvg(nr): Himmel, Ferne, Mitte, Vordergrund in Schichten
+//
+//  SVG-Kurzwissen: Ein Bild ist 100 × 100 groß (Monster/Helden) bzw. 1000 × 600 (Landschaft).
+//    <path d="M x,y L x,y C ...">  – eine Linie/Fläche: M = hinspringen, L = gerade Linie, C = Kurve, Z = schließen
+//    <circle cx cy r>, <ellipse cx cy rx ry>, <rect x y width height> – Grundformen
+//    fill = Füllfarbe, stroke = Umrissfarbe
 // =====================================================
 
+
+// =====================================================
+//  1. Hilfen
+// =====================================================
+
+// Zwei Farben mischen: farbeMisch("#ff0000", "#ffffff", 0.5) → Rosa (halb Rot, halb Weiß)
 function farbeMisch(hex, ziel, anteil) {
   const a = parseInt(hex.slice(1), 16), b = parseInt(ziel.slice(1), 16);
   const k = i => Math.round(((a >> i) & 255) * (1 - anteil) + ((b >> i) & 255) * anteil);
   return "#" + ((k(16) << 16) | (k(8) << 8) | k(0)).toString(16).padStart(6, "0");
 }
-const TINTE = "#3b2340";
+const TINTE = "#3b2340";   // die dunkle Umrissfarbe ("Tinte") für alles
+// Eine Farbe dunkler oder heller machen (x = wie stark, 0 bis 1)
 const dunkler = (h, x = 0.45) => farbeMisch(h, "#2a1838", x);
 const heller = (h, x = 0.45) => farbeMisch(h, "#ffffff", x);
+// Zähler für eindeutige Namen (Farbverläufe in einem Bild brauchen eine id, die es nur einmal gibt)
 let grafikNr = 0;
 
-// geschlossene, weiche Kurve durch Punkte (Catmull-Rom → Bézier)
+// Eine geschlossene, weiche Kurve durch eine Liste von Punkten [[x, y], ...].
+// (Rechenweg: Catmull-Rom-Kurve, umgerechnet in Bézier-Kurven, die SVG versteht)
 function weichePfad(p) {
   const n = p.length; let d = `M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;
   for (let i = 0; i < n; i++) {
@@ -27,6 +50,7 @@ function weichePfad(p) {
   }
   return d + "Z";
 }
+// Ein fünfzackiger Stern mit Mitte x, y und Radius r (innen = wie tief die Zacken sind)
 const stern5 = (x, y, r, innen = 0.45) => {
   let d = "";
   for (let i = 0; i < 10; i++) { const w = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * innen : r; d += (i ? "L" : "M") + (x + Math.cos(w) * rr).toFixed(1) + "," + (y + Math.sin(w) * rr).toFixed(1); }
@@ -34,11 +58,16 @@ const stern5 = (x, y, r, innen = 0.45) => {
 };
 
 // =====================================================
-//  MONSTER
+//  2. Monster
 // =====================================================
+// Ein Sechseck (für Waben-Muster)
 const sechseck = (x, y, g) => `M${x},${y - g} L${x + g * 0.87},${y - g / 2} L${x + g * 0.87},${y + g / 2} L${x},${y + g} L${x - g * 0.87},${y + g / 2} L${x - g * 0.87},${y - g / 2}Z`;
+// Mögliche Augenfarben der Monster
 const AUGENFARBEN = ["#5aa9ff", "#6fd16a", "#b07aff", "#ff8a3d", "#ff5d8f", "#2fc4b2"];
-function monsterSvg(seed, landschaft, art) {   // art: "normal" | "wache" | "boss" (Oberwächter) | "schatz"
+// seed       – Startwert für den Zufall (gleicher Wert = gleiches Monster)
+// landschaft – Nummer der Landschaft (bestimmt Farben und Merkmale, z. B. Pilzhut im Pilzwald)
+// art        – "normal", "wache" (Wächter), "boss" (Oberwächter) oder "schatz" (Schatzwichtel)
+function monsterSvg(seed, landschaft, art) {
   if (art === "boss" && LANDSCHAFTEN[landschaft % LANDSCHAFTEN.length].finale) return nimmerbuntSvg(false);
   const r = zufall(seed * 7919 + 17), id = "m" + (++grafikNr);
   const li = landschaft % LANDSCHAFTEN.length, L = LANDSCHAFTEN[li];
@@ -213,7 +242,7 @@ function glitzerFunken() {
 }
 
 // =====================================================
-//  NIMMERBUNT – der Endgegner im Regenbogenland (Gebiet 150).
+//  3. NIMMERBUNT – der Endgegner im Regenbogenland (Gebiet 150).
 //  Eine grummelige Gewitterwolke, die alle Farben gemopst hat. bunt = true: nach dem Sieg, fröhlich und farbig.
 // =====================================================
 function nimmerbuntSvg(bunt) {
@@ -280,11 +309,17 @@ function nimmerbuntSvg(bunt) {
 }
 
 // =====================================================
-//  HELDEN
+//  4. Helden
 // =====================================================
+//  Jeder Held ist ein Brustbild im Kreis: Körper/Kleidung, Kopf, Gesicht, Haare und ein Hut bzw. Zubehör.
+//  Was gezeichnet wird, hängt an held.bild.hut (siehe HELDEN in daten.js).
+//  Pippa kann umgezogen werden (kleider.js) – dann kommen Hut und Kleidfarbe von ihrem Outfit.
 // Pippas Zöpfe (wie unter der Kochmütze) für alle ihre Outfits
 const pippaZoepfe = (haar, st) => `<path d="M26,52 C20,62 22,74 30,78 L34,58Z" fill="${haar}" ${st}/><path d="M74,52 C80,62 78,74 70,78 L66,58Z" fill="${haar}" ${st}/>`;
-function heldSvg(held, gross, outfit) {   // outfit: Pippas Outfit für eine Vorschau (js/kleider.js), sonst das angezogene
+// held   – Eintrag aus HELDEN
+// gross  – (wird nicht mehr gebraucht, steht nur noch für ältere Aufrufe da)
+// outfit – nur bei Pippa: ein bestimmtes Outfit zeigen (Vorschau im Kleiderschrank); sonst das angezogene
+function heldSvg(held, gross, outfit) {
   const b = held.id === "pippa" && typeof pippaBild === "function" ? pippaBild(held.bild, outfit) : held.bild, id = "h" + (++grafikNr), st = `stroke="${TINTE}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
   const haut = b.haut, haar = b.haar, kleid = b.farbe;
   const defs = `<radialGradient id="${id}g" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="${heller(kleid, 0.65)}"/><stop offset="1" stop-color="${kleid}"/></radialGradient>
@@ -296,134 +331,134 @@ function heldSvg(held, gross, outfit) {   // outfit: Pippas Outfit für eine Vor
   koerper = `<path d="M16,104 C16,80 30,72 50,72 C70,72 84,80 84,104Z" fill="url(#${id}k)" ${st}/>`;
   const augenFarbe = TINTE;
   switch (b.hut) {
-    case "koch":
+    case "koch":   // Pippa: Kochmütze (Bäckerin)
       koerper += `<path d="M40,74 L50,90 L60,74" fill="#fff" ${st}/><circle cx="50" cy="84" r="2" fill="${TINTE}"/>`;
       kopfDeko = `<path d="M30,34 C22,30 22,16 34,16 C34,6 48,4 52,12 C58,4 72,8 68,18 C80,18 80,32 70,34Z" fill="#fff" ${st}/><rect x="30" y="30" width="40" height="9" rx="3" fill="#f4eef8" ${st}/><path d="M36,20 Q40,14 46,15" stroke="#e8e0f0" stroke-width="3" fill="none"/>`;
       hinten = `<path d="M26,52 C20,62 22,74 30,78 L34,58Z" fill="${haar}" ${st}/><path d="M74,52 C80,62 78,74 70,78 L66,58Z" fill="${haar}" ${st}/>`;
       break;
     // ----- Pippas Outfits (js/kleider.js): Zöpfe wie bei der Kochmütze, Hut über den Haaren -----
-    case "blumen":
+    case "blumen":   // Pippa-Outfit: Blumenkranz
       hinten = pippaZoepfe(haar, st);
       kopfDeko = [[28, 37, "#ff8fb8"], [38, 29, "#fff"], [50, 26, "#ffd23d"], [62, 29, "#b9a2ff"], [72, 37, "#ff8fb8"]].map(([x, y, f], i) =>
         `<path d="M${x - 7},${y + 3} q3,-6 7,-2" fill="#6fd16a" stroke="${TINTE}" stroke-width="1.8"/>` +
         [0, 72, 144, 216, 288].map(w => `<circle cx="${(x + Math.cos((w + i * 20) * Math.PI / 180) * 4.2).toFixed(1)}" cy="${(y + Math.sin((w + i * 20) * Math.PI / 180) * 4.2).toFixed(1)}" r="3.4" fill="${f}" stroke="${TINTE}" stroke-width="1.6"/>`).join("") +
         `<circle cx="${x}" cy="${y}" r="2.6" fill="#ffb02e" stroke="${TINTE}" stroke-width="1.4"/>`).join("");
       break;
-    case "pilzhut":
+    case "pilzhut":   // Pippa-Outfit: Fliegenpilz-Mütze
       hinten = pippaZoepfe(haar, st);
       kopfDeko = `<path d="M16,40 C14,10 86,10 84,40 Q50,48 16,40Z" fill="#ff5d5d" ${st}/><circle cx="32" cy="27" r="6" fill="#fff"/><circle cx="54" cy="18" r="7" fill="#fff"/><circle cx="72" cy="30" r="5" fill="#fff"/><circle cx="44" cy="34" r="3" fill="#fff"/><path d="M24,30 Q28,18 40,14" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>`;
       break;
-    case "zucker":
+    case "zucker":   // Pippa-Outfit: Zuckerwatte-Haube
       hinten = pippaZoepfe(haar, st);
       kopfDeko = `<g fill="#ffc2e0" ${st}><circle cx="30" cy="33" r="10"/><circle cx="70" cy="33" r="10"/><circle cx="40" cy="24" r="12"/><circle cx="60" cy="24" r="12"/><circle cx="50" cy="18" r="11"/></g>
         <path d="M34,24 Q38,16 46,15" stroke="#fff" stroke-width="3" fill="none" opacity=".8" stroke-linecap="round"/><circle cx="52" cy="7" r="5" fill="#ff5d6e" ${st} stroke-width="2"/><path d="M52,2 q3,-4 7,-3" stroke="${TINTE}" stroke-width="2" fill="none"/>`;
       break;
-    case "piratin":
+    case "piratin":   // Pippa-Outfit: Piratenhut
       hinten = pippaZoepfe(haar, st);
       kopfDeko = `<path d="M14,38 C30,10 70,10 86,38 C70,30 30,30 14,38Z" fill="#3b2a4a" ${st}/><path d="M30,28 C40,16 60,16 70,28" fill="#3b2a4a"/><circle cx="50" cy="23" r="4.5" fill="#fff"/><path d="M47,28 h6" stroke="#fff" stroke-width="2"/>
         <path d="M14,38 Q50,32 86,38" stroke="#ffd23d" stroke-width="2.5" fill="none"/><path d="M70,22 C80,8 92,10 94,14 C86,14 80,18 74,26Z" fill="#ff7eb6" ${st} stroke-width="2"/>`;
       koerper += `<path d="M26,86 Q50,78 74,86 M22,96 Q50,88 78,96" stroke="#fff" stroke-width="3" fill="none"/>`;
       break;
-    case "hase":
+    case "hase":   // Pippa-Outfit: Hasenohren
       hinten = pippaZoepfe(haar, st);
       kopfDeko = `<ellipse cx="38" cy="16" rx="7" ry="17" transform="rotate(-12 38 16)" fill="#fff" ${st}/><ellipse cx="62" cy="16" rx="7" ry="17" transform="rotate(12 62 16)" fill="#fff" ${st}/>
         <ellipse cx="38" cy="17" rx="3.2" ry="11" transform="rotate(-12 38 17)" fill="#ffb3c7"/><ellipse cx="62" cy="17" rx="3.2" ry="11" transform="rotate(12 62 17)" fill="#ffb3c7"/>
         <path d="M27,36 Q50,26 73,36" stroke="#b9a2ff" stroke-width="5" fill="none" stroke-linecap="round"/>`;
       break;
-    case "zauber":
+    case "zauber":   // Pippa-Outfit: Zauberhut
       hinten = pippaZoepfe(haar, st);
       kopfDeko = `<path d="M14,38 C30,30 70,30 86,38 C70,44 30,44 14,38Z" fill="#7a5cd6" ${st}/><path d="M30,36 C34,22 42,8 64,0 C58,12 62,24 70,36Z" fill="#7a5cd6" ${st}/><path d="M32,30 Q50,26 68,30" stroke="#ffe14d" stroke-width="4" fill="none"/>
         <path d="${stern5(54, 16, 4)}" fill="#ffe14d"/><path d="${stern5(44, 24, 2.6)}" fill="#fff6c0"/>`;
       break;
-    case "biene":
+    case "biene":   // Pippa-Outfit: Bienen-Fühler
       hinten = pippaZoepfe(haar, st);
       kopfDeko = `<path d="M40,30 Q36,14 30,8 M60,30 Q64,14 70,8" stroke="${TINTE}" stroke-width="2.5" fill="none"/><circle cx="30" cy="8" r="5" fill="#ffd23d" ${st} stroke-width="2"/><circle cx="70" cy="8" r="5" fill="#ffd23d" ${st} stroke-width="2"/>
         <path d="M26,38 Q50,24 74,38" stroke="${TINTE}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M26,38 Q50,24 74,38" stroke="#ffd23d" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="6 5"/>`;
       koerper += `<path d="M24,88 Q50,80 76,88 M20,98 Q50,90 80,98" stroke="${TINTE}" stroke-width="4" fill="none"/>`;
       break;
-    case "sternreif":
+    case "sternreif":   // Pippa-Outfit: Sternen-Haarreif
       hinten = pippaZoepfe(haar, st);
       kopfDeko = `<path d="M27,38 Q50,24 73,38" stroke="${TINTE}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M27,38 Q50,24 74,38" stroke="#fff3a0" stroke-width="3" fill="none" stroke-linecap="round"/>
         <path d="${stern5(50, 24, 9)}" fill="#ffe14d" ${st} stroke-width="2" class="leucht"/><path d="${stern5(34, 31, 3.5)}" fill="#fff3a0" ${st} stroke-width="1.4"/><path d="${stern5(66, 31, 3.5)}" fill="#fff3a0" ${st} stroke-width="1.4"/>`;
       koerper += `<path d="${stern5(32, 92, 3)}" fill="#fff3a0"/><path d="${stern5(68, 88, 3.5)}" fill="#fff3a0"/>`;
       break;
-    case "schleife":
+    case "schleife":   // Pippa-Outfit: Glitzerschleife
       hinten = pippaZoepfe(haar, st);
       kopfDeko = `<path d="M58,26 L44,12 C40,20 40,30 46,34Z" fill="#ff7eb6" ${st}/><path d="M58,26 L76,16 C80,24 78,34 70,36Z" fill="#ff7eb6" ${st}/><circle cx="58" cy="28" r="5.5" fill="#ff4f9a" ${st} stroke-width="2"/>
         <path d="M48,18 L50,24 M72,22 L70,28" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".8"/><path d="${stern5(38, 12, 3.4)}" fill="#fff3a0" class="leucht"/><path d="${stern5(82, 12, 2.8)}" fill="#fff3a0" class="leucht"/>`;
       break;
-    case "kroenchen":
+    case "kroenchen":   // Pippa-Outfit: Krönchen
       hinten = pippaZoepfe(haar, st);
       kopfDeko = `<path d="M36,32 L34,16 L42,24 L50,10 L58,24 L66,16 L64,32Z" fill="#ffd23d" ${st}/><circle cx="50" cy="24" r="3" fill="#ff5d8f"/><circle cx="40" cy="28" r="2" fill="#7fd3f0"/><circle cx="60" cy="28" r="2" fill="#7fd3f0"/><path d="M38,20 L39,26" stroke="#fff6c0" stroke-width="2" stroke-linecap="round"/>`;
       break;
-    case "regenbogen":
+    case "regenbogen":   // Pippa-Outfit: Regenbogen-Mütze
       hinten = pippaZoepfe(haar, st);
       kopfDeko = `<clipPath id="${id}r"><path d="M22,40 C20,8 80,8 78,40Z"/></clipPath>
         <g clip-path="url(#${id}r)">${["#ff6b6b", "#ffb347", "#ffe14d", "#74d66c", "#6fb7ff", "#b9a2ff"].map((f, i) => `<rect x="10" y="${6 + i * 6}" width="80" height="6.5" fill="${f}"/>`).join("")}</g>
         <path d="M22,40 C20,8 80,8 78,40Z" fill="none" ${st}/><rect x="20" y="35" width="60" height="8" rx="4" fill="#fff" ${st}/><circle cx="50" cy="8" r="6" fill="#fff" ${st}/>`;
       break;
-    case "helm":
+    case "helm":   // Opa Rostbart: Ritterhelm
       koerper = `<path d="M14,104 C14,80 30,72 50,72 C70,72 86,80 86,104Z" fill="#c9d2e0" ${st}/><path d="M24,86 Q50,78 76,86" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>`;
       kopfDeko = `<path d="M24,48 C24,22 38,14 50,14 C62,14 76,22 76,48 L70,48 C70,30 60,24 50,24 C40,24 30,30 30,48Z" fill="#c9d2e0" ${st}/><path d="M50,14 C50,8 58,2 66,6 C60,8 56,12 54,16" fill="#ff6b6b" ${st}/><path d="M32,30 Q38,22 46,20" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>`;
       gesichtExtra = `<path d="M30,62 C28,84 42,92 50,92 C58,92 72,84 70,62 C64,70 56,72 50,70 C44,72 36,70 30,62Z" fill="${haar}" ${st}/><path d="M40,66 Q50,62 60,66" fill="none" stroke="${TINTE}" stroke-width="2.5"/><path d="M38,49 L46,47 M54,47 L62,49" stroke="${haar}" stroke-width="4" stroke-linecap="round"/>`;
       break;
-    case "katze":
+    case "katze":   // Mimi Mauzauber: Katzenohren
       kopfDeko = `<path d="M24,42 L26,12 L44,28Z" fill="${haar}" ${st}/><path d="M76,42 L74,12 L56,28Z" fill="${haar}" ${st}/><path d="M29,34 L30,20 L39,28Z M71,34 L70,20 L61,28Z" fill="#ffb3c7"/>
         <path d="M34,28 L44,4 L56,6 L62,26Z" fill="#7a5cd6" ${st}/><path d="M28,28 Q50,20 72,28" stroke="${TINTE}" stroke-width="2.5" fill="#7a5cd6"/><path d="${stern5(48, 14, 4.5)}" fill="#ffe14d"/>`;
       gesichtExtra = `<path d="M30,60 L18,58 M30,64 L18,66 M70,60 L82,58 M70,64 L82,66" stroke="${TINTE}" stroke-width="2" stroke-linecap="round"/><path d="M47,60 L53,60 L50,63Z" fill="#ff7f9f" ${st} stroke-width="1.5"/>`;
       koerper = `<path d="M16,104 C16,80 30,72 50,72 C70,72 84,80 84,104Z" fill="#7a5cd6" ${st}/><path d="${stern5(36, 90, 4)}" fill="#ffe14d"/><path d="${stern5(62, 86, 3)}" fill="#ffe14d"/>`;
       break;
-    case "blatt":
+    case "blatt":   // Bruno Borkenbart: Blätter
       kopfDeko = `<path d="M26,36 C14,30 16,14 30,16 C30,26 30,30 26,36Z" fill="#5cc46a" ${st}/><path d="M42,24 C40,8 54,4 58,14 C52,18 48,20 42,24Z" fill="#7ad65a" ${st}/><path d="M62,30 C70,16 84,20 80,32 C72,32 68,32 62,30Z" fill="#5cc46a" ${st}/>`;
       gesichtExtra = `<ellipse cx="50" cy="62" rx="7" ry="5" fill="${dunkler(haut, 0.15)}" ${st} stroke-width="2"/><path d="M44,70 l2,6 l3,-5 M51,71 l3,5 l2,-6" fill="#fff" stroke="${TINTE}" stroke-width="1.5"/>`;
       koerper = `<path d="M14,104 C14,80 30,72 50,72 C70,72 86,80 86,104Z" fill="#8a6a46" ${st}/><path d="M30,80 L36,104 M70,80 L64,104" stroke="#6b4b2a" stroke-width="3"/>`;
       break;
-    case "pirat":
+    case "pirat":   // Käpt'n Kiki: Piratenhut
       kopfDeko = `<path d="M14,36 C30,8 70,8 86,36 C70,28 30,28 14,36Z" fill="#3b2a4a" ${st}/><path d="M30,26 C40,14 60,14 70,26" fill="#3b2a4a"/><circle cx="50" cy="22" r="4.5" fill="#fff"/><path d="M47,27 h6" stroke="#fff" stroke-width="2"/><path d="M14,36 Q50,30 86,36" stroke="#ffd23d" stroke-width="2.5" fill="none"/>`;
       gesichtExtra = `<path d="M44,56 Q50,52 56,56 L50,68Z" fill="#ffb02e" ${st}/><path d="M56,46 L66,44" stroke="${TINTE}" stroke-width="2.5"/><ellipse cx="60" cy="50" rx="7" ry="6" fill="${TINTE}"/>`;
       koerper = `<path d="M16,104 C16,80 30,72 50,72 C70,72 84,80 84,104Z" fill="#ff5d5d" ${st}/><path d="M22,96 Q50,86 78,96" stroke="#fff" stroke-width="3" fill="none"/><path d="M26,84 Q50,76 74,84" stroke="#fff" stroke-width="3" fill="none"/>`;
       break;
-    case "fluegel":
+    case "fluegel":   // Lotte Laterne: Flügel
       hinten = `<g opacity=".92"><path d="M30,60 C4,30 2,62 18,74 C6,82 18,96 34,80Z" fill="#fffbe0" ${st}/><path d="M70,60 C96,30 98,62 82,74 C94,82 82,96 66,80Z" fill="#fffbe0" ${st}/></g>`;
       kopfDeko = `<path d="M42,26 Q36,12 28,8 M58,26 Q64,12 72,8" stroke="${TINTE}" stroke-width="2.5" fill="none"/><circle cx="28" cy="8" r="5" fill="#ffe14d" ${st} stroke-width="2" class="leucht"/><circle cx="72" cy="8" r="5" fill="#ffe14d" ${st} stroke-width="2" class="leucht"/>
         <path d="M26,50 C24,28 40,20 50,20 C60,20 76,28 74,50 C68,38 60,34 50,34 C40,34 32,38 26,50Z" fill="${haar}" ${st}/>`;
       break;
-    case "haus":
+    case "haus":   // Sir Schleimsalot: Schneckenhaus
       hinten = `<circle cx="74" cy="60" r="26" fill="#e8a868" ${st}/><path d="M74,60 m-15,0 a15,15 0 1,1 15,15 a9,9 0 1,1 -8,-10 a4,4 0 1,1 4,4" fill="none" stroke="${TINTE}" stroke-width="2.5"/>`;
       kopfDeko = `<path d="M40,28 Q36,12 32,8 M58,28 Q62,12 66,8" stroke="${TINTE}" stroke-width="2.5" fill="none"/><circle cx="32" cy="8" r="4.5" fill="${haut}" ${st} stroke-width="2"/><circle cx="66" cy="8" r="4.5" fill="${haut}" ${st} stroke-width="2"/>
         <path d="M34,30 L50,22 L66,30 L60,34 L40,34Z" fill="#ffd23d" ${st}/>`;
       gesichtExtra = `<path d="M38,68 Q44,74 52,70 Q60,74 64,66" fill="none" stroke="#8a5a3a" stroke-width="3" stroke-linecap="round"/>`;
       break;
-    case "hexe":
+    case "hexe":   // Hagelhilde: Hexenhut
       kopfDeko = `<path d="M12,40 C30,32 70,32 88,40 C70,46 30,46 12,40Z" fill="#4a5ad0" ${st}/><path d="M30,38 C34,24 42,10 62,2 C58,14 62,26 70,38Z" fill="#4a5ad0" ${st}/><path d="M32,32 Q50,28 68,32" stroke="#ffe14d" stroke-width="4" fill="none"/><path d="${stern5(56, 18, 4)}" fill="#ffe14d"/>`;
       hinten = `<path d="M26,44 C16,60 18,82 28,86 L34,52Z" fill="${haar}" ${st}/><path d="M74,44 C84,60 82,82 72,86 L66,52Z" fill="${haar}" ${st}/>`;
       break;
-    case "pilz":
+    case "pilz":   // Professor Pilzhut: Pilzhut
       kopfDeko = `<path d="M14,40 C12,10 88,10 86,40 Q50,50 14,40Z" fill="#ff5d5d" ${st}/><circle cx="32" cy="26" r="6" fill="#fff"/><circle cx="54" cy="18" r="7" fill="#fff"/><circle cx="72" cy="30" r="5" fill="#fff"/><path d="M24,30 Q28,18 40,14" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>`;
       gesichtExtra = `<circle cx="40" cy="54" r="9" fill="none" stroke="${TINTE}" stroke-width="2.5"/><circle cx="60" cy="54" r="9" fill="none" stroke="${TINTE}" stroke-width="2.5"/><path d="M49,54 h2" stroke="${TINTE}" stroke-width="2.5"/>
         <path d="M34,68 C36,80 64,80 66,68 C60,72 40,72 34,68Z" fill="#fff" ${st}/>`;
       break;
-    case "hoerner":
+    case "hoerner":   // Donna Donnerziege: Hörner
       kopfDeko = `<path d="M30,34 C8,32 8,8 22,6 C18,18 26,24 36,26Z" fill="#d8c8a0" ${st}/><path d="M70,34 C92,32 92,8 78,6 C82,18 74,24 64,26Z" fill="#d8c8a0" ${st}/><path d="M42,22 L48,10 L50,18 L56,8 L54,22" fill="#ffe14d" ${st} stroke-width="2"/>
         <path d="M22,48 L30,44 L28,52Z M78,48 L70,44 L72,52Z" fill="${haut}" ${st}/>`;
       gesichtExtra = `<path d="M44,76 Q50,86 56,76" fill="${haar}" ${st} stroke-width="2"/>`;
       break;
-    case "krone":
+    case "krone":   // Prinz Pudding: Krone
       kopfDeko = `<path d="M28,28 C26,12 74,12 72,28" fill="${haar}" ${st}/><path d="M32,30 L30,10 L40,20 L50,4 L60,20 L70,10 L68,30Z" fill="#ffd23d" ${st}/><circle cx="50" cy="20" r="3.5" fill="#ff5d8f"/><path d="M34,16 L36,24" stroke="#fff6c0" stroke-width="2.5" stroke-linecap="round"/>`;
       koerper = `<path d="M16,104 C16,80 30,72 50,72 C70,72 84,80 84,104Z" fill="#ffb06b" ${st}/><path d="M16,104 C20,90 30,86 34,104" fill="#e85d7a" ${st}/><path d="M84,104 C80,90 70,86 66,104" fill="#e85d7a" ${st}/>`;
       gesichtExtra = `<ellipse cx="50" cy="44" rx="20" ry="3" fill="#fff" opacity=".35"/>`;
       break;
-    case "wolke":
+    case "wolke":   // Die Wolkenwichtel: Wolke
       hinten = `<g fill="#fff" stroke="${TINTE}" stroke-width="2.5"><circle cx="18" cy="70" r="13"/><circle cx="82" cy="70" r="13"/></g>`;
       kopfDeko = `<g fill="#fff" ${st}><circle cx="30" cy="34" r="11"/><circle cx="44" cy="26" r="12"/><circle cx="60" cy="27" r="12"/><circle cx="72" cy="36" r="10"/></g><path d="M38,22 Q42,18 48,19" stroke="#dbeeff" stroke-width="3" fill="none"/>`;
       koerper = `<path d="M16,104 C16,80 30,72 50,72 C70,72 84,80 84,104Z" fill="#bfe3ff" ${st}/>`;
       break;
-    case "raum":
+    case "raum":   // Kapitänin Kometa: Raumhelm
       koerper = `<path d="M14,104 C14,80 30,72 50,72 C70,72 86,80 86,104Z" fill="#f2f4ff" ${st}/><rect x="40" y="84" width="20" height="12" rx="3" fill="#8f9bff" ${st} stroke-width="2"/><circle cx="45" cy="90" r="2" fill="#ffe14d"/><circle cx="55" cy="90" r="2" fill="#ff5d8f"/>`;
       kopfDeko = `<path d="M28,40 C26,22 74,22 72,40 C66,30 34,30 28,40Z" fill="${haar}" ${st}/>`;
       gesichtExtra = `<circle cx="50" cy="52" r="34" fill="#bfe6ff" opacity=".28" stroke="${TINTE}" stroke-width="2.5"/><path d="M28,38 Q34,26 46,22" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".85"/>`;
       break;
-    case "diadem":
+    case "diadem":   // Sternkönigin Sela: Diadem
       hinten = `<path d="M24,46 C14,70 18,92 30,96 L36,52Z" fill="${haar}" ${st}/><path d="M76,46 C86,70 82,92 70,96 L64,52Z" fill="${haar}" ${st}/>`;
       kopfDeko = `<path d="M26,48 C24,26 40,18 50,18 C60,18 76,26 74,48 C66,36 58,32 50,32 C42,32 34,36 26,48Z" fill="${haar}" ${st}/><path d="M32,32 Q50,24 68,32" stroke="#fff3a0" stroke-width="4" fill="none"/><path d="${stern5(50, 20, 8)}" fill="#fff3a0" ${st} stroke-width="2" class="leucht"/>`;
       koerper = `<path d="M16,104 C16,80 30,72 50,72 C70,72 84,80 84,104Z" fill="#b49cff" ${st}/><path d="M50,74 L46,104 M50,74 L54,104" stroke="#fff3a0" stroke-width="2"/><path d="${stern5(30, 92, 3)}" fill="#fff3a0"/><path d="${stern5(70, 88, 3.5)}" fill="#fff3a0"/>`;
@@ -444,9 +479,14 @@ function heldSvg(held, gross, outfit) {   // outfit: Pippas Outfit für eine Vor
 }
 
 // =====================================================
-//  LANDSCHAFTEN
+//  5. Landschaften
 // =====================================================
-const SZENE = {   // je Landschaft: Ferne, Mitte, Boden, Licht
+//  Eine Landschaft besteht aus Schichten, von hinten nach vorn:
+//    Himmel mit Licht (Sonne/Mond) → Wolken → Ferne (blass) → Mitte → Dunst → Vordergrund-Boden mit Deko
+//  Je weiter hinten, desto blasser und bläulicher (so wirkt es tief – "Luftperspektive").
+//
+// Für jede Landschaft: welche Art Ferne, Mitte und Boden sie hat und wie das Licht ist
+const SZENE = {
   blume:    { ferne: "#b9e3c8", mitte: "#8fdc78", boden: ["#7ccf5e", "#5bb648"], licht: "sonne", wolken: true },
   pilz:     { ferne: "#9ccbb0", mitte: "#5fae68", boden: ["#4f9a55", "#3c8045"], licht: "strahlen", wolken: false },
   lolli:    { ferne: "#ffd3ea", mitte: "#ffaad4", boden: ["#ff97c8", "#f57ab5"], licht: "sonne", wolken: true },
@@ -463,6 +503,7 @@ const SZENE = {   // je Landschaft: Ferne, Mitte, Boden, Licht
   laub:     { ferne: "#f0b77a", mitte: "#e2954a", boden: ["#d9863d", "#bf6c2c"], licht: "sonne", wolken: true },
   regenbogen: { ferne: "#e6d8ff", mitte: "#c6f5dc", boden: ["#a8f0c8", "#86e0b4"], licht: "sonne", wolken: true },
 };
+// Die ganze Landschaft Nr. index als SVG
 function landschaftSvg(index) {
   const L = LANDSCHAFTEN[index % LANDSCHAFTEN.length], Z = SZENE[L.deko], r = zufall(index * 131 + 7), id = "l" + (++grafikNr);
   const H = L.himmel;
@@ -503,6 +544,7 @@ function landschaftSvg(index) {
   for (const x of [190 + r() * 60, 750 + r() * 60]) s += deko(L.deko, x, 470 + r() * 30, 1.1 + r() * 0.3, r, 0);
   return `<svg viewBox="0 0 1000 560" preserveAspectRatio="xMidYMax slice">${s}</svg>`;
 }
+// Die blasse Schicht ganz hinten (Berge, Türme, Korallen, ...). r = Zufall mit festem Startwert
 function fernSchicht(art, id, r) {
   const f = `fill="url(#${id}f)"`;
   switch (art) {
@@ -543,6 +585,7 @@ function fernSchicht(art, id, r) {
   }
   return "";
 }
+// Kleinigkeiten auf dem Vordergrund-Boden (Steine, Gras, ...)
 function bodenDetails(art, r) {
   let s = "";
   const farbe = { blume: "#4fa64a", pilz: "#3f8a4a", lolli: "#ff7eb6", kristall: "#7a6fc8", muschel: "#e6b867", schilf: "#5d7a46", turm: "#cfe2f8", lava: "#ff8a3d", tanne: "#c6dff0", stern: "#7f86e0", wabe: "#b9801f", klotz: "#ffffff", koralle: "#ffb3c7", laub: "#e8743a", regenbogen: "#ffffff" }[art];
@@ -560,6 +603,7 @@ function bodenDetails(art, r) {
   }
   return s;
 }
+// Ein Deko-Ding (Blume, Pilz, Lolli, Kristall, ...) an Stelle x, y in Größe g. dunst = blasser (weiter hinten)
 function deko(art, x, y, g, r, dunst) {
   const t = `transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${g.toFixed(2)})"`, k = `stroke="${TINTE}" stroke-width="${dunst ? 0 : 2.5}" stroke-linejoin="round"`;
   const op = dunst ? `opacity="${(1 - dunst).toFixed(2)}"` : "";

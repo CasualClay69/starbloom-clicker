@@ -2,6 +2,13 @@
 // =====================================================
 //  STARBLOOM CLICKER – gezeichnete Icons (ein Stil: gefüllt, 2-px-Kontur in Tinte, Lichtkante oben links)
 //  ICON(name) → SVG-Text. Größe bestimmt das CSS (.ic { width: 1em; height: 1em }).
+//
+//  Aufbau:
+//    ICONS    – Liste aller Bilder. Jedes ist eine kleine Funktion, die eine Nummer (id) bekommt,
+//               damit Farbverläufe von zwei gleichen Icons auf einer Seite sich nicht stören.
+//    ICON()   – baut aus einem Namen das fertige <svg> mit Rahmen 32×32
+//    FLAGGEN  – Landesfahnen für die Sprachwahl
+//  Ein neues Icon: in ICONS einen Eintrag ergänzen (Zeichenfläche 0–32, Kontur in ICON_TINTE).
 // =====================================================
 const ICON_TINTE = "#3b2340";
 let iconNr = 0;
@@ -99,9 +106,13 @@ ICONS.auftrag = id => `<path d="M8 5h13l4 4v18H8z" fill="#fffaf0" stroke="${ICON
 ICONS.buegel = id => `<path d="M16 9.5c0-2.6 4-2.6 4-5.2C20 2.4 18.2 1 16 1s-3.6 1.2-3.8 3" fill="none" stroke="${ICON_TINTE}" stroke-width="2.2" stroke-linecap="round"/>
   <path d="M16 10 L3 22.5c-1.2 1.2-.4 3 1.2 3h23.6c1.6 0 2.4-1.8 1.2-3Z" fill="#ffb3c7" stroke="${ICON_TINTE}" stroke-width="2.2" stroke-linejoin="round"/>
   <path d="M8 21.5h16" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".75"/>`;
+// Fertiges Icon als SVG-Text. Unbekannter Name → leerer Text.
+// klasse – zusätzliche CSS-Klasse (z. B. für eine andere Größe)
 function ICON(name, klasse = "") {
-  const f = ICONS[name]; if (!f) return "";
-  return `<svg class="ic ${klasse}" viewBox="0 0 32 32" aria-hidden="true">${f("ic" + (++iconNr))}</svg>`;
+  const zeichnen = ICONS[name];
+  if (!zeichnen) return "";
+  const eigeneNummer = "ic" + (++iconNr);   // für eindeutige Farbverlauf-Namen
+  return `<svg class="ic ${klasse}" viewBox="0 0 32 32" aria-hidden="true">${zeichnen(eigeneNummer)}</svg>`;
 }
 
 // Landesfahnen für die Sprachwahl (gezeichnet, weil Windows keine Flaggen-Emojis kann)
