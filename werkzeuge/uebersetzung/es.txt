@@ -1,10 +1,10 @@
 0	 Ya tienes la versión más nueva ({0}).
-1	¡Nueva versión!
+1	Sin conexión: inténtalo más tarde.
 2	Estás jugando la versión {0}: ya salió la versión <b>{1}</b>.
 3	Tu progreso se conserva.
-4	Más tarde
-5	Actualizar ahora
-6	Sin conexión: inténtalo más tarde.
+4	¡Nueva versión!
+5	Más tarde
+6	Actualizar ahora
 7	Cargando la nueva versión {0} …
 8	Versión
 9	¡Novedades!
@@ -29,21 +29,21 @@
 28	¡Gracias!
 29	Pippa está pensando algo …
 30	Nueva tarea en
-31	Recompensa
-32	Recoger
-33	Pedir otra tarea (Pippa necesita un momento)
-34	Cambiar
-35	¿Me ayudas? ¡Cada tarea tiene una recompensa!
-36	Llevas 1 tarea hecha.
-37	Llevas {0} tareas hechas.
+31	Recoger
+32	Pedir otra tarea (Pippa necesita un momento)
+33	Cambiar
+34	Recompensa
+35	Llevas 1 tarea hecha.
+36	Llevas {0} tareas hechas.
+37	¿Me ayudas? ¡Cada tarea tiene una recompensa!
 38	Tareas de Pippa
-39	Nivel
-40	Ahora
-41	Aún no aprendido.
-42	Siguiente nivel
-43	¡Totalmente crecido!
-44	Primero aprende «{0}».
-45	Aprender por
+39	Ahora
+40	Aún no aprendido.
+41	Siguiente nivel
+42	¡Totalmente crecido!
+43	Primero aprende «{0}».
+44	Aprender por
+45	Nivel
 46	Estrellores
 47	Árbol
 48	Árbol Estelar
@@ -72,10 +72,10 @@
 71	Lunares
 72	Da zarpazos el doble de seguido
 73	<b>¡Un huevo!</b> Eclosiona tras {0} monstruos.
-74	¡Eclosionó!
-75	¡Hurra! ¡<b>{0}</b> ha nacido!
-76	ayuda con zarpazos
-77	¡Llevar conmigo!
+74	¡Llevar conmigo!
+75	¡Eclosionó!
+76	¡Hurra! ¡<b>{0}</b> ha nacido!
+77	ayuda con zarpazos
 78	Faltan {0} monstruos para que eclosione
 79	¡Un huevo en el nido!
 80	<b>{0}</b> monstruos más y eclosiona.
@@ -89,14 +89,14 @@
 88	cada compañero
 89	daño
 90	el que llevas contigo también da zarpazos
-91	Guardián Jefe
-92	Guardián
+91	Guardián
+92	Guardián Jefe
 93	Variante brillante atrapada {0}×
 94	derrotado {0}×
 95	aún no visto
-96	Zonas
-97	brillo
-98	La siguiente tierra aún no se ha descubierto
+96	La siguiente tierra aún no se ha descubierto
+97	Zonas
+98	brillo
 99	En total
 100	monstruos encontrados
 101	Página
@@ -311,12 +311,12 @@
 310	Entendido
 311	<h2>¡Lo lograste!</h2><p>¡Nuncacolor ha sido derrotado!</p>
 312	<p>Nuncacolor se llevó todos los colores porque estaba muy aburrido.</p><p>Ahora los devuelve, ¡y le encantaría jugar con vosotros!</p>
-313	Gracias a todos los héroes
-314	… y a tus compañeros
+313	… y a tus compañeros
+314	Gracias a todos los héroes
 315	Un juego de
 316	¡Gracias por jugar!
-317	Sig.
-318	Al diploma
+317	Al diploma
+318	Sig.
 319	Diploma
 320	Héroe de Starbloom
 321	Escribe aquí tu nombre
@@ -326,9 +326,9 @@
 325	Fecha
 326	un juego de Stefan R.
 327	La aventura continúa: más allá de la zona 150 hay monstruos, pegatinas y compañeros aún más fuertes.
-328	Tu diploma
-329	Imprimir
-330	Seguir jugando
+328	Imprimir
+329	Seguir jugando
+330	Tu diploma
 331	Álbum de Pegatinas
 332	El armario de Pippa
 333	Final
@@ -557,53 +557,54 @@
 556	Estrellores: aprende nuevos poderes en el Árbol Estelar
 557	Cerrar
 558	<p>Tus héroes viajan a las estrellas y empiezan de nuevo, con <b>{0} Estrellores nuevos</b>.</p><p>Usa los Estrellores en el <b>Árbol Estelar</b> para aprender poderes que duran para siempre. Se pierden el oro, los niveles de héroe y las mejoras.</p>
-559	<p>Llega a la zona {0} para reunir Estrellores.</p>
-560	Cancelar
-561	¡A las estrellas!
-562	Idioma
-563	Sonido
-564	Tutorial
-565	Reiniciar
-566	¿Qué hay de nuevo?
-567	Pantalla completa
-568	Sí / No (F11)
-569	Buscar actualización
-570	Estadísticas
-571	Toques
-572	Monstruos derrotados
-573	Guardianes derrotados
-574	Duendes del tesoro
-575	Oro total
-576	Zona más alta
-577	Viajes estelares
-578	Teclas: 1–5 habilidades · A avance automático · ← → zona
-579	Teclas: 1–5 habilidades · A avance automático · ← → zona · F8 editor de fórmulas
-580	Borrar partida
-581	¿De verdad borrar todo?
+559	Cancelar
+560	¡A las estrellas!
+561	<p>Llega a la zona {0} para reunir Estrellores.</p>
+562	Pantalla completa
+563	Sí / No (F11)
+564	Buscar actualización
+565	Teclas: 1–5 habilidades · A avance automático · ← → zona
+566	Teclas: 1–5 habilidades · A avance automático · ← → zona · F8 editor de fórmulas
+567	Idioma
+568	Sonido
+569	Tutorial
+570	Reiniciar
+571	¿Qué hay de nuevo?
+572	Estadísticas
+573	Toques
+574	Monstruos derrotados
+575	Guardianes derrotados
+576	Duendes del tesoro
+577	Oro total
+578	Zona más alta
+579	Viajes estelares
+580	¿De verdad borrar todo?
+581	Borrar partida
 582	Salir del juego
 583	¡Bienvenido de nuevo!
 584	<p>En {0} tus héroes derrotaron a <b>{1} monstruos</b> y reunieron <b>{2} {3}</b>.</p>
 585	¡Genial!
-586	El armario de Pippa: 12 sombreros y atuendos, desde una corona de flores hasta un gorro arcoíris. Se desbloquean al cumplir metas del juego.
-587	Toca la imagen de Pippa en la lista de héroes para cambiarle el atuendo.
-588	Nueva fila de pegatinas «Desfile de moda».
-589	Camino al 100 %: el anillo de arriba muestra tu progreso total. Tócalo para ver qué falta en pegatinas, libro de monstruos, compañeros, Árbol Estelar y zonas.
-590	Starbloom ya habla 6 idiomas: alemán, inglés, chino, ruso, español y portugués.
-591	Elige tu idioma en las opciones con una bandera.
-592	Monstruos brillantes: muy de vez en cuando un monstruo brilla. Suelta mucho oro y añade un sello brillante al libro de monstruos.
-593	Nueva fila de pegatinas «Caza Brillante».
-594	Lee todas las noticias en las opciones.
-595	Las actualizaciones ahora se cargan solas al iniciar el juego.
-596	El tablón de Pippa ahora cuelga junto al nombre de la zona y ya no tapa a tu compañero.
-597	Tareas de Pippa: su tablón tiene tres pequeños encargos, con oro, Estrellores o un huevo calentito como recompensa.
-598	Nueva fila de pegatinas «Ayudante de Pippa».
-599	El gran final: Nuncacolor te espera en la zona 150.
-600	Créditos y un diploma de «Héroe de Starbloom» con tu nombre.
-601	Nueva fila de pegatinas «Rescate de Colores».
-602	Compañeros: los guardianes a veces sueltan un huevo. Haz nacer 12 animales que luchan contigo.
-603	App para iPhone: la barra superior ya no se ve borrosa.
-604	Tocar ya no selecciona texto.
-605	Teléfono: ya no se hace zoom al tocar rápido.
-606	Teléfono: la barra superior ya no queda bajo la barra de estado.
-607	¡Ya llegó Starbloom Clicker! 14 héroes, 15 tierras, el Árbol Estelar, el álbum de pegatinas y el libro de monstruos.
-608	Se puede jugar en el teléfono (en vertical) y como app en la pantalla de inicio.
+586	Todo ordenado: el código del programa ahora es más fácil de leer. El juego sigue exactamente igual.
+587	El armario de Pippa: 12 sombreros y atuendos, desde una corona de flores hasta un gorro arcoíris. Se desbloquean al cumplir metas del juego.
+588	Toca la imagen de Pippa en la lista de héroes para cambiarle el atuendo.
+589	Nueva fila de pegatinas «Desfile de moda».
+590	Camino al 100 %: el anillo de arriba muestra tu progreso total. Tócalo para ver qué falta en pegatinas, libro de monstruos, compañeros, Árbol Estelar y zonas.
+591	Starbloom ya habla 6 idiomas: alemán, inglés, chino, ruso, español y portugués.
+592	Elige tu idioma en las opciones con una bandera.
+593	Monstruos brillantes: muy de vez en cuando un monstruo brilla. Suelta mucho oro y añade un sello brillante al libro de monstruos.
+594	Nueva fila de pegatinas «Caza Brillante».
+595	Lee todas las noticias en las opciones.
+596	Las actualizaciones ahora se cargan solas al iniciar el juego.
+597	El tablón de Pippa ahora cuelga junto al nombre de la zona y ya no tapa a tu compañero.
+598	Tareas de Pippa: su tablón tiene tres pequeños encargos, con oro, Estrellores o un huevo calentito como recompensa.
+599	Nueva fila de pegatinas «Ayudante de Pippa».
+600	El gran final: Nuncacolor te espera en la zona 150.
+601	Créditos y un diploma de «Héroe de Starbloom» con tu nombre.
+602	Nueva fila de pegatinas «Rescate de Colores».
+603	Compañeros: los guardianes a veces sueltan un huevo. Haz nacer 12 animales que luchan contigo.
+604	App para iPhone: la barra superior ya no se ve borrosa.
+605	Tocar ya no selecciona texto.
+606	Teléfono: ya no se hace zoom al tocar rápido.
+607	Teléfono: la barra superior ya no queda bajo la barra de estado.
+608	¡Ya llegó Starbloom Clicker! 14 héroes, 15 tierras, el Árbol Estelar, el álbum de pegatinas y el libro de monstruos.
+609	Se puede jugar en el teléfono (en vertical) y como app en la pantalla de inicio.

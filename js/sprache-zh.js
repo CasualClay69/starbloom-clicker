@@ -613,4 +613,5 @@ const SPRACHE_ZH = {
   "Pippa's wardrobe: 12 hats and outfits – from a flower crown to a rainbow beanie. You unlock them by reaching game goals.": "Pippa的衣柜：12顶帽子和套装——从花冠到彩虹毛线帽。达成游戏目标即可解锁。",
   "Tap Pippa's picture in the hero list to change her outfit.": "在英雄列表中点一下Pippa的头像，就能给她换装。",
   "New sticker row “Fashion Show”.": "新贴纸系列“时装秀”。",
+  "Tidied up: the program code is now easier to read. The game stays exactly the same.": "整理完毕：程序代码现在更容易阅读了。游戏内容完全不变。",
 };

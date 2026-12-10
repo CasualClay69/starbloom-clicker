@@ -613,4 +613,5 @@ const SPRACHE_RU = {
   "Pippa's wardrobe: 12 hats and outfits – from a flower crown to a rainbow beanie. You unlock them by reaching game goals.": "Гардероб Пиппы: 12 шляпок и нарядов – от венка из цветов до радужной шапочки. Они открываются за игровые цели.",
   "Tap Pippa's picture in the hero list to change her outfit.": "Нажми на портрет Пиппы в списке героев, чтобы переодеть её.",
   "New sticker row “Fashion Show”.": "Новый ряд наклеек «Показ мод».",
+  "Tidied up: the program code is now easier to read. The game stays exactly the same.": "Наведён порядок: программный код теперь легче читать. Игра осталась точно такой же.",
 };

@@ -2,13 +2,16 @@
 //  VERSION – bei jeder Änderung hochzählen (sonst bekommen Spieler die neuen Dateien nicht).
 //  Neue Version: APP_VERSION, APP_NEU, APP_NEU_EN ändern UND oben in VERSIONEN einen Eintrag ergänzen.
 // =====================================================
-const APP_VERSION = "2.0";
+const APP_VERSION = "2.1";
 // Kurz, was neu ist (steht im Update-Fenster älterer Versionen). Keine Anführungszeichen im Text.
-const APP_NEU = "Neu: Pippas Kleiderschrank! 12 Hüte und Outfits zum Freischalten – tippe auf Pippas Bild.";
-const APP_NEU_EN = "New: Pippa's wardrobe! 12 hats and outfits to unlock – tap Pippa's picture.";
+const APP_NEU = "Aufgeräumt: Der Programmcode ist jetzt leichter zu lesen. Das Spiel bleibt genau gleich.";
+const APP_NEU_EN = "Tidied up: the program code is now easier to read. The game stays exactly the same.";
 
 // Alle Versionen, die neueste zuerst (Optionen → Neuigkeiten)
 const VERSIONEN = [
+  { v: "2.1", datum: "2026-12-10",
+    de: ["Aufgeräumt: Der Programmcode ist jetzt leichter zu lesen. Das Spiel bleibt genau gleich."],
+    en: ["Tidied up: the program code is now easier to read. The game stays exactly the same."] },
   { v: "2.0", datum: "2026-12-09",
     de: ["Pippas Kleiderschrank: 12 Hüte und Outfits – vom Blumenkranz bis zur Regenbogen-Mütze. Du schaltest sie durch Spielziele frei.", "Tippe auf Pippas Bild in der Heldenliste, um sie umzuziehen.", "Neue Sticker-Reihe „Modenschau“."],
     en: ["Pippa's wardrobe: 12 hats and outfits – from a flower crown to a rainbow beanie. You unlock them by reaching game goals.", "Tap Pippa's picture in the hero list to change her outfit.", "New sticker row “Fashion Show”."] },

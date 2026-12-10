@@ -613,4 +613,5 @@ const SPRACHE_ES = {
   "Pippa's wardrobe: 12 hats and outfits – from a flower crown to a rainbow beanie. You unlock them by reaching game goals.": "El armario de Pippa: 12 sombreros y atuendos, desde una corona de flores hasta un gorro arcoíris. Se desbloquean al cumplir metas del juego.",
   "Tap Pippa's picture in the hero list to change her outfit.": "Toca la imagen de Pippa en la lista de héroes para cambiarle el atuendo.",
   "New sticker row “Fashion Show”.": "Nueva fila de pegatinas «Desfile de moda».",
+  "Tidied up: the program code is now easier to read. The game stays exactly the same.": "Todo ordenado: el código del programa ahora es más fácil de leer. El juego sigue exactamente igual.",
 };
