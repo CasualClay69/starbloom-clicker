@@ -27,7 +27,7 @@ let geloescht = false;
   begleiter.aufbauen();
   auftraege.aufbauen();
   kleider.aufbauen();
-  winterfest.aufbauen();
+  bluetenregen.aufbauen();
   fortschritt.aufbauen();
   if (typeof dev !== "undefined") dev.aufbauen();   // in der Steam-Fassung fehlt dev.js ganz
 

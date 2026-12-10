@@ -42,8 +42,6 @@ function neuerStand(alt) {
     name: bleibt("name", ""),                 // Name für die Urkunde
     kleider: bleibt("kleider", null),         // Pippas Kleiderschrank
     auftraege: bleibt("auftraege", null),     // Pippas Aufträge
-    winter: bleibt("winter", null),           // Winterfest: gesammelte Geschenke (js/winter.js)
-    winterTest: bleibt("winterTest", undefined),   // nur Dev-Menü: Winterfest erzwingen
     ton: bleibt("ton", true),                 // Töne an/aus
     einf: bleibt("einf", {}),                 // erledigte Schritte der Einführung
     einfBasis: bleibt("einfBasis", {}),       // Zählerstände beim Neustart der Einführung
@@ -96,6 +94,10 @@ let BAUM = baumWerte({}, STERNENBAUM);
 function baumAuffrischen() {
   BAUM = baumWerte(S.baum, STERNENBAUM);
   setzeKostenMal(BAUM.kosten);   // Rabatt auf Heldenpreise
+}
+// Wie viele Monster man in einem Gebiet besiegen muss (8, mit Siebenmeilenstiefeln weniger, mindestens 1)
+function gebietsMonster() {
+  return Math.max(1, REGEL.monsterProGebiet - BAUM.monster);
 }
 function baumStufe(id) {
   return (S.baum && S.baum[id]) || 0;
@@ -216,28 +218,25 @@ function neuesMonster() {
   const li = landschaftVon(z) % LANDSCHAFTEN.length;   // nach der letzten Landschaft geht es von vorne los
   const land = LANDSCHAFTEN[li];
 
-  // Seltene Sorten (nie bei Wächtern): Schatzwichtel (viel Gold), Glitzer-Monster (funkelnde Variante)
-  // und im Dezember/Januar das Schneemännchen (bringt ein Geschenk, js/winter.js)
+  // Seltene Sorten (nie bei Wächtern): Schatzwichtel (viel Gold) und Glitzer-Monster (funkelnde Variante)
   const schatz = !boss && Math.random() < REGEL.schatzChance + BAUM.schatz + begleiterBonus("schatz");
-  const winter = !schatz && winterMonsterWuerfeln(boss);
   const art = ober ? "boss" : boss ? "wache" : Math.floor(Math.random() * land.monster.length);
-  const glitzer = !boss && !schatz && !winter && Math.random() < REGEL.glitzerChance;
+  const glitzer = !boss && !schatz && Math.random() < REGEL.glitzerChance;
 
   // Name
   let name;
   if (schatz) name = T("Schatzwichtel", "Treasure Sprite");
-  else if (winter) name = T("Schneemännchen", "Little Snowman");
   else if (art === "boss") name = N({ de: land.boss[0], en: land.boss[1] });
   else if (art === "wache") name = N({ de: land.wache[0], en: land.wache[1] });
   else name = N({ de: land.monster[art][0], en: land.monster[art][1] });
   if (glitzer) name = T(`Glitzer-${name}`, E`Glitter ${name}`);
 
   // Der Schatzwichtel sieht jedes Mal anders aus
-  const bild = schatz || winter ? Math.floor(Math.random() * 1e9) : artBild(li, art);
+  const bild = schatz ? Math.floor(Math.random() * 1e9) : artBild(li, art);
   const leben = monsterLeben(z);
 
   M = {
-    z, boss, ober, schatz, glitzer, winter, li, art, bild, name,
+    z, boss, ober, schatz, glitzer, li, art, bild, name,
     leben, max: leben,
     bossEnde: boss ? Date.now() + bossZeit() * 1000 : 0,   // bis wann man den Wächter besiegen muss
     tot: false,
@@ -266,11 +265,10 @@ function besiegt() {
   if (M.boss) S.stat.bosse++;
   if (M.schatz) S.stat.schaetze++;
 
-  // Sammelbuch (das Schneemännchen ist ein Winter-Extra: kein Eintrag, dafür ein Geschenk)
+  // Sammelbuch
   const schluessel = M.schatz ? "schatz" : buchSchluessel(M.li, M.art);
   S.stat.buch = S.stat.buch || {};
-  if (M.winter) winterfest.besiegt();
-  else S.stat.buch[schluessel] = (S.stat.buch[schluessel] || 0) + 1;
+  S.stat.buch[schluessel] = (S.stat.buch[schluessel] || 0) + 1;
   if (M.glitzer) {
     S.stat.glitzer = (S.stat.glitzer || 0) + 1;
     S.stat.buch[schluessel + "-g"] = (S.stat.buch[schluessel + "-g"] || 0) + 1;
@@ -291,8 +289,8 @@ function besiegt() {
 
   // Im höchsten Gebiet zählen die Monster: nach 8 (oder einem Wächter) geht das nächste Gebiet auf
   if (S.zone === S.hoechste) {
-    S.kills = M.boss ? REGEL.monsterProGebiet : S.kills + 1;
-    if (S.kills >= REGEL.monsterProGebiet) {
+    S.kills = M.boss ? gebietsMonster() : S.kills + 1;
+    if (S.kills >= gebietsMonster()) {
       S.hoechste++;
       S.rekord = Math.max(S.rekord, S.hoechste);
       S.stat.gebieteFrei = (S.stat.gebieteFrei || 0) + 1;
@@ -321,7 +319,7 @@ function wechsleZone(z) {
   if (z < 1 || z > S.hoechste) return;
   const andereLandschaft = landschaftVon(z) !== landschaftVon(S.zone);
   S.zone = z;
-  S.kills = z < S.hoechste ? REGEL.monsterProGebiet : 0;   // alte Gebiete gelten als geschafft
+  S.kills = z < S.hoechste ? gebietsMonster() : 0;   // alte Gebiete gelten als geschafft
   if (andereLandschaft) ui.landschaft();
   neuesMonster();
   ui.zonen();
@@ -596,6 +594,9 @@ function laden() {
     // Spielstände aus älteren Versionen nachrüsten
     if (S.stat.nimmerbunt === undefined) S.stat.nimmerbunt = (S.stat.buch && S.stat.buch["14-boss"]) || 0;   // vor Version 1.5
     if (S.stat.bluetenGesamt === undefined) S.stat.bluetenGesamt = S.blueten;
+    delete S.winter;       // Winterfest (nur in Version 2.3) gibt es nicht mehr
+    delete S.winterTest;
+    if (S.kleider && S.kleider.an === "winter") S.kleider.an = "koch";   // Winter-Outfit → zurück zur Bäckerin
 
     baumAuffrischen();
     return true;

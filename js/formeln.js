@@ -225,7 +225,7 @@ const BAUM_MAL = ["alle", "held", "klick", "gold", "kosten", "abklingen", "ernte
 // Aus den gelernten Stufen (baum = { herz: 3, ... }) alle Wirkungen des Sternenbaums ausrechnen.
 // Ergebnis z. B. { gold: 1.3, krit: 0.05, ... } – 1 bzw. 0 heißt "keine Wirkung".
 function baumWerte(baum, liste) {
-  const werte = { alle: 1, held: 1, klick: 1, gold: 1, kosten: 1, abklingen: 1, ernte: 1, krit: 0, schatz: 0, bossZeit: 0, dauer: 0 };
+  const werte = { alle: 1, held: 1, klick: 1, gold: 1, kosten: 1, abklingen: 1, ernte: 1, krit: 0, schatz: 0, bossZeit: 0, dauer: 0, monster: 0 };
   for (const knoten of liste) {
     const stufe = (baum && baum[knoten.id]) || 0;
     if (!stufe) continue;

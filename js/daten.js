@@ -173,6 +173,8 @@ const STERNENBAUM = [
     de: "Wichtelduft", en: "Sprite Scent", textDe: w => `+${w} % Chance auf Schatzwichtel`, textEn: w => E`+${w}% treasure sprite chance` },
   { id: "ernte", art: "ernte", rechnung: "plus", wert: 0.1, max: 5, basis: 8, wachstum: 1.6, x: 86, y: 16, icon: "reise", ast: "gold", vor: "wichtel",
     de: "Blütenernte", en: "Bloom Harvest", textDe: w => `+${w} % Sternblüten bei der Sternenreise`, textEn: w => E`+${w}% Starblooms per star journey` },
+  { id: "stiefel", art: "monster", rechnung: "plus", wert: 1, max: 3, basis: 10, wachstum: 2.5, x: 68, y: 14, icon: "flagge", ast: "gold", vor: "rabatt",
+    de: "Siebenmeilenstiefel", en: "Seven-League Boots", textDe: w => `${w} Monster weniger pro Gebiet`, textEn: w => E`${w} fewer monsters per zone` },
 ];
 
 // Für Node (Simulation): diese Listen bereitstellen

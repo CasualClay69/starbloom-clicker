@@ -24,13 +24,13 @@ pruefe("Blüten allein geben keinen Schaden", await ev(`gesamtDps() / stickerFak
 await ev(`S.blueten -= 1000; true`);
 // Baum öffnen und kaufen
 await ev(`$("knopfBaum").click(); true`); await schlaf(600);
-pruefe("Fenster mit 12 Knoten", await ev(`document.querySelectorAll(".baumKnoten").length === 12`));
-pruefe("Nur Sternenherz offen", await ev(`document.querySelectorAll(".baumKnoten.zu").length === 11`));
+pruefe("Fenster mit allen Knoten", await ev(`document.querySelectorAll(".baumKnoten").length === STERNENBAUM.length`));
+pruefe("Nur Sternenherz offen", await ev(`document.querySelectorAll(".baumKnoten.zu").length === STERNENBAUM.length - 1`));
 await bild(`werkzeuge/bilder/${sprache}-baum-2-leer.png`);
 await ev(`$("baumKauf").click(); true`); await schlaf(500);
 pruefe("Sternenherz Stufe 1, Blüten abgezogen", await ev(`baumStufe("herz") === 1 && S.blueten === ${neu} - 1`));
 pruefe("Schaden ×1,5", Math.abs(await ev(`gesamtDps() / stickerFaktor()`) / dps0 - 1.5) < 0.001);
-pruefe("Nachfolger jetzt offen", await ev(`document.querySelectorAll(".baumKnoten.zu").length === 8`));
+pruefe("Nachfolger jetzt offen", await ev(`document.querySelectorAll(".baumKnoten.zu").length === STERNENBAUM.filter(k => k.id !== "herz" && k.vor !== "herz").length`));
 pruefe("Einführungsschritt erledigt", await ev(`S.einf.baum === true`));
 // Rabatt wirkt auf Preise
 const p0 = await ev(`heldKosten(HELDEN[1], 0)`);

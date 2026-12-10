@@ -86,7 +86,7 @@ while (t < stundenMax * 3600) {
   }
   const k = 1 / (F.monsterLeben(zone) / d + 0.26), g = k * F.monsterGold(zone) * (1 + (R.schatzChance + B.schatz) * (R.schatzGold - 1)) * wert("gold") * B.gold;
   kills += k; st.kills += k; monsterBesiegt(k); gold += g; st.gold += g; st.klicks += klicks;
-  if (kills >= R.monsterProGebiet) { const z2 = zone + 1; if (!F.istBoss(z2) || F.monsterLeben(z2) / schaden() <= R.bossZeit + B.bossZeit) weiter(z2); }
+  if (kills >= R.monsterProGebiet - B.monster) { const z2 = zone + 1; if (!F.istBoss(z2) || F.monsterLeben(z2) / schaden() <= R.bossZeit + B.bossZeit) weiter(z2); }
   t += 1; kaufen();
   // Pippas Aufträge: etwa AUFTRAEGE pro Stunde, gut ein Drittel davon bringt Sternblüten (Anteil wie in js/auftraege.js)
   if (rekord > R.staubAb && Math.floor(t / 3600 * AUFTRAEGE * 0.38) > auftragBlueten) {
