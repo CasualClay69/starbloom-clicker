@@ -2,16 +2,19 @@
 //  VERSION – bei jeder Änderung hochzählen (sonst bekommen Spieler die neuen Dateien nicht).
 //  Neue Version: APP_VERSION, APP_NEU, APP_NEU_EN ändern UND oben in VERSIONEN einen Eintrag ergänzen.
 // =====================================================
-const APP_VERSION = "2.8";
+const APP_VERSION = "2.9";
 // Kurz, was neu ist (steht im Update-Fenster älterer Versionen). Keine Anführungszeichen im Text.
 const APP_NEU = "Neu: Sternbilder! Jeder Oberwächter schenkt dir ein Sternbild zum Nachzeichnen.";
 const APP_NEU_EN = "New: Constellations! Every head guardian gives you a constellation to trace.";
 
 // Alle Versionen, die neueste zuerst (Optionen → Neuigkeiten)
 const VERSIONEN = [
+  { v: "2.9", datum: "2026-12-10",
+    de: ["Gebietsname: Der erste und letzte Buchstabe hat wieder einen vollen Rand, und lange Namen werden nicht mehr von Brett oder Kiste verdeckt.", "Die Sprach-Knöpfe sehen in beiden Farb-Versionen gleich aus.", "Sticker „Fleißige Finger“: jetzt 5.000 und 12.000 Klicks statt 10.000 und 50.000 – gut in 10 Stunden schaffbar."],
+    en: ["Zone name: the first and last letter have a full outline again, and long names are no longer hidden by the board or the box.", "The language buttons look the same in both color versions.", "Stickers “Busy Fingers”: now 5,000 and 12,000 clicks instead of 10,000 and 50,000 – easy to reach in 10 hours."] },
   { v: "2.8", datum: "2026-12-10",
-    de: ["Neu in den Optionen: Mädchen-Version (rosa) oder Jungen-Version (blau). Rahmen, Knöpfe, Hintergrund und Logo bekommen die gewählte Farbe."],
-    en: ["New in the options: girl version (pink) or boy version (blue). Frames, buttons, background and logo get the chosen color."] },
+    de: ["Neu in den Optionen: Rosa-Version oder Blau-Version. Rahmen, Knöpfe, Hintergrund und Logo bekommen die gewählte Farbe."],
+    en: ["New in the options: pink version or blue version. Frames, buttons, background and logo get the chosen color."] },
   { v: "2.7", datum: "2026-12-10",
     de: ["Siebenmeilenstiefel im Sternenbaum: jetzt 7 Stufen. Auf der letzten Stufe reicht 1 Monster pro Gebiet."],
     en: ["Seven-League Boots in the Star Tree: now 7 levels. At the last level 1 monster per zone is enough."] },

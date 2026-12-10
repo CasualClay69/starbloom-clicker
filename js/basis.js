@@ -113,7 +113,7 @@ function E(teile, ...werte) {
   return text;
 }
 
-// Farbstil: "rosa" (Mädchen-Version, Grundstil) oder "blau" (Jungen-Version).
+// Farbstil: "rosa" (Rosa-Version, Grundstil) oder "blau" (Blau-Version).
 // Wird wie die Sprache im Browser gemerkt (nicht im Spielstand) und sofort angewendet.
 const SPEICHER_STIL = "starbloom-stil";
 function aktuellerStil() {

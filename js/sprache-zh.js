@@ -685,7 +685,10 @@ const SPRACHE_ZH = {
   "New sticker row “Night Sky” and a new area in the Path to 100 %.": "新的贴纸系列“夜空”，以及“通往 100%”中的新区域。",
   "Seven-League Boots in the Star Tree: now 7 levels. At the last level 1 monster per zone is enough.": "星之树中的七里靴：现在有 7 级。到最后一级时，每个区域只需打败 1 个怪物。",
   "Colors": "颜色",
-  "Girl version": "女孩版",
-  "Boy version": "男孩版",
-  "New in the options: girl version (pink) or boy version (blue). Frames, buttons, background and logo get the chosen color.": "选项中的新内容：女孩版（粉色）或男孩版（蓝色）。边框、按钮、背景和标志都会变成你选的颜色。",
+  "Pink version": "粉色版",
+  "Blue version": "蓝色版",
+  "New in the options: pink version or blue version. Frames, buttons, background and logo get the chosen color.": "选项中的新内容：粉色版或蓝色版。边框、按钮、背景和标志都会变成你选的颜色。",
+  "Zone name: the first and last letter have a full outline again, and long names are no longer hidden by the board or the box.": "区域名称：第一个和最后一个字的描边又完整了，长名称也不会再被告示板或礼物箱挡住。",
+  "The language buttons look the same in both color versions.": "语言按钮在两种颜色版本中看起来一样了。",
+  "Stickers “Busy Fingers”: now 5,000 and 12,000 clicks instead of 10,000 and 50,000 – easy to reach in 10 hours.": "“勤劳的手指”贴纸：现在是 5,000 和 12,000 次点击，而不是 10,000 和 50,000 次——10 小时内轻松完成。",
 };

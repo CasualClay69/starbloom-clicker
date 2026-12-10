@@ -685,7 +685,10 @@ const SPRACHE_PT = {
   "New sticker row “Night Sky” and a new area in the Path to 100 %.": "Nova fila de autocolantes «Céu noturno» e uma nova área no Caminho para 100 %.",
   "Seven-League Boots in the Star Tree: now 7 levels. At the last level 1 monster per zone is enough.": "Botas de sete léguas na Árvore Estelar: agora 7 níveis. No último nível basta 1 monstro por zona.",
   "Colors": "Cores",
-  "Girl version": "Versão para meninas",
-  "Boy version": "Versão para meninos",
-  "New in the options: girl version (pink) or boy version (blue). Frames, buttons, background and logo get the chosen color.": "Novo nas opções: versão para meninas (rosa) ou para meninos (azul). Molduras, botões, fundo e logótipo ficam com a cor escolhida.",
+  "Pink version": "Versão rosa",
+  "Blue version": "Versão azul",
+  "New in the options: pink version or blue version. Frames, buttons, background and logo get the chosen color.": "Novo nas opções: versão rosa ou versão azul. Molduras, botões, fundo e logótipo ficam com a cor escolhida.",
+  "Zone name: the first and last letter have a full outline again, and long names are no longer hidden by the board or the box.": "Nome da zona: a primeira e a última letra voltam a ter o contorno completo, e os nomes longos já não ficam tapados pelo quadro ou pela caixa.",
+  "The language buttons look the same in both color versions.": "Os botões de idioma têm o mesmo aspeto nas duas versões de cor.",
+  "Stickers “Busy Fingers”: now 5,000 and 12,000 clicks instead of 10,000 and 50,000 – easy to reach in 10 hours.": "Autocolantes «Dedos Ocupados»: agora 5.000 e 12.000 toques em vez de 10.000 e 50.000 – fáceis de alcançar em 10 horas.",
 };

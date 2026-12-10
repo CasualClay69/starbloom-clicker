@@ -255,7 +255,7 @@ const fortschritt = (() => {
   function ring(p, groesse) {
     const radius = 15;
     const umfang = 2 * Math.PI * radius;
-    const farbe = p >= 100 ? "#74d66c" : "var(--rosa)";   // grün wenn fertig, sonst rosa (bzw. blau im Jungen-Stil)
+    const farbe = p >= 100 ? "#74d66c" : "var(--rosa)";   // grün wenn fertig, sonst rosa (bzw. blau in der Blau-Version)
     // Der Trick: ein gestrichelter Kreis, dessen erster Strich genau p Prozent vom Umfang lang ist
     const strich = (umfang * p / 100).toFixed(2);
 

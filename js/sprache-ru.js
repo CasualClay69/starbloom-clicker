@@ -685,7 +685,10 @@ const SPRACHE_RU = {
   "New sticker row “Night Sky” and a new area in the Path to 100 %.": "Новый ряд наклеек «Ночное небо» и новый раздел в «Пути к 100 %».",
   "Seven-League Boots in the Star Tree: now 7 levels. At the last level 1 monster per zone is enough.": "Семимильные сапоги в Звёздном дереве: теперь 7 уровней. На последнем уровне хватит 1 монстра на зону.",
   "Colors": "Цвета",
-  "Girl version": "Версия для девочек",
-  "Boy version": "Версия для мальчиков",
-  "New in the options: girl version (pink) or boy version (blue). Frames, buttons, background and logo get the chosen color.": "Новое в настройках: версия для девочек (розовая) или для мальчиков (синяя). Рамки, кнопки, фон и логотип получают выбранный цвет.",
+  "Pink version": "Розовая версия",
+  "Blue version": "Синяя версия",
+  "New in the options: pink version or blue version. Frames, buttons, background and logo get the chosen color.": "Новое в настройках: розовая или синяя версия. Рамки, кнопки, фон и логотип получают выбранный цвет.",
+  "Zone name: the first and last letter have a full outline again, and long names are no longer hidden by the board or the box.": "Название зоны: у первой и последней буквы снова полная обводка, а длинные названия больше не закрываются доской или коробкой.",
+  "The language buttons look the same in both color versions.": "Кнопки выбора языка выглядят одинаково в обеих цветовых версиях.",
+  "Stickers “Busy Fingers”: now 5,000 and 12,000 clicks instead of 10,000 and 50,000 – easy to reach in 10 hours.": "Наклейки «Быстрые пальчики»: теперь 5 000 и 12 000 нажатий вместо 10 000 и 50 000 – легко успеть за 10 часов.",
 };

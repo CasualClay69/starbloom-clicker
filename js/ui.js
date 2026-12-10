@@ -371,7 +371,7 @@ const ui = (() => {
     $("zoneVor").disabled = S.zone >= S.hoechste;
     $("vorwaerts").classList.toggle("an", S.vorwaerts);
     $("vorwaerts").innerHTML = ICON(S.vorwaerts ? "vor" : "pause");
-    $("gebietName").textContent = `${N(LANDSCHAFTEN[landschaftVon(S.zone) % LANDSCHAFTEN.length])} · ${T("Gebiet", "Zone")} ${S.zone}`;
+    $("gebietName").innerHTML = `<span>${N(LANDSCHAFTEN[landschaftVon(S.zone) % LANDSCHAFTEN.length])} ·</span> <span>${T("Gebiet", "Zone")} ${S.zone}</span>`;
   }
 
   // Hintergrund und fliegende Teilchen (Blüten, Sporen, Schnee, ...) – nur beim Landschaftswechsel neu
@@ -737,14 +737,14 @@ const ui = (() => {
       : T("Tasten: 1–5 Fähigkeiten · A automatisch weiter · ← → Gebiet · F8 Formel-Editor", "Keys: 1–5 skills · A auto-advance · ← → zone · F8 formula editor");
     const tastenF11 = DESKTOP ? " · F11 " + T("Vollbild", "Fullscreen") : "";
 
-    // Farbstil: Mädchen-Version (rosa) oder Jungen-Version (blau)
+    // Farbstil: Rosa-Version oder Blau-Version
     const stil = aktuellerStil();
     const stilKnopf = (id, text) =>
       `<button type="button" class="stilKnopf ${id}${stil === id ? " aktiv" : ""}" data-stil="${id}" aria-pressed="${stil === id}" onclick="setzeStil('${id}')"><i></i>${text}</button>`;
 
     const inhalt = `<div class="optSprache"><span>${T("Sprache", "Language")}</span>
         <div class="sprachWahl" role="group" aria-label="Language / Sprache / 语言 / Язык / Idioma">${flaggen}</div></div>
-      <div class="stilWahl" role="group" aria-label="${T("Farben", "Colors")}">${stilKnopf("rosa", T("Mädchen-Version", "Girl version"))}${stilKnopf("blau", T("Jungen-Version", "Boy version"))}</div>
+      <div class="stilWahl" role="group" aria-label="${T("Farben", "Colors")}">${stilKnopf("rosa", T("Rosa-Version", "Pink version"))}${stilKnopf("blau", T("Blau-Version", "Blue version"))}</div>
       <div class="optZeile"><span>${T("Töne", "Sound")}</span><button class="knopf klein rund" id="tonKnopf">${ICON(S.ton ? "ton" : "stumm")}</button></div>
       <div class="optZeile"><span>${T("Einführung", "Tutorial")}</span><button class="knopf klein" id="einfKnopf">${T("Neu starten", "Restart")}</button></div>
       ${urkundeZeile}

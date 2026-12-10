@@ -1,4 +1,4 @@
-// Farbstil (Mädchen-/Jungen-Version): node werkzeuge/stil-test.mjs [de|en] [handy] → Bilder werkzeuge/bilder/stil-*.png
+// Farbstil (Rosa-/Blau-Version): node werkzeuge/stil-test.mjs [de|en] [handy] → Bilder werkzeuge/bilder/stil-*.png
 import fs from "node:fs";
 import { starte, schlaf } from "./browser.mjs";
 const sprache = process.argv[2] || "de", handy = process.argv.includes("handy");

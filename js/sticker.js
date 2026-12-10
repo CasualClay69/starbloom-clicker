@@ -29,7 +29,7 @@ const STICKER_REIHEN = [
   { id: "klicks", icon: "faust", farbe: "#ffd9b8", wert: () => S.stat.klicks,
     de: "Fleißige Finger", en: "Busy Fingers", textDe: n => `Tippe ${zahl(n)}-mal`, textEn: n => E`Tap ${zahl(n)} times`,
     stufen: [[100, "Tipp-Tapp", "Tip-Tap"], [1000, "Trommelwirbel", "Drumroll"],
-      [10000, "Blitzfinger", "Lightning Finger"], [50000, "Fingerweltmeister", "Finger Champion"]] },
+      [5000, "Blitzfinger", "Lightning Finger"], [12000, "Fingerweltmeister", "Finger Champion"]] },
   { id: "waechter", icon: "krone", farbe: "#fff0a0", wert: () => S.stat.bosse,
     de: "Wächter-Bezwinger", en: "Guardian Breaker", textDe: n => `Besiege ${zahl(n)} Wächter`, textEn: n => E`Defeat ${zahl(n)} guardians`,
     stufen: [[1, "Krone ab!", "Crown Off!"], [10, "Königsjäger", "Royal Hunter"], [25, "Schlossstürmer", "Castle Raider"],
