@@ -36,6 +36,7 @@ const DATEIEN = [
   "js/ende.js",
   "js/auftraege.js",
   "js/bluetenregen.js",
+  "js/kiste.js",
   "js/kleider.js",
   "js/fortschritt.js",
   "js/dev.js",

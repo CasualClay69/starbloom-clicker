@@ -397,6 +397,11 @@ function heldSvg(held, gross, outfit) {
         <g clip-path="url(#${id}r)">${["#ff6b6b", "#ffb347", "#ffe14d", "#74d66c", "#6fb7ff", "#b9a2ff"].map((f, i) => `<rect x="10" y="${6 + i * 6}" width="80" height="6.5" fill="${f}"/>`).join("")}</g>
         <path d="M22,40 C20,8 80,8 78,40Z" fill="none" ${st}/><rect x="20" y="35" width="60" height="8" rx="4" fill="#fff" ${st}/><circle cx="50" cy="8" r="6" fill="#fff" ${st}/>`;
       break;
+    case "paket":   // Pippa-Outfit: Geschenk-Hut (aus der 7. Geschenkkiste, js/kiste.js)
+      hinten = pippaZoepfe(haar, st);
+      kopfDeko = `<rect x="32" y="14" width="36" height="24" rx="3" fill="#ff7aa6" ${st}/><rect x="46" y="14" width="8" height="24" fill="#ffe14d" ${st}/>
+        <path d="M50,14 C40,0 28,8 38,14Z M50,14 C60,0 72,8 62,14Z" fill="#ffe14d" ${st}/><path d="M26,38 Q50,32 74,38" stroke="#ff7aa6" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+      break;
     case "helm":   // Opa Rostbart: Ritterhelm
       koerper = `<path d="M14,104 C14,80 30,72 50,72 C70,72 86,80 86,104Z" fill="#c9d2e0" ${st}/><path d="M24,86 Q50,78 76,86" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>`;
       kopfDeko = `<path d="M24,48 C24,22 38,14 50,14 C62,14 76,22 76,48 L70,48 C70,30 60,24 50,24 C40,24 30,30 30,48Z" fill="#c9d2e0" ${st}/><path d="M50,14 C50,8 58,2 66,6 C60,8 56,12 54,16" fill="#ff6b6b" ${st}/><path d="M32,30 Q38,22 46,20" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/>`;

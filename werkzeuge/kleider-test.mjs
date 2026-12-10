@@ -28,12 +28,12 @@ for (const [breite, hoehe] of [[1600, 900], [390, 844]]) {
   await bild(`werkzeuge/bilder/kleider-${breite}.png`);
   // alle frei: Vorschau aller Hüte
   await ev(`(() => { KLEIDER.forEach(x => kleiderStand().frei[x.id] = 1); ${RUHE} kleider.oeffnen(); return true; })()`); await schlaf(300);
-  pruef(await ev(`document.querySelectorAll(".kleidFenster .kleidKarte.zu").length === 0`), "alle 12 frei");
+  pruef(await ev(`document.querySelectorAll(".kleidFenster .kleidKarte.zu").length === 0`), "alle frei");
   await bild(`werkzeuge/bilder/kleider-alle-${breite}.png`);
   // bleibt nach Sternenreise und Neuladen
   await ev(`(() => { S.kleider.an = "krone"; speichern(); return true; })()`);
   await ev(`location.reload(); true`); await schlaf(1500);
-  pruef(await ev(`S.kleider.an === "krone" && kleiderAnzahl() === 11`), "nach Neuladen noch angezogen");
+  pruef(await ev(`S.kleider.an === "krone" && kleiderAnzahl() === KLEIDER.length - 1`), "nach Neuladen noch angezogen");
   pruef(!fehler.length, "keine JS-Fehler " + (fehler.length ? JSON.stringify(fehler) : ""));
   await ende();
 }

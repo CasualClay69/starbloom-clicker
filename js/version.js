@@ -2,13 +2,16 @@
 //  VERSION – bei jeder Änderung hochzählen (sonst bekommen Spieler die neuen Dateien nicht).
 //  Neue Version: APP_VERSION, APP_NEU, APP_NEU_EN ändern UND oben in VERSIONEN einen Eintrag ergänzen.
 // =====================================================
-const APP_VERSION = "2.4";
+const APP_VERSION = "2.5";
 // Kurz, was neu ist (steht im Update-Fenster älterer Versionen). Keine Anführungszeichen im Text.
-const APP_NEU = "Neu: Blütenregen! Tippe die fallenden Blüten an. Und im Sternenbaum gibt es Siebenmeilenstiefel.";
-const APP_NEU_EN = "New: Bloom shower! Tap the falling blooms. And the Star Tree has Seven-League Boots.";
+const APP_NEU = "Neu: Pippas Geschenkkiste! Alle 30 Minuten Spielzeit wartet eine Überraschung.";
+const APP_NEU_EN = "New: Pippa's Gift Box! Every 30 minutes of play a surprise is waiting.";
 
 // Alle Versionen, die neueste zuerst (Optionen → Neuigkeiten)
 const VERSIONEN = [
+  { v: "2.5", datum: "2026-12-10",
+    de: ["Pippas Geschenkkiste: Alle 30 Minuten Spielzeit steht oben rechts eine Kiste bereit – mit Gold, einem Ei, Sternblüten und mehr.", "In der 7. Kiste liegt ein Geschenk-Hut für Pippa.", "Neue Sticker-Reihe „Geschenkkiste“."],
+    en: ["Pippa's Gift Box: every 30 minutes of play a box is waiting at the top right – with gold, an egg, Starblooms and more.", "Box 7 holds a gift hat for Pippa.", "New sticker row “Gift Box”."] },
   { v: "2.4", datum: "2026-12-10",
     de: ["Blütenregen: Alle paar Minuten fallen Blüten und Münzen vom Himmel. Tippe sie an, bevor sie unten sind – alle gefangen gibt einen Bonus.", "Neue Sticker-Reihe „Blütenregen“.", "Sternenbaum: Siebenmeilenstiefel – du brauchst weniger Monster pro Gebiet.", "Das Winterfest ist wieder weg: In Starbloom soll man alles schaffen können, egal wann man spielt."],
     en: ["Bloom shower: every few minutes blooms and coins fall from the sky. Tap them before they reach the ground – catch them all for a bonus.", "New sticker row “Bloom Shower”.", "Star Tree: Seven-League Boots – you need fewer monsters per zone.", "The Winter Festival is gone again: in Starbloom you should be able to get everything, no matter when you play."] },

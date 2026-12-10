@@ -82,6 +82,9 @@ const KLEIDER = [
 
   { id: "regenbogen", hut: "regenbogen", farbe: "#bdf0d8", de: "Regenbogen-Mütze", en: "Rainbow Beanie",
     bed: { reihe: "ende", ziel: 1 } },
+
+  { id: "paket", hut: "paket", farbe: "#ffc4d8", de: "Geschenk-Hut", en: "Gift Hat",
+    bed: { reihe: "kiste", ziel: KISTE_REIHE } },
 ];
 
 // Das Outfit, das jeder am Anfang hat

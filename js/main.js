@@ -28,6 +28,7 @@ let geloescht = false;
   auftraege.aufbauen();
   kleider.aufbauen();
   bluetenregen.aufbauen();
+  kiste.aufbauen();
   fortschritt.aufbauen();
   if (typeof dev !== "undefined") dev.aufbauen();   // in der Steam-Fassung fehlt dev.js ganz
 

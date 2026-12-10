@@ -193,6 +193,8 @@ const dev = (() => {
       stand.ei = null;
       begleiter.zeigen();
     }],
+    ["Geschenkkiste", "Kiste sofort bereit", () => { S.stat.spielzeit = Math.max(S.stat.spielzeit || 0, (kistenGeoeffnet() + 1) * KISTE_MINUTEN * 60); kiste.knopfZeigen(); }],
+    ["Geschenkkiste", "Kisten zurücksetzen", () => { S.stat.kisten = 0; kiste.knopfZeigen(); }],
     ["Blütenregen", "Blütenregen jetzt", () => { ui.fensterZu(); bluetenregen.starten(); }],
     ["Begleiter", "Begleiter löschen", () => { S.begleiter = { tiere: {}, aktiv: null, ei: null, ohneEi: 0 }; begleiter.zeigen(); }],
 
