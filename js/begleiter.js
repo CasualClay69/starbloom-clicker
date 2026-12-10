@@ -329,14 +329,14 @@ const begleiter = (() => {
     knopfAuffrischen();
   }
 
-  // Ein Knopf auf der Bühne, der beim Antippen das Begleiter-Fenster öffnet
-  function buehnenKnopf(id) {
-    const knopf = el("button", "", "");
-    knopf.id = id;
-    knopf.onpointerdown = e => e.stopPropagation();   // kein Klick aufs Monster dahinter
-    knopf.onclick = oeffnen;
-    $("monsterFlaeche").appendChild(knopf);
-    return knopf;
+  // Tier oder Nest auf der Bühne – nur zum Anschauen. Antippen geht durch aufs Monster
+  // (wie ein normaler Treffer); das Begleiter-Fenster öffnet der Pfoten-Knopf oben.
+  function buehnenBild(id) {
+    const bild = el("div", "", "");
+    bild.id = id;
+    bild.setAttribute("aria-hidden", "true");
+    $("monsterFlaeche").appendChild(bild);
+    return bild;
   }
 
   function tierZeigen() {
@@ -346,7 +346,7 @@ const begleiter = (() => {
       if (tierEl) tierEl.remove();
       return;
     }
-    if (!tierEl) tierEl = buehnenKnopf("begleiterTier");
+    if (!tierEl) tierEl = buehnenBild("begleiterTier");
     if (tierEl.dataset.id !== tier.id) {   // nur neu zeichnen, wenn ein anderes Tier dran ist
       tierEl.dataset.id = tier.id;
       tierEl.innerHTML = begleiterSvg(tier);
@@ -362,7 +362,7 @@ const begleiter = (() => {
       if (nest) nest.remove();
       return;
     }
-    if (!nest) nest = buehnenKnopf("nest");
+    if (!nest) nest = buehnenBild("nest");
     if (nest.dataset.li !== String(ei.li)) {
       nest.dataset.li = ei.li;
       nest.innerHTML = eiSvg(ei.li) + `<span class="nestZahl"></span>`;
