@@ -2,13 +2,16 @@
 //  VERSION – bei jeder Änderung hochzählen (sonst bekommen Spieler die neuen Dateien nicht).
 //  Neue Version: APP_VERSION, APP_NEU, APP_NEU_EN ändern UND oben in VERSIONEN einen Eintrag ergänzen.
 // =====================================================
-const APP_VERSION = "2.1";
+const APP_VERSION = "2.2";
 // Kurz, was neu ist (steht im Update-Fenster älterer Versionen). Keine Anführungszeichen im Text.
-const APP_NEU = "Aufgeräumt: Der Programmcode ist jetzt leichter zu lesen. Das Spiel bleibt genau gleich.";
-const APP_NEU_EN = "Tidied up: the program code is now easier to read. The game stays exactly the same.";
+const APP_NEU = "Neu am Handy: größeres Spielfeld, Helden im eigenen Menü und zwei Kaufknöpfe direkt unter den Monstern.";
+const APP_NEU_EN = "New on phones: a bigger play area, heroes in their own menu and two buy buttons right below the monsters.";
 
 // Alle Versionen, die neueste zuerst (Optionen → Neuigkeiten)
 const VERSIONEN = [
+  { v: "2.2", datum: "2026-12-10",
+    de: ["Handy: Das Spielfeld ist jetzt viel größer.", "Die Helden findest du am Handy im Menü „Helden“.", "Zwei neue Kaufknöpfe unter dem Spielfeld: einer kauft Stufen für den besten Helden (×1, ×10, ×25, Next oder Max), der andere die günstigste Verbesserung."],
+    en: ["Phone: the play area is now much bigger.", "On phones you find the heroes in the “Heroes” menu.", "Two new buy buttons below the play area: one buys levels for the best hero (×1, ×10, ×25, Next or Max), the other buys the cheapest upgrade."] },
   { v: "2.1", datum: "2026-12-10",
     de: ["Aufgeräumt: Der Programmcode ist jetzt leichter zu lesen. Das Spiel bleibt genau gleich."],
     en: ["Tidied up: the program code is now easier to read. The game stays exactly the same."] },

@@ -616,4 +616,7 @@ const SPRACHE_ES = {
   "Tidied up: the program code is now easier to read. The game stays exactly the same.": "Todo ordenado: el código del programa ahora es más fácil de leer. El juego sigue exactamente igual.",
   "Upgrade": "Mejora",
   "none available yet": "aún no hay ninguna",
+  "Phone: the play area is now much bigger.": "Móvil: el área de juego ahora es mucho más grande.",
+  "On phones you find the heroes in the “Heroes” menu.": "En el móvil encontrarás a los héroes en el menú «Héroes».",
+  "Two new buy buttons below the play area: one buys levels for the best hero (×1, ×10, ×25, Next or Max), the other buys the cheapest upgrade.": "Dos nuevos botones de compra debajo del área de juego: uno compra niveles para el mejor héroe (×1, ×10, ×25, Next o Max) y el otro la mejora más barata.",
 };

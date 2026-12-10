@@ -616,4 +616,7 @@ const SPRACHE_ZH = {
   "Tidied up: the program code is now easier to read. The game stays exactly the same.": "整理完毕：程序代码现在更容易阅读了。游戏内容完全不变。",
   "Upgrade": "升级",
   "none available yet": "暂无可用",
+  "Phone: the play area is now much bigger.": "手机：游戏区域现在大多了。",
+  "On phones you find the heroes in the “Heroes” menu.": "在手机上，英雄位于“英雄”菜单中。",
+  "Two new buy buttons below the play area: one buys levels for the best hero (×1, ×10, ×25, Next or Max), the other buys the cheapest upgrade.": "游戏区域下方有两个新的购买按钮：一个为最佳英雄购买等级（×1、×10、×25、Next 或 Max），另一个购买最便宜的升级。",
 };

@@ -586,27 +586,30 @@
 585	¡Genial!
 586	Mejora
 587	aún no hay ninguna
-588	Todo ordenado: el código del programa ahora es más fácil de leer. El juego sigue exactamente igual.
-589	El armario de Pippa: 12 sombreros y atuendos, desde una corona de flores hasta un gorro arcoíris. Se desbloquean al cumplir metas del juego.
-590	Toca la imagen de Pippa en la lista de héroes para cambiarle el atuendo.
-591	Nueva fila de pegatinas «Desfile de moda».
-592	Camino al 100 %: el anillo de arriba muestra tu progreso total. Tócalo para ver qué falta en pegatinas, libro de monstruos, compañeros, Árbol Estelar y zonas.
-593	Starbloom ya habla 6 idiomas: alemán, inglés, chino, ruso, español y portugués.
-594	Elige tu idioma en las opciones con una bandera.
-595	Monstruos brillantes: muy de vez en cuando un monstruo brilla. Suelta mucho oro y añade un sello brillante al libro de monstruos.
-596	Nueva fila de pegatinas «Caza Brillante».
-597	Lee todas las noticias en las opciones.
-598	Las actualizaciones ahora se cargan solas al iniciar el juego.
-599	El tablón de Pippa ahora cuelga junto al nombre de la zona y ya no tapa a tu compañero.
-600	Tareas de Pippa: su tablón tiene tres pequeños encargos, con oro, Estrellores o un huevo calentito como recompensa.
-601	Nueva fila de pegatinas «Ayudante de Pippa».
-602	El gran final: Nuncacolor te espera en la zona 150.
-603	Créditos y un diploma de «Héroe de Starbloom» con tu nombre.
-604	Nueva fila de pegatinas «Rescate de Colores».
-605	Compañeros: los guardianes a veces sueltan un huevo. Haz nacer 12 animales que luchan contigo.
-606	App para iPhone: la barra superior ya no se ve borrosa.
-607	Tocar ya no selecciona texto.
-608	Teléfono: ya no se hace zoom al tocar rápido.
-609	Teléfono: la barra superior ya no queda bajo la barra de estado.
-610	¡Ya llegó Starbloom Clicker! 14 héroes, 15 tierras, el Árbol Estelar, el álbum de pegatinas y el libro de monstruos.
-611	Se puede jugar en el teléfono (en vertical) y como app en la pantalla de inicio.
+588	Móvil: el área de juego ahora es mucho más grande.
+589	En el móvil encontrarás a los héroes en el menú «Héroes».
+590	Dos nuevos botones de compra debajo del área de juego: uno compra niveles para el mejor héroe (×1, ×10, ×25, Next o Max) y el otro la mejora más barata.
+591	Todo ordenado: el código del programa ahora es más fácil de leer. El juego sigue exactamente igual.
+592	El armario de Pippa: 12 sombreros y atuendos, desde una corona de flores hasta un gorro arcoíris. Se desbloquean al cumplir metas del juego.
+593	Toca la imagen de Pippa en la lista de héroes para cambiarle el atuendo.
+594	Nueva fila de pegatinas «Desfile de moda».
+595	Camino al 100 %: el anillo de arriba muestra tu progreso total. Tócalo para ver qué falta en pegatinas, libro de monstruos, compañeros, Árbol Estelar y zonas.
+596	Starbloom ya habla 6 idiomas: alemán, inglés, chino, ruso, español y portugués.
+597	Elige tu idioma en las opciones con una bandera.
+598	Monstruos brillantes: muy de vez en cuando un monstruo brilla. Suelta mucho oro y añade un sello brillante al libro de monstruos.
+599	Nueva fila de pegatinas «Caza Brillante».
+600	Lee todas las noticias en las opciones.
+601	Las actualizaciones ahora se cargan solas al iniciar el juego.
+602	El tablón de Pippa ahora cuelga junto al nombre de la zona y ya no tapa a tu compañero.
+603	Tareas de Pippa: su tablón tiene tres pequeños encargos, con oro, Estrellores o un huevo calentito como recompensa.
+604	Nueva fila de pegatinas «Ayudante de Pippa».
+605	El gran final: Nuncacolor te espera en la zona 150.
+606	Créditos y un diploma de «Héroe de Starbloom» con tu nombre.
+607	Nueva fila de pegatinas «Rescate de Colores».
+608	Compañeros: los guardianes a veces sueltan un huevo. Haz nacer 12 animales que luchan contigo.
+609	App para iPhone: la barra superior ya no se ve borrosa.
+610	Tocar ya no selecciona texto.
+611	Teléfono: ya no se hace zoom al tocar rápido.
+612	Teléfono: la barra superior ya no queda bajo la barra de estado.
+613	¡Ya llegó Starbloom Clicker! 14 héroes, 15 tierras, el Árbol Estelar, el álbum de pegatinas y el libro de monstruos.
+614	Se puede jugar en el teléfono (en vertical) y como app en la pantalla de inicio.

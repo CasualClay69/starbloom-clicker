@@ -616,4 +616,7 @@ const SPRACHE_RU = {
   "Tidied up: the program code is now easier to read. The game stays exactly the same.": "Наведён порядок: программный код теперь легче читать. Игра осталась точно такой же.",
   "Upgrade": "Улучшение",
   "none available yet": "пока нет",
+  "Phone: the play area is now much bigger.": "Телефон: игровое поле теперь намного больше.",
+  "On phones you find the heroes in the “Heroes” menu.": "На телефоне героев можно найти в меню «Герои».",
+  "Two new buy buttons below the play area: one buys levels for the best hero (×1, ×10, ×25, Next or Max), the other buys the cheapest upgrade.": "Две новые кнопки покупки под игровым полем: одна покупает уровни лучшему герою (×1, ×10, ×25, Next или Max), другая — самое дешёвое улучшение.",
 };
