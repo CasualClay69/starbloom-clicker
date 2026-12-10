@@ -41,7 +41,7 @@ const fortschritt = (() => {
     }
 
     return [
-      { id: "sticker", icon: "album", gewicht: 25, hat: stickerAnzahl(), alle: STICKER.length,
+      { id: "sticker", icon: "album", gewicht: 20, hat: stickerAnzahl(), alle: STICKER.length,
         name: T("Sticker-Album", "Sticker Album"), oeffnen: () => album.oeffnen(), fehlt: stickerFehlt },
 
       { id: "buch", icon: "buch", gewicht: 20, hat: buchZahlen.hat, alle: buchZahlen.alle,
@@ -52,6 +52,9 @@ const fortschritt = (() => {
 
       { id: "baum", icon: "bluete", gewicht: 15, hat: baumHat, alle: baumMax,
         name: T("Sternenbaum", "Star Tree"), oeffnen: () => sternenbaum.oeffnen(), fehlt: baumFehlt },
+
+      { id: "sternbilder", icon: "sternschnuppe", gewicht: 5, hat: sternbilderAnzahl(), alle: STERNBILDER.length,
+        name: T("Sternbilder", "Constellations"), oeffnen: () => sternbilder.sammlung(), fehlt: sternbildFehlt },
 
       { id: "kleider", icon: "buegel", gewicht: 5, hat: kleiderAnzahl() + 1, alle: KLEIDER.length,   // +1 = Start-Outfit
         name: T("Pippas Kleiderschrank", "Pippa's Wardrobe"), oeffnen: () => kleider.oeffnen(), fehlt: kleiderFehlt },
@@ -189,6 +192,13 @@ const fortschritt = (() => {
     });
   }
 
+  function sternbildFehlt() {
+    if (sternbilderAnzahl() >= STERNBILDER.length) return [];
+    if (sternbilder.naechstes()) return [T("Ein neues Sternbild wartet: tippe auf die Sternschnuppe!", "A new constellation is waiting: tap the shooting star!")];
+    const gebiet = (sternbilderErlaubt() + 1) * 10;
+    return [T(`Besiege den Oberwächter in Gebiet ${gebiet} für das nächste Sternbild.`, E`Defeat the head guardian in zone ${gebiet} for the next constellation.`)];
+  }
+
   function gebietFehlt(rekord) {
     if (rekord >= ZIEL_GEBIET) return [];
     const land = LANDSCHAFTEN[landschaftVonGebiet(rekord)];
@@ -280,5 +290,5 @@ const fortschritt = (() => {
     setInterval(knopfAuffrischen, 2000);
   }
 
-  return { aufbauen, oeffnen, prozent };
+  return { aufbauen, oeffnen, prozent, bereiche };
 })();

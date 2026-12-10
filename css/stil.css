@@ -977,3 +977,48 @@ input[type="number"], input[type="text"], textarea { cursor: text; }
   .kisteReihe { gap: 3px; }
   .kisteFeld { border-radius: 10px; padding: 4px 1px 2px; }
 }
+
+/* =====================================================
+   STERNBILDER (js/sternbilder.js)
+   ===================================================== */
+#sternbildKnopf { position: absolute; z-index: 5; top: calc(78px + clamp(56px, 9vh, 80px)); right: 3%; width: clamp(54px, 8.5vh, 74px); aspect-ratio: 1; padding: 8px; border: 3px solid var(--tinte); border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #5b4b9a, #2b2452); touch-action: manipulation; animation: sbLeuchten 1.8s ease-in-out infinite; }
+#sternbildKnopf svg { width: 100%; height: 100%; display: block; }
+#sternbildKnopf b { position: absolute; right: -6px; top: -6px; background: var(--gelb); border: 2px solid var(--tinte); border-radius: 999px; padding: 0 6px; font-size: 0.74rem; color: var(--tinte); }
+#sternbildKnopf:hover { filter: brightness(1.15); }
+@keyframes sbLeuchten { 0%, 100% { box-shadow: 0 0 0 0 rgba(200, 180, 255, 0.0), 0 4px 6px rgba(59, 35, 64, 0.25); } 50% { box-shadow: 0 0 18px 6px rgba(200, 180, 255, 0.85), 0 4px 6px rgba(59, 35, 64, 0.25); } }
+.sbFenster, .sbSammlung { width: min(100%, 560px); }
+.sbFenster h2 svg, .sbSammlung h2 svg { width: 1.2em; height: 1.2em; vertical-align: -0.2em; }
+.sbAnleitung { text-align: center; margin: 0 0 8px; }
+.sbHimmel { border: 3px solid var(--tinte); border-radius: 18px; overflow: hidden; aspect-ratio: 1; max-height: 56vh; margin: 0 auto; width: min(100%, 56vh);
+  background: radial-gradient(1.5px 1.5px at 12% 18%, #fff8, transparent), radial-gradient(1.5px 1.5px at 78% 12%, #fff8, transparent), radial-gradient(1px 1px at 40% 70%, #fff6, transparent),
+    radial-gradient(1px 1px at 88% 80%, #fff6, transparent), radial-gradient(circle at 50% 40%, #3d3473, #1d1838); }
+.sbHimmel svg { width: 100%; height: 100%; display: block; touch-action: none; }
+.sbLinie { fill: none; stroke: #ffe58a; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 2px #ffd23d); }
+.sbStern { cursor: var(--zeiger-knopf); }
+.sbStern .sbFlaeche { fill: transparent; }
+.sbStern .sbPunkt { fill: #cfc8f0; transition: fill 0.2s, r 0.2s; }
+.sbStern text { font: 700 5.2px "Fredoka", sans-serif; fill: #cfc8f0; text-anchor: middle; pointer-events: none; }
+.sbStern.naechster .sbPunkt { fill: #fff; r: 5.2; animation: sbBlinken 1s ease-in-out infinite; }
+.sbStern.naechster text { fill: #fff; }
+.sbStern.erledigt .sbPunkt { fill: #ffd23d; }
+.sbStern.erledigt text { opacity: 0; }
+.sbStern.versteckt { display: none; }
+@keyframes sbBlinken { 50% { fill: #ffe58a; } }
+.sbFenster.geschafft .sbHimmel { box-shadow: 0 0 0 4px var(--gelb), 0 0 24px rgba(255, 210, 61, 0.7); }
+.sbFertig { text-align: center; min-height: 1.4em; margin: 8px 0 0; font-size: 1.05rem; }
+.sbKopf { margin: 0 0 10px; }
+.sbListe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.sbKarte { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 6px 4px; border: 2px solid var(--tinte); border-radius: 14px; background: #2b2452; color: #cfc8f0; }
+.sbKarte b { font-size: 0.82rem; }
+.sbKarte small { font-size: 0.72rem; color: #ffe58a; }
+.sbKarte.gefunden { background: radial-gradient(circle at 50% 35%, #4a3f86, #241e45); color: #fff; }
+.sbMini { width: 100%; max-width: 72px; aspect-ratio: 1; }
+.sbMini .sbSterne circle { fill: #8a80b8; }
+.sbMini.gefunden .sbSterne circle { fill: #fff; }
+.sbMini .sbLinie { stroke-width: 2.2; }
+@media (prefers-reduced-motion: reduce) { #sternbildKnopf, .sbStern.naechster .sbPunkt { animation: none; } }
+@media (max-width: 640px) and (orientation: portrait) {
+  #sternbildKnopf { right: 8px; top: calc(74px + clamp(42px, 6.5vh, 56px)); width: clamp(42px, 6.5vh, 54px); padding: 6px; }
+  .sbListe { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+}

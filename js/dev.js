@@ -194,6 +194,9 @@ const dev = (() => {
       begleiter.zeigen();
     }],
     ["Geschenkkiste", "Kiste sofort bereit", () => { S.stat.spielzeit = Math.max(S.stat.spielzeit || 0, (kistenGeoeffnet() + 1) * KISTE_MINUTEN * 60); kiste.knopfZeigen(); }],
+    ["Sternbilder", "Nächstes Sternbild erlauben", () => { S.rekord = Math.max(S.rekord, (sternbilderAnzahl() + 1) * 10 + 1); sternbilder.knopfZeigen(); }],
+    ["Sternbilder", "Alle Sternbilder fertig", () => { STERNBILDER.forEach(b => { S.sternbilder[b.id] = S.sternbilder[b.id] || Date.now(); }); sternbilder.knopfZeigen(); ui.alleHelden(); }],
+    ["Sternbilder", "Sternbilder zurücksetzen", () => { S.sternbilder = {}; sternbilder.knopfZeigen(); ui.alleHelden(); }],
     ["Geschenkkiste", "Kisten zurücksetzen", () => { S.stat.kisten = 0; kiste.knopfZeigen(); }],
     ["Blütenregen", "Blütenregen jetzt", () => { ui.fensterZu(); bluetenregen.starten(); }],
     ["Begleiter", "Begleiter löschen", () => { S.begleiter = { tiere: {}, aktiv: null, ei: null, ohneEi: 0 }; begleiter.zeigen(); }],

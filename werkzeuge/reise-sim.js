@@ -41,11 +41,14 @@ function wächterBesiegt(z) {
   if ((ober && !eier) || ohneEi >= 40 || Math.random() < (ober ? 0.04 : 0.02)) { ei = 60; ohneEi = 0; eier++; }
 }
 function monsterBesiegt(k) { if (ei === null) return; ei -= k; if (ei <= 0) { ei = null; tiere++; if (tiere === 12) alleTiereZeit = t; } }
-function faktor() { return B.alle * (1 + stickerZahl() * R.stickerBonus) * (1 + 0.03 * tiere); }
+// Sternbilder (wie js/sternbilder.js): eins pro Oberwächter-Rekord, Reihenfolge herz, stern, fisch, krone, pilz, katze, hase, schiff, eule, schmetterling, drache, mond
+const SB_ARTEN = ["alle", "alle", "gold", "gold", "klick", "alle", "klick", "gold", "alle", "klick", "alle", "alle"], SB_WERT = { alle: 0.05, gold: 0.1, klick: 0.1 };
+function sb(art) { const n = Math.min(12, Math.floor((rekord - 1) / 10)); let s = 1; for (let i = 0; i < n; i++) if (SB_ARTEN[i] === art) s += SB_WERT[art]; return s; }
+function faktor() { return B.alle * (1 + stickerZahl() * R.stickerBonus) * (1 + 0.03 * tiere) * sb("alle"); }
 function dps() { let s = 0; HELDEN.forEach((h, i) => { if (!h.klick) s += F.heldSchaden(h, stufen[i]) * mult(i); }); return s * wert("alle") * faktor() * B.held; }
 function klickSchaden() {
   const L = stufen[0];
-  const basis = (R.klickBasis + R.klickProStufe * L * F.meilensteinFaktor(L)) * wert("klick") * faktor() * B.klick;
+  const basis = (R.klickBasis + R.klickProStufe * L * F.meilensteinFaktor(L)) * wert("klick") * faktor() * B.klick * sb("klick");
   const krit = Math.min(1, R.kritChance + wert("krit") + B.krit);
   return (basis + dps() * wert("klickDps")) * (1 + krit * (R.kritMal - 1));
 }
@@ -84,7 +87,7 @@ while (t < stundenMax * 3600) {
     }
     zone--;
   }
-  const k = 1 / (F.monsterLeben(zone) / d + 0.26), g = k * F.monsterGold(zone) * (1 + (R.schatzChance + B.schatz) * (R.schatzGold - 1)) * wert("gold") * B.gold;
+  const k = 1 / (F.monsterLeben(zone) / d + 0.26), g = k * F.monsterGold(zone) * (1 + (R.schatzChance + B.schatz) * (R.schatzGold - 1)) * wert("gold") * B.gold * sb("gold");
   kills += k; st.kills += k; monsterBesiegt(k); gold += g; st.gold += g; st.klicks += klicks;
   if (kills >= R.monsterProGebiet - B.monster) { const z2 = zone + 1; if (!F.istBoss(z2) || F.monsterLeben(z2) / schaden() <= R.bossZeit + B.bossZeit) weiter(z2); }
   t += 1; kaufen();

@@ -45,6 +45,7 @@ function neuerStand(alt) {
     ton: bleibt("ton", true),                 // Töne an/aus
     einf: bleibt("einf", {}),                 // erledigte Schritte der Einführung
     einfBasis: bleibt("einfBasis", {}),       // Zählerstände beim Neustart der Einführung
+    sternbilder: bleibt("sternbilder", {}),   // Sternbilder: id → Zeitpunkt (bleiben für immer)
     sticker: bleibt("sticker", {}),           // Sticker-Album: id → Zeitpunkt
     stickerNeu: bleibt("stickerNeu", 0),      // noch nicht angeschaute neue Sticker
     stat: bleibt("stat", { klicks: 0, kills: 0, gold: 0, reisen: 0, bosse: 0, schaetze: 0, start: Date.now() }),   // Statistik (zählt immer weiter)
@@ -142,9 +143,9 @@ function faehigAktiv(id) {
 }
 
 // ----- Schaden -----
-// Faktor, der für ALLE Helden gilt (Verbesserungen, Baum, Sticker, Begleiter, Fähigkeit "Mut")
+// Faktor, der für ALLE Helden gilt (Verbesserungen, Baum, Sticker, Begleiter, Sternbilder, Fähigkeit "Mut")
 function alleFaktor() {
-  return upSumme("alle") * BAUM.alle * stickerFaktor() * begleiterSammelFaktor() * (1 + begleiterBonus("alle")) * (faehigAktiv("mut") ? 2 : 1);
+  return upSumme("alle") * BAUM.alle * stickerFaktor() * begleiterSammelFaktor() * (1 + begleiterBonus("alle")) * sternbildBonus("alle") * (faehigAktiv("mut") ? 2 : 1);
 }
 
 // Schaden pro Sekunde eines Helden (Pippa macht keinen, sie macht Klickschaden)
@@ -165,7 +166,7 @@ function gesamtDps() {
 function klickSchaden() {
   const L = S.stufen[0];
   const grund = REGEL.klickBasis + REGEL.klickProStufe * L * meilensteinFaktor(L);
-  const boni = upSumme("klick") * BAUM.klick * (1 + begleiterBonus("klick")) * BAUM.alle * stickerFaktor() * begleiterSammelFaktor();
+  const boni = upSumme("klick") * BAUM.klick * (1 + begleiterBonus("klick")) * BAUM.alle * stickerFaktor() * begleiterSammelFaktor() * sternbildBonus("klick") * sternbildBonus("alle");
   return grund * boni + gesamtDps() * upSumme("klickDps");
 }
 
@@ -177,7 +178,7 @@ function kritChance() {
 
 // Gold-Faktor (Verbesserungen, Baum, Hummelchen, Fähigkeit "Goldregen")
 function goldFaktor() {
-  return upSumme("gold") * BAUM.gold * (1 + begleiterBonus("gold")) * (faehigAktiv("gold") ? 2 : 1);
+  return upSumme("gold") * BAUM.gold * (1 + begleiterBonus("gold")) * sternbildBonus("gold") * (faehigAktiv("gold") ? 2 : 1);
 }
 
 

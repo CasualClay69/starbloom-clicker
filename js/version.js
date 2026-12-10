@@ -2,13 +2,16 @@
 //  VERSION – bei jeder Änderung hochzählen (sonst bekommen Spieler die neuen Dateien nicht).
 //  Neue Version: APP_VERSION, APP_NEU, APP_NEU_EN ändern UND oben in VERSIONEN einen Eintrag ergänzen.
 // =====================================================
-const APP_VERSION = "2.5";
+const APP_VERSION = "2.6";
 // Kurz, was neu ist (steht im Update-Fenster älterer Versionen). Keine Anführungszeichen im Text.
-const APP_NEU = "Neu: Pippas Geschenkkiste! Alle 30 Minuten Spielzeit wartet eine Überraschung.";
-const APP_NEU_EN = "New: Pippa's Gift Box! Every 30 minutes of play a surprise is waiting.";
+const APP_NEU = "Neu: Sternbilder! Jeder Oberwächter schenkt dir ein Sternbild zum Nachzeichnen.";
+const APP_NEU_EN = "New: Constellations! Every head guardian gives you a constellation to trace.";
 
 // Alle Versionen, die neueste zuerst (Optionen → Neuigkeiten)
 const VERSIONEN = [
+  { v: "2.6", datum: "2026-12-10",
+    de: ["Sternbilder: Jeder Oberwächter (Gebiet 10, 20, 30 …) schenkt dir ein Sternbild. Tippe auf die Sternschnuppe und verbinde die Sterne der Reihe nach.", "12 Sternbilder – jedes macht dich für immer etwas stärker, auch nach der Sternenreise.", "Neue Sticker-Reihe „Sternenhimmel“ und ein neuer Bereich im Weg zu 100 %."],
+    en: ["Constellations: every head guardian (zone 10, 20, 30 …) gives you a constellation. Tap the shooting star and connect the stars in order.", "12 constellations – each one makes you a little stronger forever, even after a Star Journey.", "New sticker row “Night Sky” and a new area in the Path to 100 %."] },
   { v: "2.5", datum: "2026-12-10",
     de: ["Pippas Geschenkkiste: Alle 30 Minuten Spielzeit steht oben rechts eine Kiste bereit – mit Gold, einem Ei, Sternblüten und mehr.", "In der 7. Kiste liegt ein Geschenk-Hut für Pippa.", "Neue Sticker-Reihe „Geschenkkiste“."],
     en: ["Pippa's Gift Box: every 30 minutes of play a box is waiting at the top right – with gold, an egg, Starblooms and more.", "Box 7 holds a gift hat for Pippa.", "New sticker row “Gift Box”."] },
