@@ -614,4 +614,6 @@ const SPRACHE_RU = {
   "Tap Pippa's picture in the hero list to change her outfit.": "Нажми на портрет Пиппы в списке героев, чтобы переодеть её.",
   "New sticker row “Fashion Show”.": "Новый ряд наклеек «Показ мод».",
   "Tidied up: the program code is now easier to read. The game stays exactly the same.": "Наведён порядок: программный код теперь легче читать. Игра осталась точно такой же.",
+  "Upgrade": "Улучшение",
+  "none available yet": "пока нет",
 };

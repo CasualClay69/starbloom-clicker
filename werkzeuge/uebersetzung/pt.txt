@@ -584,27 +584,29 @@
 583	Bem-vindo de volta!
 584	<p>Em {0} seus heróis derrotaram <b>{1} monstros</b> e juntaram <b>{2} {3}</b>.</p>
 585	Legal!
-586	Tudo arrumado: o código do programa agora é mais fácil de ler. O jogo continua exatamente igual.
-587	O guarda-roupa da Pippa: 12 chapéus e roupas – de uma coroa de flores a um gorro arco-íris. Você desbloqueia cumprindo metas do jogo.
-588	Toque na imagem da Pippa na lista de heróis para trocar a roupa dela.
-589	Nova fileira de adesivos “Desfile de moda”.
-590	Caminho até 100 %: o anel no topo mostra seu progresso total. Toque nele para ver o que ainda falta em adesivos, livro dos monstros, companheiros, Árvore Estelar e zonas.
-591	Starbloom agora fala 6 idiomas: alemão, inglês, chinês, russo, espanhol e português.
-592	Escolha seu idioma nas opções com uma bandeira.
-593	Monstros brilhantes: muito raramente um monstro brilha. Ele deixa cair muito ouro e ganha um carimbo brilhante no livro dos monstros.
-594	Nova fileira de adesivos “Caça Brilhante”.
-595	Leia todas as notícias nas opções.
-596	As atualizações agora carregam sozinhas quando o jogo começa.
-597	O quadro da Pippa agora fica ao lado do nome da zona e não cobre mais o seu companheiro.
-598	Tarefas da Pippa: o quadro dela tem três pequenas tarefas – com ouro, Estrelores ou um ovo quentinho de recompensa.
-599	Nova fileira de adesivos “Ajudante da Pippa”.
-600	O grande final: Nuncacor espera na zona 150.
-601	Créditos e um certificado de “Herói de Starbloom” com o seu nome.
-602	Nova fileira de adesivos “Resgate das Cores”.
-603	Companheiros: os guardiões às vezes deixam cair um ovo. Faça nascer 12 animais que lutam com você.
-604	App para iPhone: a barra superior não fica mais borrada.
-605	Tocar não seleciona mais o texto.
-606	Celular: não dá mais zoom ao tocar rápido.
-607	Celular: a barra superior não fica mais embaixo da barra de status.
-608	Starbloom Clicker chegou! 14 heróis, 15 terras, a Árvore Estelar, o álbum de adesivos e o livro dos monstros.
-609	Dá para jogar no celular (na vertical) e como app na tela inicial.
+586	Melhoria
+587	ainda nenhuma
+588	Tudo arrumado: o código do programa agora é mais fácil de ler. O jogo continua exatamente igual.
+589	O guarda-roupa da Pippa: 12 chapéus e roupas – de uma coroa de flores a um gorro arco-íris. Você desbloqueia cumprindo metas do jogo.
+590	Toque na imagem da Pippa na lista de heróis para trocar a roupa dela.
+591	Nova fileira de adesivos “Desfile de moda”.
+592	Caminho até 100 %: o anel no topo mostra seu progresso total. Toque nele para ver o que ainda falta em adesivos, livro dos monstros, companheiros, Árvore Estelar e zonas.
+593	Starbloom agora fala 6 idiomas: alemão, inglês, chinês, russo, espanhol e português.
+594	Escolha seu idioma nas opções com uma bandeira.
+595	Monstros brilhantes: muito raramente um monstro brilha. Ele deixa cair muito ouro e ganha um carimbo brilhante no livro dos monstros.
+596	Nova fileira de adesivos “Caça Brilhante”.
+597	Leia todas as notícias nas opções.
+598	As atualizações agora carregam sozinhas quando o jogo começa.
+599	O quadro da Pippa agora fica ao lado do nome da zona e não cobre mais o seu companheiro.
+600	Tarefas da Pippa: o quadro dela tem três pequenas tarefas – com ouro, Estrelores ou um ovo quentinho de recompensa.
+601	Nova fileira de adesivos “Ajudante da Pippa”.
+602	O grande final: Nuncacor espera na zona 150.
+603	Créditos e um certificado de “Herói de Starbloom” com o seu nome.
+604	Nova fileira de adesivos “Resgate das Cores”.
+605	Companheiros: os guardiões às vezes deixam cair um ovo. Faça nascer 12 animais que lutam com você.
+606	App para iPhone: a barra superior não fica mais borrada.
+607	Tocar não seleciona mais o texto.
+608	Celular: não dá mais zoom ao tocar rápido.
+609	Celular: a barra superior não fica mais embaixo da barra de status.
+610	Starbloom Clicker chegou! 14 heróis, 15 terras, a Árvore Estelar, o álbum de adesivos e o livro dos monstros.
+611	Dá para jogar no celular (na vertical) e como app na tela inicial.

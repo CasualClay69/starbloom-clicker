@@ -614,4 +614,6 @@ const SPRACHE_ZH = {
   "Tap Pippa's picture in the hero list to change her outfit.": "在英雄列表中点一下Pippa的头像，就能给她换装。",
   "New sticker row “Fashion Show”.": "新贴纸系列“时装秀”。",
   "Tidied up: the program code is now easier to read. The game stays exactly the same.": "整理完毕：程序代码现在更容易阅读了。游戏内容完全不变。",
+  "Upgrade": "升级",
+  "none available yet": "暂无可用",
 };

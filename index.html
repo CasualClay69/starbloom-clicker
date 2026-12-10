@@ -37,7 +37,8 @@
   <main id="spielfeld">
     <section id="heldenFeld">
       <div class="heldenKopf"><h2 id="heldenTitel"></h2>
-        <div id="kaufMenge"><button data-n="1"></button><button data-n="10"></button><button data-n="25"></button><button data-n="next"></button><button data-n="max"></button></div>
+        <div id="kaufMenge" class="kaufMenge"><button data-n="1"></button><button data-n="10"></button><button data-n="25"></button><button data-n="next"></button><button data-n="max"></button></div>
+        <button id="heldenZu" class="knopf rund"></button>
       </div>
       <div id="heldenListe"></div>
       <button id="listenHinweis" class="knopf klein"></button>
@@ -64,6 +65,17 @@
       <div id="faehigLeiste"></div>
       <div id="meldungen"></div>
     </section>
+
+    <!-- nur am Handy: Kaufleiste unter der Bühne (die Heldenliste ist dort ein Menü) -->
+    <section id="schnellLeiste">
+      <div id="kaufMengeSchnell" class="kaufMenge"><button data-n="1"></button><button data-n="10"></button><button data-n="25"></button><button data-n="next"></button><button data-n="max"></button></div>
+      <div class="schnellKnoepfe">
+        <button id="knopfHelden" class="knopf"></button>
+        <button id="schnellHeld" class="kaufKnopf schnell"><span class="schnellBild"></span><span class="schnellText"><span class="kaufText"></span><span class="kaufPreis"></span></span></button>
+        <button id="schnellUp" class="kaufKnopf schnell"><span class="schnellBild"></span><span class="schnellText"><span class="kaufText"></span><span class="kaufPreis"></span></span></button>
+      </div>
+    </section>
+    <div id="heldenSchleier"></div>
   </main>
   <div id="tipp"></div>
   <div id="startBild"><div class="startMitte"><span id="startBluete"></span><b>Starbloom<small>Clicker</small></b></div>

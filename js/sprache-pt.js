@@ -614,4 +614,6 @@ const SPRACHE_PT = {
   "Tap Pippa's picture in the hero list to change her outfit.": "Toque na imagem da Pippa na lista de heróis para trocar a roupa dela.",
   "New sticker row “Fashion Show”.": "Nova fileira de adesivos “Desfile de moda”.",
   "Tidied up: the program code is now easier to read. The game stays exactly the same.": "Tudo arrumado: o código do programa agora é mais fácil de ler. O jogo continua exatamente igual.",
+  "Upgrade": "Melhoria",
+  "none available yet": "ainda nenhuma",
 };

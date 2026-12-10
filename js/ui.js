@@ -10,6 +10,7 @@
 //    5. Effekte (Funken, Staubwolke, Schadenszahlen, fliegende Münzen, Meldungen)
 //    6. Werte oben und Fähigkeiten-Knöpfe, Bild-Takt
 //    7. Fenster (allgemein, Sternenreise, Optionen, Willkommen zurück)
+//    8. Nur am Handy: Heldenmenü und Kaufleiste unter der Bühne
 //
 //  Gerechnet wird in spiel.js – hier wird nur angezeigt.
 // =====================================================
@@ -28,6 +29,7 @@ const ui = (() => {
     steuerung();
     heldenListeBauen();
     faehigkeitenBauen();
+    heldenMenueBauen();
     kaufMengeZeigen();
   }
 
@@ -52,9 +54,9 @@ const ui = (() => {
     $("vorwaerts").title = T("Automatisch weiterziehen", "Advance automatically");
   }
 
-  // Die Knöpfe ×1 / ×10 / ×25 / Next / Max über der Heldenliste
+  // Die Knöpfe ×1 / ×10 / ×25 / Next / Max über der Heldenliste (am Handy auch in der Kaufleiste)
   function kaufMengeKnoepfe() {
-    document.querySelectorAll("#kaufMenge button").forEach(knopf => {
+    document.querySelectorAll(".kaufMenge button").forEach(knopf => {
       const menge = knopf.dataset.n;   // "1", "10", "25", "next" oder "max"
       if (menge === "max") knopf.textContent = T("Max", "Max");
       else if (menge === "next") knopf.textContent = T("Next", "Next");
@@ -123,7 +125,7 @@ const ui = (() => {
       if (e.key === "ArrowLeft") wechsleZone(S.zone - 1);
       if (e.key === "ArrowRight") wechsleZone(S.zone + 1);
       if (e.key === "F8" && typeof editor !== "undefined") { e.preventDefault(); editor.oeffnen(); }
-      if (e.key === "Escape") fensterZu();
+      if (e.key === "Escape") { fensterZu(); heldenMenue(false); }
     });
   }
 
@@ -207,7 +209,7 @@ const ui = (() => {
 
   // Den gewählten Mengen-Knopf hervorheben
   function kaufMengeZeigen() {
-    document.querySelectorAll("#kaufMenge button").forEach(knopf => {
+    document.querySelectorAll(".kaufMenge button").forEach(knopf => {
       knopf.classList.toggle("aktiv", String(S.kaufMenge) === knopf.dataset.n);
     });
   }
@@ -250,12 +252,7 @@ const ui = (() => {
     // Kaufknopf: was er kauft und was es kostet
     const anzahl = kaufAnzahl(heldNr);
     const preis = heldKostenN(h, L, anzahl);
-    let kaufText;
-    if (S.kaufMenge === "next") kaufText = T(`bis Stufe ${L + anzahl}`, E`to level ${L + anzahl}`);
-    else if (L === 0) kaufText = T("Anheuern", "Hire");
-    else if (anzahl === 1) kaufText = T("+1 Stufe", "+1 level");
-    else kaufText = T(`+${anzahl} Stufen`, E`+${anzahl} levels`);
-    karte.querySelector(".kaufText").textContent = kaufText;
+    karte.querySelector(".kaufText").textContent = kaufText(L, anzahl);
     karte.querySelector(".kaufPreis").innerHTML = ICON("muenze") + " " + zahl(preis);
 
     const knopf = karte.querySelector(".kaufKnopf");
@@ -273,18 +270,28 @@ const ui = (() => {
     });
   }
 
+  // Was der Kaufknopf kauft, z. B. "Anheuern", "+10 Stufen" oder "bis Stufe 25"
+  function kaufText(L, anzahl) {
+    if (S.kaufMenge === "next") return T(`bis Stufe ${L + anzahl}`, E`to level ${L + anzahl}`);
+    if (L === 0) return T("Anheuern", "Hire");
+    if (anzahl === 1) return T("+1 Stufe", "+1 level");
+    return T(`+${anzahl} Stufen`, E`+${anzahl} levels`);
+  }
+
   function alleHelden() {
     for (let nr = 0; nr < HELDEN.length; nr++) held(nr);
-    tippMarke();
+    const bester = tippMarke();
     listenHinweis();
+    schnellKauf(bester);
     werte();
   }
 
   // Welcher Kauf bringt gerade am meisten Schaden pro Gold?
   // Dafür wird jeder Kauf kurz "ausprobiert" und danach wieder zurückgenommen.
   // Klicks zählen mit (angenommen: 4 Klicks pro Sekunde).
+  // auchZuTeuer = true: auch Käufe mitzählen, für die das Gold noch nicht reicht
   const KLICKS_ANNAHME = 4;
-  function besterKauf() {
+  function besterKauf(auchZuTeuer = false) {
     const staerke = () => gesamtDps() + KLICKS_ANNAHME * klickSchaden();
     const vorher = staerke();
     let bester = -1, besterWert = 0;
@@ -292,7 +299,7 @@ const ui = (() => {
     for (let nr = 0; nr <= sichtbarBis(); nr++) {
       const anzahl = kaufAnzahl(nr);
       const preis = heldKostenN(HELDEN[nr], S.stufen[nr], anzahl);
-      if (anzahl <= 0 || preis > S.gold) continue;
+      if (anzahl <= 0 || (preis > S.gold && !auchZuTeuer)) continue;
 
       S.stufen[nr] += anzahl;                          // ausprobieren ...
       const wert = (staerke() - vorher) / preis;
@@ -307,6 +314,7 @@ const ui = (() => {
   function tippMarke() {
     const bester = besterKauf();
     HELDEN.forEach((h, nr) => $("held" + nr).classList.toggle("bester", nr === bester));
+    return bester;
   }
 
   // Gibt es kaufbare Helden, die man gerade nicht sieht (weggescrollt)?
@@ -779,5 +787,119 @@ const ui = (() => {
     kaufMengeZeigen();
   }
 
-  return { aufbauen, alles, alleHelden, held, zonen, landschaft, monsterNeu, monsterBesiegt, gebietFrei, trefferZahl, meldung, faehigkeiten, tick, willkommen, fenster, fensterZu, tipp, werte };
+  // =====================================================
+  //  8. Nur am Handy: Heldenmenü und Kaufleiste
+  //
+  //  Am Handy ist die Bühne groß. Die Heldenliste ist ein Menü, das von unten
+  //  hereinfährt (Knopf "Helden"). Unter der Bühne liegen zwei große Kaufknöpfe:
+  //    - Held kaufen:   der Held mit der "Tipp!"-Marke (meiste Schaden pro Gold),
+  //                     so viele Stufen, wie bei ×1 / ×10 / ×25 / Next / Max gewählt ist
+  //    - Verbesserung:  die günstigste Verbesserung, die man schon kaufen darf
+  //  Am PC ist die Kaufleiste per CSS ausgeblendet.
+  // =====================================================
+  let schnellHeldNr = -1;        // welchen Helden der Kaufknopf gerade kauft
+  let schnellUpWahl = null;      // welche Verbesserung der zweite Knopf kauft: [heldNr, upNr]
+  let schnellHeldBild = "";      // welches Porträt gezeigt wird (nur neu zeichnen, wenn es sich ändert)
+
+  function heldenMenueBauen() {
+    $("knopfHelden").innerHTML = `${ICON("gruppe")}<span>${T("Helden", "Heroes")}</span>`;
+    $("knopfHelden").onclick = () => heldenMenue(true);
+    $("heldenZu").textContent = "✕";
+    $("heldenZu").title = T("Schließen", "Close");
+    $("heldenZu").onclick = () => heldenMenue(false);
+    $("heldenSchleier").onclick = () => heldenMenue(false);
+
+    // Beide Kaufknöpfe bekommen drei Zeilen: Name, was gekauft wird, Preis
+    for (const id of ["schnellHeld", "schnellUp"]) {
+      $(id).querySelector(".schnellText").innerHTML = `<b class="schnellName"></b><span class="kaufText"></span><span class="kaufPreis"></span>`;
+    }
+    $("schnellHeld").onclick = () => {
+      if (schnellHeldNr >= 0 && heldKaufen(schnellHeldNr)) alleHelden();
+    };
+    $("schnellUp").onclick = () => {
+      if (schnellUpWahl) upKaufen(schnellUpWahl[0], schnellUpWahl[1]);
+    };
+  }
+
+  // Heldenmenü auf- oder zuklappen (nur am Handy sichtbar)
+  function heldenMenue(auf) {
+    $("heldenFeld").classList.toggle("offen", auf);
+    $("heldenSchleier").classList.toggle("an", auf);
+    if (auf) listenHinweis();
+  }
+
+  // Ist gerade die Handy-Ansicht mit Kaufleiste aktiv?
+  function handyAnsicht() {
+    return getComputedStyle($("schnellLeiste")).display !== "none";
+  }
+
+  // Ist die Heldenliste zu sehen? (am PC immer, am Handy nur bei offenem Menü)
+  function heldenSichtbar() {
+    return !handyAnsicht() || $("heldenFeld").classList.contains("offen");
+  }
+
+  // Die günstigste Verbesserung, die man schon kaufen darf (Stufe erreicht, noch nicht gekauft)
+  function guenstigsteVerbesserung() {
+    let wahl = null, wahlPreis = Infinity;
+    HELDEN.forEach((held, heldNr) => {
+      held.ups.forEach(([abStufe], upNr) => {
+        if (upAktiv(heldNr, upNr) || S.stufen[heldNr] < abStufe) return;
+        const preis = upgradePreis(held, abStufe);
+        if (preis < wahlPreis) { wahl = [heldNr, upNr]; wahlPreis = preis; }
+      });
+    });
+    return wahl;
+  }
+
+  // Sparbalken und grau/grün für einen Kaufknopf
+  function preisZeigen(knopf, preis) {
+    knopf.querySelector(".kaufPreis").innerHTML = ICON("muenze") + " " + zahl(preis);
+    knopf.classList.toggle("zuTeuer", preis > S.gold);
+    knopf.style.setProperty("--anteil", Math.min(100, S.gold / Math.max(1, preis) * 100).toFixed(1) + "%");
+  }
+
+  // Beide Kaufknöpfe auffrischen (bester = Held mit der "Tipp!"-Marke, -1 wenn keiner kaufbar ist)
+  function schnellKauf(bester) {
+    if (!handyAnsicht()) return;
+
+    // --- Held kaufen ---
+    let nr = bester >= 0 ? bester : besterKauf(true);
+    if (nr < 0) nr = 0;
+    schnellHeldNr = nr;
+    const knopfHeld = $("schnellHeld");
+    const bildSchluessel = nr + ":" + (S.kleider ? S.kleider.an : "");   // Pippa kann sich umziehen
+    if (bildSchluessel !== schnellHeldBild) {
+      schnellHeldBild = bildSchluessel;
+      knopfHeld.querySelector(".schnellBild").innerHTML = heldSvg(HELDEN[nr]);
+    }
+    const L = S.stufen[nr];
+    const anzahl = kaufAnzahl(nr);
+    knopfHeld.querySelector(".schnellName").textContent = N(HELDEN[nr]);
+    knopfHeld.querySelector(".kaufText").textContent = kaufText(L, anzahl);
+    preisZeigen(knopfHeld, heldKostenN(HELDEN[nr], L, anzahl));
+
+    // --- Verbesserung kaufen ---
+    const knopfUp = $("schnellUp");
+    const wahl = guenstigsteVerbesserung();
+    const wahlAlt = schnellUpWahl;
+    schnellUpWahl = wahl;
+    knopfUp.classList.toggle("leer", !wahl);
+    knopfUp.querySelector(".schnellName").textContent = T("Verbesserung", "Upgrade");
+    if (!wahl) {
+      knopfUp.querySelector(".schnellBild").innerHTML = ICON("funkel");
+      knopfUp.querySelector(".kaufText").textContent = T("noch keine frei", "none available yet");
+      knopfUp.querySelector(".kaufPreis").innerHTML = "";
+      knopfUp.classList.add("zuTeuer");
+      knopfUp.style.setProperty("--anteil", "0%");
+      return;
+    }
+    const [heldNr, upNr] = wahl;
+    const [abStufe, art] = HELDEN[heldNr].ups[upNr];
+    if (!wahlAlt || wahlAlt[0] !== heldNr || wahlAlt[1] !== upNr) knopfUp.querySelector(".schnellBild").innerHTML = upSymbol(art);
+    knopfUp.querySelector(".kaufText").textContent = upText(heldNr, upNr);
+    preisZeigen(knopfUp, upgradePreis(HELDEN[heldNr], abStufe));
+  }
+
+  return { aufbauen, alles, alleHelden, held, zonen, landschaft, monsterNeu, monsterBesiegt, gebietFrei, trefferZahl, meldung, faehigkeiten, tick, willkommen, fenster, fensterZu, tipp, werte,
+    heldenMenue, handyAnsicht, heldenSichtbar, schnellHeld: () => schnellHeldNr };
 })();

@@ -18,6 +18,13 @@
 //  Erledigte Schritte stehen in S.einf = { klick: true, pippa: true, ... }.
 //  Man kann eine Blase auch mit dem Haken wegklicken – dann gilt der Schritt als erledigt.
 // =====================================================
+// Am Handy ist die Heldenliste ein Menü. Ist es zu, zeigt Pippa auf den Kaufknopf unter
+// der Bühne (wenn er gerade diesen Helden kauft) oder sonst auf den Knopf "Helden".
+function heldenZiel(heldNr) {
+  if (ui.heldenSichtbar()) return $("held" + heldNr).querySelector(".kaufKnopf");
+  return ui.schnellHeld() === heldNr ? $("schnellHeld") : $("knopfHelden");
+}
+
 const EINFUEHRUNG = [
   { id: "klick", seite: "links", ohneRing: true, ruhig: true,
     ziel: () => $("monster"),
@@ -26,13 +33,13 @@ const EINFUEHRUNG = [
     de: "Tippe auf das Monster! Jeder Treffer macht Schaden.", en: "Tap the monster! Every hit deals damage." },
 
   { id: "pippa", seite: "rechts",
-    ziel: () => $("held0").querySelector(".kaufKnopf"),
+    ziel: () => heldenZiel(0),
     wann: () => S.gold >= heldKosten(HELDEN[0], S.stufen[0]),
     z: () => S.stufen[0], n: 1,
     de: "Du hast Gold! Kauf mir eine Stufe – dann schlägst du fester zu.", en: "You have gold! Buy me a level – then you hit harder." },
 
   { id: "rostbart", seite: "rechts",
-    ziel: () => $("held1").querySelector(".kaufKnopf"),
+    ziel: () => heldenZiel(1),
     wann: () => S.gold >= heldKosten(HELDEN[1], S.stufen[1]),
     z: () => S.stufen[1], n: 1,
     de: "Hol Opa Rostbart! Er kämpft für dich, auch wenn du gerade nicht tippst.", en: "Hire Grandpa Rustbeard! He fights for you even when you're not tapping." },
@@ -44,7 +51,7 @@ const EINFUEHRUNG = [
     de: "Ein Wächter! Besiege ihn, bevor die Zeit abläuft. Zu stark? Mach erst deine Helden stärker!", en: "A guardian! Beat it before time runs out. Too strong? Make your heroes stronger first!" },
 
   { id: "verbesserung", seite: "rechts",
-    ziel: () => document.querySelector(".upKnopf.kaufbar"),
+    ziel: () => ui.heldenSichtbar() ? document.querySelector(".upKnopf.kaufbar") : $("schnellUp"),
     wann: () => !!document.querySelector(".upKnopf.kaufbar"),
     z: () => S.stat.upsGekauft || 0, n: 1,
     de: "Ein runder Knopf leuchtet: eine Verbesserung! Sie macht deinen Helden stärker.", en: "A round button is glowing: an upgrade! It makes your hero stronger." },
@@ -80,7 +87,7 @@ const EINFUEHRUNG = [
     de: "Sternblüten! Damit lernst du im Sternenbaum neue Kräfte – und die bleiben für immer.", en: "Starblooms! Use them in the Star Tree to learn new powers – and they stay forever." },
 
   { id: "next", seite: "unten",
-    ziel: () => document.querySelector('#kaufMenge [data-n="next"]'),
+    ziel: () => document.querySelector((ui.heldenSichtbar() ? "#kaufMenge" : "#kaufMengeSchnell") + ' [data-n="next"]'),
     wann: () => S.stufen[1] >= 5,
     z: () => S.stat.nextGewaehlt || 0, n: 1,
     de: "Tipp: Mit „Next“ kaufst du gleich so viele Stufen, bis dein Held das nächste Ziel erreicht.", en: "Tip: “Next” buys just enough levels for your hero to reach the next goal." },

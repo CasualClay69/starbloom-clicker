@@ -61,14 +61,14 @@ button { font-family: inherit; color: inherit; cursor: var(--zeiger-knopf); }
 .ic { width: 1.15em; height: 1.15em; vertical-align: -0.22em; flex-shrink: 0; overflow: visible; }
 
 /* ---------- Plastische Knöpfe ---------- */
-.knopf, .kaufKnopf, .pfeil, .zoneKnopf, #kaufMenge button, .faehigKnopf, .upKnopf {
+.knopf, .kaufKnopf, .pfeil, .zoneKnopf, .kaufMenge button, .faehigKnopf, .upKnopf {
   --farbe: #fffdf8; --lippe: #e8d6c4;
   border: var(--kontur); background: linear-gradient(#fff 0, var(--farbe) 55%);
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.85), inset 0 -4px 0 var(--lippe), var(--schatten-klein);
   transition: transform 0.09s ease-out, box-shadow 0.09s ease-out, filter 0.15s;
 }
 .knopf:hover, .kaufKnopf:not(.zuTeuer):hover, .pfeil:not(:disabled):hover, .zoneKnopf:not(.zu):hover, .faehigKnopf:not(.gesperrt):hover { transform: translateY(-2px); filter: brightness(1.04); }
-.knopf:active, .kaufKnopf:not(.zuTeuer):active, .pfeil:not(:disabled):active, .zoneKnopf:not(.zu):active, #kaufMenge button:active, .faehigKnopf:not(.gesperrt):active {
+.knopf:active, .kaufKnopf:not(.zuTeuer):active, .pfeil:not(:disabled):active, .zoneKnopf:not(.zu):active, .kaufMenge button:active, .faehigKnopf:not(.gesperrt):active {
   transform: translateY(2px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), inset 0 -1px 0 var(--lippe), 0 1px 2px rgba(59, 35, 64, 0.2);
 }
 .knopf { border-radius: 16px; padding: 9px 18px 11px; font-weight: 600; font-size: 1rem; display: inline-flex; align-items: center; gap: 8px; }
@@ -113,9 +113,9 @@ button { font-family: inherit; color: inherit; cursor: var(--zeiger-knopf); }
 .heldenKopf { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 3px solid var(--tinte);
   background: linear-gradient(#ffd3e7, #ffb8d8); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6); }
 .heldenKopf h2 { margin: 0; font-size: 1.45rem; font-weight: 700; color: #fff; letter-spacing: 0.04em; -webkit-text-stroke: 4px var(--tinte); paint-order: stroke fill; }
-#kaufMenge { display: flex; padding: 3px; gap: 3px; background: rgba(59, 35, 64, 0.12); border-radius: 14px; }
-#kaufMenge button { --lippe: #e2d2e8; border-width: 2px; border-radius: 11px; padding: 3px 11px 5px; font-weight: 700; font-size: 0.92rem; box-shadow: inset 0 -3px 0 var(--lippe); }
-#kaufMenge button.aktiv { --farbe: var(--gelb); --lippe: var(--gelb-tief); background: linear-gradient(#ffe98a, var(--gelb)); }
+.kaufMenge { display: flex; padding: 3px; gap: 3px; background: rgba(59, 35, 64, 0.12); border-radius: 14px; }
+.kaufMenge button { --lippe: #e2d2e8; border-width: 2px; border-radius: 11px; padding: 3px 11px 5px; font-weight: 700; font-size: 0.92rem; box-shadow: inset 0 -3px 0 var(--lippe); }
+.kaufMenge button.aktiv { --farbe: var(--gelb); --lippe: var(--gelb-tief); background: linear-gradient(#ffe98a, var(--gelb)); }
 #heldenListe { overflow-y: auto; padding: 16px 12px 12px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: thin; scrollbar-color: #e7b9d2 transparent; }
 #heldenListe::-webkit-scrollbar { width: 10px; }
 #heldenListe::-webkit-scrollbar-thumb { background: #e7b9d2; border-radius: 10px; border: 2px solid var(--papier); }
@@ -565,8 +565,8 @@ input[type="number"], input[type="text"], textarea { cursor: text; }
 
   .heldenKopf { padding: 7px 8px 7px 12px; gap: 6px; }
   .heldenKopf h2 { font-size: 1.1rem; -webkit-text-stroke-width: 3.5px; }
-  #kaufMenge { gap: 2px; padding: 2px; }
-  #kaufMenge button { padding: 2px 7px 4px; font-size: 0.78rem; }
+  .kaufMenge { gap: 2px; padding: 2px; }
+  .kaufMenge button { padding: 2px 7px 4px; font-size: 0.78rem; }
   #heldenListe { padding: 10px 8px; gap: 8px; }
   .heldKarte { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 8px; padding: 6px 7px 6px 6px; border-radius: 16px; }
   .heldPortrait { width: 48px; height: 48px; }
@@ -890,3 +890,48 @@ input[type="number"], input[type="text"], textarea { cursor: text; }
   .meldung.kleidMeldung { white-space: normal; border-radius: 22px; max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .kleidMarke.neu { animation: none; } }
+
+/* =====================================================
+   HANDY: große Bühne, Heldenliste als Menü, Kaufleiste unter der Bühne
+   (am PC ist das alles ausgeblendet)
+   ===================================================== */
+#schnellLeiste, #heldenSchleier, #heldenZu { display: none; }
+@media (max-width: 640px) and (orientation: portrait) {
+  /* Bühne füllt den ganzen freien Platz */
+  #buehne { flex: 1 1 0; height: auto; min-height: 0; }
+  .monster { width: min(33dvh, 70vw); }
+  .monster.boss { width: min(36dvh, 76vw); }
+  .monster.boss.ober { width: min(39dvh, 82vw); }
+  #schatten { width: 180px; }
+
+  /* Kaufleiste: Mengenwahl oben, darunter Helden-Knopf + zwei Kaufknöpfe */
+  #schnellLeiste { display: flex; flex-direction: column; align-items: stretch; gap: 6px; flex: none; }
+  #kaufMengeSchnell { align-self: center; }
+  #kaufMengeSchnell button { padding: 3px 13px 5px; font-size: 0.86rem; }
+  .schnellKnoepfe { display: grid; grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+  #knopfHelden { --farbe: #ffb8d8; --lippe: var(--rosa-tief); background: linear-gradient(#ffd3e7, #ffb8d8 60%);
+    flex-direction: column; justify-content: center; gap: 0; padding: 4px 2px 7px; border-radius: 16px; font-size: 0.74rem; font-weight: 700; height: 66px; }
+  #knopfHelden .ic { width: 28px; height: 28px; }
+  .kaufKnopf.schnell { flex-direction: row; align-items: center; justify-content: flex-start; gap: 6px; min-width: 0; height: 66px; padding: 4px 8px 7px 5px; border-radius: 16px; text-align: left; }
+  .schnellBild { flex: none; width: 44px; height: 44px; display: grid; place-items: center; }
+  .schnellBild svg { width: 100%; height: 100%; display: block; }
+  .schnellBild .ic { width: 32px; height: 32px; }
+  .schnellText { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
+  .schnellText > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .schnellName { font-size: 0.78rem; }
+  .kaufKnopf.schnell .kaufText { font-size: 0.68rem; }
+  .kaufKnopf.schnell .kaufPreis { font-size: 0.9rem; }
+  #schnellUp.leer { opacity: 0.6; }
+
+  /* Heldenliste: Menü, das von unten hereinfährt */
+  #heldenFeld { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; height: 80dvh; border-radius: 22px 22px 0 0; border-bottom: 0;
+    padding-bottom: env(safe-area-inset-bottom); transform: translateY(calc(100% + 12px)); visibility: hidden;
+    transition: transform 0.28s cubic-bezier(.2, .9, .3, 1), visibility 0s 0.28s; }
+  #heldenFeld.offen { transform: none; visibility: visible; transition: transform 0.28s cubic-bezier(.2, .9, .3, 1); }
+  #heldenZu { display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0 0 3px; font-size: 1.05rem; font-weight: 700; }
+  .heldenKopf #kaufMenge { margin-left: auto; }
+  #heldenSchleier.an { display: block; position: fixed; inset: 0; z-index: 54; background: rgba(59, 35, 64, 0.35); animation: einblenden 0.2s ease-out; }
+}
+@media (max-width: 640px) and (orientation: portrait) and (prefers-reduced-motion: reduce) {
+  #heldenFeld, #heldenFeld.offen { transition: none; }
+}
