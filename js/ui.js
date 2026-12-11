@@ -94,6 +94,7 @@ const ui = (() => {
     $("zoneVor").onclick = () => wechsleZone(S.zone + 1);
     $("vorwaerts").onclick = () => {
       S.vorwaerts = !S.vorwaerts;
+      wegVerlorenAb = 0;   // selbst entschieden → der Wegweiser-Wichtel mischt sich nicht ein
       zonen();
       // Wieder eingeschaltet? Dann gleich ins höchste Gebiet (außer man kämpft gerade gegen einen Wächter)
       if (S.vorwaerts && S.zone < S.hoechste && M && !M.boss) wechsleZone(S.hoechste);
@@ -373,6 +374,7 @@ const ui = (() => {
     if (nr === letzteLandschaft) return;
     letzteLandschaft = nr;
     $("hintergrund").innerHTML = landschaftSvg(nr);
+    if (typeof tageszeit === "object") tageszeit.auffrischen();   // neue Sonne gleich auf die richtige Höhe
     teilchen(TEILCHEN[LANDSCHAFTEN[nr % LANDSCHAFTEN.length].deko]);
   }
 

@@ -177,5 +177,44 @@ const STERNENBAUM = [
     de: "Siebenmeilenstiefel", en: "Seven-League Boots", textDe: w => `${w} Monster weniger pro Gebiet`, textEn: w => E`${w} fewer monsters per zone` },
 ];
 
+// ----- Wichtelwerkstatt (Automatik-Baum, Fenster: werkstatt.js) -----
+//  Hier gibt man Zahnräder aus. Zahnräder verdient man mit eigenen Klicks (S.stat.klicks):
+//  Zahnrad Nr. n gibt es ab WERKSTATT_KLICKS × n^1,5 Klicks (17, 48, 88, … 80 Stück bei ~12.000 Klicks).
+//  Klicks von Wichteln und Fähigkeiten zählen nicht. Jeder Knoten ist ein Wichtel, der etwas von selbst macht.
+//  Alles bleibt bei der Sternenreise erhalten.
+//  kosten  – Preis jeder Stufe (Liste, Länge = höchste Stufe)
+//  werte   – was jede Stufe bewirkt (für den Text), optional
+//  vor     – dieser Knoten muss vorher mindestens Stufe 1 haben
+//  x, y    – Platz im Bild (0–100 Prozent), ast – Farbe
+const WERKSTATT = [
+  { id: "klick", kosten: [1, 2, 3, 4, 5], x: 50, y: 86, icon: "faust", ast: "kampf",
+    de: "Klopfwichtel", en: "Tap Sprite",
+    textDe: n => `Tippt ${n}-mal pro Sekunde von selbst aufs Monster`, textEn: n => n === 1 ? tr("Taps the monster once per second by itself") : E`Taps the monster ${n} times per second by itself` },
+  { id: "zauber", kosten: [2, 3, 4, 5, 6], vor: "klick", x: 24, y: 62, icon: "sternschnuppe", ast: "kampf",
+    de: "Zauberwichtel", en: "Spell Sprite",
+    textDe: n => `Benutzt von selbst: ${FAEHIGKEITEN.slice(0, n).map(f => N(f)).join(", ")}`, textEn: n => E`Uses by itself: ${FAEHIGKEITEN.slice(0, n).map(f => N(f)).join(", ")}` },
+  { id: "weg", kosten: [2, 3, 4], werte: [60, 30, 15], vor: "zauber", x: 12, y: 34, icon: "flagge", ast: "kampf",
+    de: "Wegweiser-Wichtel", en: "Pathfinder Sprite",
+    textDe: s => `Nach einer Niederlage gegen einen Wächter geht es nach ${s} s von selbst wieder vorwärts`, textEn: s => E`After losing to a guardian, moves forward again by itself after ${s} s` },
+  { id: "held", kosten: [2, 3, 5], werte: [3, 1.5, 0.5], vor: "klick", x: 50, y: 60, icon: "gruppe", ast: "kauf",
+    de: "Kaufwichtel", en: "Shopping Sprite",
+    textDe: s => `Kauft alle ${zahl(s)} s die besten Heldenstufen`, textEn: s => E`Buys the best hero levels every ${zahl(s)} s` },
+  { id: "ups", kosten: [4], vor: "held", x: 50, y: 35, icon: "funkel", ast: "kauf",
+    de: "Bastelwichtel", en: "Tinker Sprite",
+    textDe: () => "Kauft Verbesserungen von selbst, sobald das Gold reicht", textEn: () => "Buys upgrades by itself as soon as there is enough gold" },
+  { id: "reise", kosten: [8], vor: "ups", x: 50, y: 11, icon: "reise", ast: "kauf",
+    de: "Reisewichtel", en: "Travel Sprite",
+    textDe: () => "Startet die Sternenreise von selbst, wenn es 3 Minuten nicht weitergeht", textEn: () => "Starts the Star Journey by itself when you are stuck for 3 minutes" },
+  { id: "regen", kosten: [4], vor: "klick", x: 76, y: 62, icon: "bluete", ast: "helfer",
+    de: "Fängerwichtel", en: "Catcher Sprite",
+    textDe: () => "Fängt den Blütenregen für dich", textEn: () => "Catches the bloom shower for you" },
+  { id: "auftrag", kosten: [4], vor: "regen", x: 88, y: 34, icon: "auftrag", ast: "helfer",
+    de: "Botenwichtel", en: "Messenger Sprite",
+    textDe: () => "Holt geschaffte Aufträge von selbst ab", textEn: () => "Collects finished tasks by itself" },
+  { id: "baum", kosten: [6], vor: "auftrag", x: 76, y: 11, icon: "baum", ast: "helfer",
+    de: "Gärtnerwichtel", en: "Gardener Sprite",
+    textDe: () => "Lernt im Sternenbaum von selbst die günstigste Stufe", textEn: () => "Learns the cheapest level in the Star Tree by itself" },
+];
+
 // Für Node (Simulation): diese Listen bereitstellen
-if (typeof module === "object") module.exports = { HELDEN, LANDSCHAFTEN, FAEHIGKEITEN, STERNENBAUM };
+if (typeof module === "object") module.exports = { HELDEN, LANDSCHAFTEN, FAEHIGKEITEN, STERNENBAUM, WERKSTATT };

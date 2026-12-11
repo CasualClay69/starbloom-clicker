@@ -2,13 +2,16 @@
 //  VERSION – bei jeder Änderung hochzählen (sonst bekommen Spieler die neuen Dateien nicht).
 //  Neue Version: APP_VERSION, APP_NEU, APP_NEU_EN ändern UND oben in VERSIONEN einen Eintrag ergänzen.
 // =====================================================
-const APP_VERSION = "3.0";
+const APP_VERSION = "3.1";
 // Kurz, was neu ist (steht im Update-Fenster älterer Versionen). Keine Anführungszeichen im Text.
-const APP_NEU = "Neu: Sternbilder! Jeder Oberwächter schenkt dir ein Sternbild zum Nachzeichnen.";
-const APP_NEU_EN = "New: Constellations! Every head guardian gives you a constellation to trace.";
+const APP_NEU = "Neu: Die Wichtelwerkstatt! Verdiene mit deinen Klicks Zahnräder für Wichtel, die alles von selbst machen.";
+const APP_NEU_EN = "New: The Sprite Workshop! Earn gears with your taps for sprites that do everything by themselves.";
 
 // Alle Versionen, die neueste zuerst (Optionen → Neuigkeiten)
 const VERSIONEN = [
+  { v: "3.1", datum: "2026-12-11",
+    de: ["Neu: die Wichtelwerkstatt (oben rechts auf der Bühne). Mit deinen eigenen Klicks verdienst du Zahnräder und holst damit 9 Wichtel: Sie klopfen, zaubern, kaufen Helden, fangen den Blütenregen, holen Aufträge ab und mehr – bis alles von selbst läuft.", "Jeden Wichtel kannst du in der Werkstatt auch Pause machen lassen.", "Tageszeiten: Über der Landschaft wird es langsam Abend und Nacht – mit Mond, Sternen und Glühwürmchen – und dann wieder Morgen.", "Die Geschenkkiste ist weg. Der Geschenk-Hut für Pippa kommt jetzt aus der Wichtelwerkstatt, und die Sticker-Reihe heißt „Wichtelwerkstatt“."],
+    en: ["New: the Sprite Workshop (top right on the stage). Earn gears with your own taps and get 9 sprites: they tap, cast spells, buy heroes, catch the bloom shower, collect tasks and more – until everything runs by itself.", "You can also let any sprite take a break in the workshop.", "Times of day: over the landscape it slowly turns to evening and night – with moon, stars and fireflies – and then morning again.", "The gift box is gone. Pippa's gift hat now comes from the Sprite Workshop, and the sticker row is now “Sprite Workshop”."] },
   { v: "3.0", datum: "2026-12-10",
     de: ["Starbloom kommt von 10 Hour Games: Beim Start klingelt kurz unser Wecker, und unten in den Optionen steht das Studio-Logo.", "„Nach Update suchen“: Die Antwort steht jetzt direkt im Options-Fenster.", "Der Formel-Editor ist ausgebaut, und am Handy stehen in den Optionen keine PC-Tasten mehr."],
     en: ["Starbloom is made by 10 Hour Games: at the start our alarm clock rings briefly, and the studio logo sits at the bottom of the options.", "“Check for update”: the answer now appears right in the options window.", "The formula editor has been removed, and on phones the options no longer list PC keys."] },

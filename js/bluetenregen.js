@@ -44,8 +44,10 @@ const bluetenregen = (() => {
 
   // ----- Ein Teil wurde angetippt -----
   function fangen(teil, e) {
-    e.stopPropagation();   // kein Treffer aufs Monster dahinter
-    e.preventDefault();
+    if (e) {
+      e.stopPropagation();   // kein Treffer aufs Monster dahinter
+      e.preventDefault();
+    }
     if (teil.classList.contains("weg")) return;
     teil.classList.add("weg");
 
@@ -119,6 +121,8 @@ const bluetenregen = (() => {
       // Sicherheitsnetz: Pausiert der Browser die Animation (z. B. Tab gewechselt),
       // gilt das Teil nach seiner Fallzeit trotzdem als verpasst – der Regen hängt nie.
       setTimeout(() => verpassen(teil), (start + fallzeit + 0.3) * 1000);
+      // Fängerwichtel (Wichtelwerkstatt): fängt jedes Teil irgendwo im oberen Teil des Falls
+      if (werkstattAn("regen")) setTimeout(() => fangen(teil), (start + fallzeit * (0.25 + Math.random() * 0.35)) * 1000);
       feld.appendChild(teil);
     }
 

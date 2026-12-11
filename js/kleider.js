@@ -84,7 +84,7 @@ const KLEIDER = [
     bed: { reihe: "ende", ziel: 1 } },
 
   { id: "paket", hut: "paket", farbe: "#ffc4d8", de: "Geschenk-Hut", en: "Gift Hat",
-    bed: { reihe: "kiste", ziel: KISTE_REIHE } },
+    bed: { reihe: "werkstatt", ziel: 12 } },
 ];
 
 // Das Outfit, das jeder am Anfang hat

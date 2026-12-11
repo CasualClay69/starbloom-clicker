@@ -46,6 +46,8 @@ function neuerStand(alt) {
     einf: bleibt("einf", {}),                 // erledigte Schritte der Einführung
     einfBasis: bleibt("einfBasis", {}),       // Zählerstände beim Neustart der Einführung
     sternbilder: bleibt("sternbilder", {}),   // Sternbilder: id → Zeitpunkt (bleiben für immer)
+    werkstatt: bleibt("werkstatt", {}),       // Wichtelwerkstatt: id → Stufe (werkstatt.js)
+    werkstattAus: bleibt("werkstattAus", {}), // Wichtel, die gerade Pause machen
     sticker: bleibt("sticker", {}),           // Sticker-Album: id → Zeitpunkt
     stickerNeu: bleibt("stickerNeu", 0),      // noch nicht angeschaute neue Sticker
     stat: bleibt("stat", { klicks: 0, kills: 0, gold: 0, reisen: 0, bosse: 0, schaetze: 0, start: Date.now() }),   // Statistik (zählt immer weiter)
@@ -309,9 +311,11 @@ function besiegt() {
 }
 
 // Die Zeit gegen den Wächter ist abgelaufen: ein Gebiet zurück, nicht mehr automatisch vorwärts
+let wegVerlorenAb = 0;   // Spielzeit der letzten Niederlage (für den Wegweiser-Wichtel), 0 = keine
 function bossVerloren() {
   ui.meldung(T("Zu langsam! Der Wächter ist noch zu stark.", "Too slow! The guardian is still too strong."), "schlecht");
   S.vorwaerts = false;
+  wegVerlorenAb = S.stat.spielzeit || 1;
   wechsleZone(Math.max(1, S.zone - 1));
 }
 
@@ -492,6 +496,7 @@ function sternenreise() {
 let letzteLogik = Date.now();
 let hagelRest = 0;   // angesammelte Klicks der Fähigkeit "Funkelhagel"
 let autoRest = 0;    // angesammelte Klicks des Auto-Klickers (Dev-Menü)
+let wichtelRest = 0; // angesammelte Klicks des Klopfwichtels (werkstatt.js)
 
 // Nur für das Dev-Menü: Helden schneller, automatisch klicken, Wächter-Uhr anhalten
 const DEV = { tempo: 1, autoKlick: 0, unverwundbar: false };
@@ -514,6 +519,11 @@ function logik() {
   if (DEV.autoKlick) {
     autoRest += DEV.autoKlick * sekunden;
     while (autoRest >= 1 && M && !M.tot) { autoRest--; klick(undefined, undefined, true); }
+  }
+  // Klopfwichtel: n Klicks pro Sekunde von selbst (zählen nicht als eigene Klicks)
+  if (werkstattAn("klick")) {
+    wichtelRest += werkstattStufe("klick") * sekunden;
+    while (wichtelRest >= 1 && M && !M.tot) { wichtelRest--; klick(undefined, undefined, true); }
   }
   if (DEV.unverwundbar && M && M.boss) M.bossEnde = Date.now() + bossZeit() * 1000;
 
@@ -590,6 +600,8 @@ function laden() {
     S = Object.assign(neuerStand(), gespeichert);
     while (S.stufen.length < HELDEN.length) S.stufen.push(0);   // neue Helden dazugekommen
     S.baum = S.baum || {};
+    S.werkstatt = S.werkstatt || {};
+    S.werkstattAus = S.werkstattAus || {};
     S.begleiter = S.begleiter || { tiere: {}, aktiv: null, ei: null, ohneEi: 0 };
 
     // Spielstände aus älteren Versionen nachrüsten

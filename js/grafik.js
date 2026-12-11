@@ -397,7 +397,7 @@ function heldSvg(held, gross, outfit) {
         <g clip-path="url(#${id}r)">${["#ff6b6b", "#ffb347", "#ffe14d", "#74d66c", "#6fb7ff", "#b9a2ff"].map((f, i) => `<rect x="10" y="${6 + i * 6}" width="80" height="6.5" fill="${f}"/>`).join("")}</g>
         <path d="M22,40 C20,8 80,8 78,40Z" fill="none" ${st}/><rect x="20" y="35" width="60" height="8" rx="4" fill="#fff" ${st}/><circle cx="50" cy="8" r="6" fill="#fff" ${st}/>`;
       break;
-    case "paket":   // Pippa-Outfit: Geschenk-Hut (aus der 7. Geschenkkiste, js/kiste.js)
+    case "paket":   // Pippa-Outfit: Geschenk-Hut (Wichtelwerkstatt, js/werkstatt.js)
       hinten = pippaZoepfe(haar, st);
       kopfDeko = `<rect x="32" y="14" width="36" height="24" rx="3" fill="#ff7aa6" ${st}/><rect x="46" y="14" width="8" height="24" fill="#ffe14d" ${st}/>
         <path d="M50,14 C40,0 28,8 38,14Z M50,14 C60,0 72,8 62,14Z" fill="#ffe14d" ${st}/><path d="M26,38 Q50,32 74,38" stroke="#ff7aa6" stroke-width="5" fill="none" stroke-linecap="round"/>`;
@@ -523,7 +523,7 @@ function landschaftSvg(index) {
   </defs>
   <rect width="1000" height="560" fill="url(#${id}h)"/>`;
   // Licht
-  if (Z.licht === "sonne") s += `<circle cx="820" cy="120" r="170" fill="url(#${id}g)"/><circle cx="820" cy="120" r="48" fill="#fff6c2"/><circle cx="820" cy="120" r="40" fill="#fffbe6"/>`;
+  if (Z.licht === "sonne") s += `<g class="sonne"><circle cx="820" cy="120" r="170" fill="url(#${id}g)"/><circle cx="820" cy="120" r="48" fill="#fff6c2"/><circle cx="820" cy="120" r="40" fill="#fffbe6"/></g>`;
   if (Z.licht === "mond") { s += `<circle cx="800" cy="120" r="160" fill="url(#${id}g)" opacity=".5"/><circle cx="800" cy="120" r="56" fill="#fff6d6"/><circle cx="782" cy="108" r="10" fill="#f0e2b8" opacity=".7"/><circle cx="820" cy="140" r="7" fill="#f0e2b8" opacity=".7"/><circle cx="812" cy="98" r="5" fill="#f0e2b8" opacity=".7"/>`; }
   if (Z.licht === "glut") s += `<circle cx="500" cy="560" r="520" fill="url(#${id}g)" opacity=".55"/>`;
   if (Z.licht === "strahlen") for (let i = 0; i < 5; i++) s += `<path d="M${640 + i * 70},0 L${520 + i * 90},560 L${560 + i * 90},560 L${680 + i * 70},0Z" fill="#fffbe0" opacity=".12"/>`;

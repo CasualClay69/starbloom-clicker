@@ -193,11 +193,12 @@ const dev = (() => {
       stand.ei = null;
       begleiter.zeigen();
     }],
-    ["Geschenkkiste", "Kiste sofort bereit", () => { S.stat.spielzeit = Math.max(S.stat.spielzeit || 0, (kistenGeoeffnet() + 1) * KISTE_MINUTEN * 60); kiste.knopfZeigen(); }],
+    ["Werkstatt", "+10 Zahnräder", () => { S.stat.zahnradExtra = (S.stat.zahnradExtra || 0) + 10; werkstatt.knopfZeigen(); }],
+    ["Werkstatt", "Ganze Werkstatt", () => { WERKSTATT.forEach(k => { S.werkstatt[k.id] = k.kosten.length; }); werkstatt.knopfZeigen(); album.pruefen(); kleider.pruefen(); }],
     ["Sternbilder", "Nächstes Sternbild erlauben", () => { S.rekord = Math.max(S.rekord, (sternbilderAnzahl() + 1) * 10 + 1); sternbilder.knopfZeigen(); }],
     ["Sternbilder", "Alle Sternbilder fertig", () => { STERNBILDER.forEach(b => { S.sternbilder[b.id] = S.sternbilder[b.id] || Date.now(); }); sternbilder.knopfZeigen(); ui.alleHelden(); }],
     ["Sternbilder", "Sternbilder zurücksetzen", () => { S.sternbilder = {}; sternbilder.knopfZeigen(); ui.alleHelden(); }],
-    ["Geschenkkiste", "Kisten zurücksetzen", () => { S.stat.kisten = 0; kiste.knopfZeigen(); }],
+    ["Werkstatt", "Werkstatt zurücksetzen", () => { S.werkstatt = {}; S.werkstattAus = {}; S.stat.zahnradExtra = 0; werkstatt.knopfZeigen(); }],
     ["Blütenregen", "Blütenregen jetzt", () => { ui.fensterZu(); bluetenregen.starten(); }],
     ["Begleiter", "Begleiter löschen", () => { S.begleiter = { tiere: {}, aktiv: null, ei: null, ohneEi: 0 }; begleiter.zeigen(); }],
 

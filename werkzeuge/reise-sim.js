@@ -2,7 +2,7 @@
 // Spielt wie ein Kind: kauft gierig, reist, wenn es nicht mehr weitergeht, und zählt alle Sticker-Werte mit.
 const fs = require("fs");
 const F = require("../js/formeln.js");
-const { HELDEN, STERNENBAUM } = require("../js/daten.js");
+const { HELDEN, STERNENBAUM, WERKSTATT, FAEHIGKEITEN } = require("../js/daten.js");
 const klicks = Number(process.argv[2] ?? 4), stundenMax = Number(process.argv[3] ?? 10);
 if (process.argv[4]) {
   const d = JSON.parse(fs.readFileSync(process.argv[4], "utf8"));
@@ -44,6 +44,21 @@ function monsterBesiegt(k) { if (ei === null) return; ei -= k; if (ei <= 0) { ei
 // Sternbilder (wie js/sternbilder.js): eins pro Oberwächter-Rekord, Reihenfolge herz, stern, fisch, krone, pilz, katze, hase, schiff, eule, schmetterling, drache, mond
 const SB_ARTEN = ["alle", "alle", "gold", "gold", "klick", "alle", "klick", "gold", "alle", "klick", "alle", "alle"], SB_WERT = { alle: 0.05, gold: 0.1, klick: 0.1 };
 function sb(art) { const n = Math.min(12, Math.floor((rekord - 1) / 10)); let s = 1; for (let i = 0; i < n; i++) if (SB_ARTEN[i] === art) s += SB_WERT[art]; return s; }
+// Wichtelwerkstatt (wie js/werkstatt.js): Zahnrad n ab 17·n^1,5 eigenen Klicks, Kind kauft immer den günstigsten Knoten.
+// Wirkung in der Sim: Klopfwichtel = +n Klicks/s, Zauberwichtel ≥1 = Funkelhagel (10 Klicks/s, 30 s je Abklingzeit), ≥2 = Heldenmut (×2 für 30 s)
+const ws = {}; let wsZeit = 0, wsAusgegeben = 0;
+function wsKaufen() {
+  const verdient = Math.floor(Math.pow(st.klicks / 17, 2 / 3) + 1e-9);
+  for (;;) {
+    const frei = WERKSTATT.filter(k => (ws[k.id] || 0) < k.kosten.length && (!k.vor || ws[k.vor] > 0)).sort((a, b) => a.kosten[ws[a.id] || 0] - b.kosten[ws[b.id] || 0]);
+    if (!frei.length) { if (!wsZeit) wsZeit = t; break; }
+    const k = frei[0], preis = k.kosten[ws[k.id] || 0];
+    if (verdient - wsAusgegeben < preis) break;
+    wsAusgegeben += preis; ws[k.id] = (ws[k.id] || 0) + 1;
+  }
+}
+function wsKlicks() { const abkl = 600 * B.abklingen; return (ws.klick || 0) + (ws.zauber >= 1 ? 10 * (30 + B.dauer) / abkl : 0); }
+function wsMut() { return ws.zauber >= 2 ? 1 + (30 + B.dauer) / (600 * B.abklingen) : 1; }
 function faktor() { return B.alle * (1 + stickerZahl() * R.stickerBonus) * (1 + 0.03 * tiere) * sb("alle"); }
 function dps() { let s = 0; HELDEN.forEach((h, i) => { if (!h.klick) s += F.heldSchaden(h, stufen[i]) * mult(i); }); return s * wert("alle") * faktor() * B.held; }
 function klickSchaden() {
@@ -52,7 +67,7 @@ function klickSchaden() {
   const krit = Math.min(1, R.kritChance + wert("krit") + B.krit);
   return (basis + dps() * wert("klickDps")) * (1 + krit * (R.kritMal - 1));
 }
-function schaden() { return dps() + (Math.min(klicks, R.maxKlicksProSek) + (tiere ? 1 : 0)) * klickSchaden(); }
+function schaden() { return dps() * wsMut() + (Math.min(klicks, R.maxKlicksProSek) + (tiere ? 1 : 0) + wsKlicks()) * klickSchaden(); }
 function kaufen() {
   for (let runde = 0; runde < 200; runde++) {
     const vorher = schaden(); let best = null;
@@ -76,7 +91,7 @@ const marken = [50, 100, 125, 150, 175, 200], gemeldet = new Set();
 let naechsteStunde = 1;
 function bericht(titel) {
   console.log(`${titel}: Rekord ${rekord}, Reisen ${reisen}, Blüten ges. ${gesamt}, Baum ${STERNENBAUM.map(k => baum[k.id] || 0).join("/")}, Monster ${Math.round(st.kills)}, Wächter ${st.bosse}, Gold ${st.gold.toExponential(1)}, ` +
-    `Ups ${st.ups}, max. Stufe ${st.maxStufe}, Helden ${st.maxHelden}, Begleiter ${tiere}${alleTiereZeit ? " (alle nach " + zeit(alleTiereZeit) + ")" : ""}, Nimmerbunt ${st.nimmerbunt}, Klicks ${Math.round(st.klicks)}, Schätze ~${Math.round(st.kills * (R.schatzChance + B.schatz))}, Glitzer ~${Math.round((st.kills - st.bosse) * R.glitzerChance)}`);
+    `Werkstatt ${WERKSTATT.map(k => ws[k.id] || 0).join("/")}${wsZeit ? " (voll nach " + zeit(wsZeit) + ")" : ""}, Ups ${st.ups}, max. Stufe ${st.maxStufe}, Helden ${st.maxHelden}, Begleiter ${tiere}${alleTiereZeit ? " (alle nach " + zeit(alleTiereZeit) + ")" : ""}, Nimmerbunt ${st.nimmerbunt}, Klicks ${Math.round(st.klicks)}, Schätze ~${Math.round(st.kills * (R.schatzChance + B.schatz))}, Glitzer ~${Math.round((st.kills - st.bosse) * R.glitzerChance)}`);
 }
 while (t < stundenMax * 3600) {
   const d = schaden();
@@ -90,7 +105,7 @@ while (t < stundenMax * 3600) {
   const k = 1 / (F.monsterLeben(zone) / d + 0.26), g = k * F.monsterGold(zone) * (1 + (R.schatzChance + B.schatz) * (R.schatzGold - 1)) * wert("gold") * B.gold * sb("gold");
   kills += k; st.kills += k; monsterBesiegt(k); gold += g; st.gold += g; st.klicks += klicks;
   if (kills >= R.monsterProGebiet - B.monster) { const z2 = zone + 1; if (!F.istBoss(z2) || F.monsterLeben(z2) / schaden() <= R.bossZeit + B.bossZeit) weiter(z2); }
-  t += 1; kaufen();
+  t += 1; kaufen(); wsKaufen();
   // Pippas Aufträge: etwa AUFTRAEGE pro Stunde, gut ein Drittel davon bringt Sternblüten (Anteil wie in js/auftraege.js)
   if (rekord > R.staubAb && Math.floor(t / 3600 * AUFTRAEGE * 0.38) > auftragBlueten) {
     auftragBlueten++; const b = Math.max(1, Math.floor(F.sternenstaubFuer(rekord - 1) * B.ernte * AUFTRAG_ANTEIL)); blueten += b; gesamt += b; baumKaufen();

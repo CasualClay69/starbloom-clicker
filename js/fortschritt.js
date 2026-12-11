@@ -9,7 +9,7 @@
 //
 //  Was zählt?
 //    Nur was dauerhaft bleibt (die Sternenreise setzt es nicht zurück). Jeder Bereich hat ein Gewicht:
-//      Sticker 25 · Monsterbuch 20 · Begleiter 15 · Sternenbaum 15 · Pippas Outfits 5 · Gebiete bis 150 15 · Finale 5
+//      Sticker 20 · Monsterbuch 20 · Begleiter 15 · Sternenbaum 10 · Wichtelwerkstatt 5 · Sternbilder 5 · Pippas Outfits 5 · Gebiete bis 150 15 · Finale 5
 //    Beispiel: Hat man die Hälfte aller Sticker, bringt das 25 × 0,5 = 12,5 Prozentpunkte.
 //
 //  Neuer dauerhafter Inhalt? Dann hier als Bereich ergänzen.
@@ -50,8 +50,11 @@ const fortschritt = (() => {
       { id: "begleiter", icon: "pfote", gewicht: 15, hat: BEGLEITER.filter(tier => tiere[tier.id]).length, alle: BEGLEITER.length,
         name: T("Begleiter", "Companions"), oeffnen: () => begleiter.oeffnen(), fehlt: begleiterFehlt },
 
-      { id: "baum", icon: "bluete", gewicht: 15, hat: baumHat, alle: baumMax,
+      { id: "baum", icon: "bluete", gewicht: 10, hat: baumHat, alle: baumMax,
         name: T("Sternenbaum", "Star Tree"), oeffnen: () => sternenbaum.oeffnen(), fehlt: baumFehlt },
+
+      { id: "werkstatt", icon: "zahnrad", gewicht: 5, hat: werkstattStufenGesamt(), alle: werkstattStufenMax(),
+        name: T("Wichtelwerkstatt", "Sprite Workshop"), oeffnen: () => werkstatt.oeffnen(), fehlt: werkstattFehlt },
 
       { id: "sternbilder", icon: "sternschnuppe", gewicht: 5, hat: sternbilderAnzahl(), alle: STERNBILDER.length,
         name: T("Sternbilder", "Constellations"), oeffnen: () => sternbilder.sammlung(), fehlt: sternbildFehlt },
@@ -157,6 +160,21 @@ const fortschritt = (() => {
   }
 
   // Wie viele Sternblüten fehlen für den ganzen Baum, und was ist am günstigsten?
+  function werkstattFehlt() {
+    let kosten = 0;
+    for (const knoten of WERKSTATT) {
+      for (let stufe = werkstattStufe(knoten.id); stufe < knoten.kosten.length; stufe++) kosten += knoten.kosten[stufe];
+    }
+    if (!kosten) return [];
+    const fehlen = Math.max(0, kosten - zahnraeder());
+    const zeilen = [T(`Für die ganze Werkstatt fehlen noch ${zahl(kosten)} Zahnräder (du hast ${zahl(zahnraeder())}).`, E`The whole workshop still needs ${zahl(kosten)} gears (you have ${zahl(zahnraeder())}).`)];
+    if (fehlen > 0) {
+      const ziel = zahnradKlicks(zahnraederVerdient() + fehlen);
+      zeilen.push(T(`Das schaffst du mit etwa ${zahl(Math.max(0, ziel - (S.stat.klicks || 0)))} weiteren Klicks.`, E`You can get there with about ${zahl(Math.max(0, ziel - (S.stat.klicks || 0)))} more taps.`));
+    }
+    return zeilen;
+  }
+
   function baumFehlt() {
     const offen = STERNENBAUM.filter(knoten => baumStufe(knoten.id) < knoten.max);
     if (!offen.length) return [];
